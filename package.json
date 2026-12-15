@@ -1,0 +1,19 @@
+{
+  "name": "my-gff-talk",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "slidev slides.md",
+    "offline": "node scripts/build.mjs --offline",
+    "build": "node scripts/build.mjs",
+    "gff": "slidev gff.md",
+    "offline:gff": "node scripts/build.mjs --offline gff.md"
+  },
+  "dependencies": {
+    "@slidev/cli": "53.2.1",
+    "@slidev/theme-default": "0.25.0",
+    "jszip": "3.10.2",
+    "katex": "0.19.1",
+    "vue": "3.5.46"
+  }
+}
