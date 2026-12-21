@@ -1,18 +1,28 @@
 # My GFF Talk
 
-在 output/ 中双击最新生成的 slides-时间戳.html，即可用 Chrome 离线放映。复制这一个文件即可带走讲稿、字体、演讲备注和完整模拟。My-GFF-Talk.html 保留初版内容。
+当前主稿是根目录的 [slides.md](slides.md)，共 20 页。请直接编辑这份主稿。完整的操作说明、时间表和导出文件见[排练指南](REHEARSAL.md)。
+
+在项目根目录运行 `pnpm dev --port 3147` 打开[本地预览](http://localhost:3147/)。用 `pnpm check` 检查数学计算，`pnpm offline` 生成离线放映文件，`pnpm notes` 生成英文提词页。
+
+---
+
+以下为[替换前的讲稿](slides-before-second-order.md)的原始说明，页码和操作仅对应旧版。
+
+在 output/ 中双击最新生成的 slides-时间戳.html，即可用 Chrome 离线放映。复制这一个文件即可带走讲稿、字体、演讲备注和页内动画。My-GFF-Talk.html 保留初版内容。
 
 ## 排练
 
 - 用左右键逐步展开，用上下键整页切换。F 全屏，O 总览，S 开演讲者窗口。
-- 第 1–4 页播放动画时，P 暂停或继续，R 从头重播。在第 2 页的热图上按 R，会返回动画并重播。绘图模式下 R 仍选矩形工具。第 5 页起保留原操作。
-- 第 1 页默认自动播放一次。0–3 秒旋转 45°，3–4 秒放入半透明圆盘。4–10 秒观察圆盘上深蓝色的负值簇破碎、消失，读数为盘内仍低于零的格点数。10–20 秒视角逐渐放低，接着显示当前样本的盘内外空间平均高度。每步在全域内部格点中均匀有放回选一点做热浴，只有盘内截断。播放逐渐加快，最终每个内部格点平均更新 512 次。点击图形暂停或继续，拖动进度条可以定位，回转箭头重播。系统开启减少动态效果时需手动播放。
+- 第 1–5 页和第 7 页播放动画时，P 暂停或继续，R 从头重播。在第 2 页的热图上按 R，会返回动画并重播。绘图模式下 R 仍选矩形工具。
+- 第 1 页默认循环播放同一段 20 秒的动画，每轮结束停留 2 秒，方便读出平均高度。0–3 秒旋转 45°，3–4 秒放入半透明圆盘。4–10 秒观察圆盘上深蓝色的负值簇破碎、消失，读数为盘内仍低于零的格点数。10–20 秒视角逐渐放低，接着显示当前样本的盘内外空间平均高度。每步在全域内部格点中均匀有放回选一点做热浴，只有盘内截断。播放逐渐加快，最终每个内部格点平均更新 512 次。点击图形暂停或继续，拖动进度条可以定位，回转箭头重播。系统开启减少动态效果时需手动播放。
 - 第 2 页展示 N = 128、种子 222 的无约束场，30 秒转一圈。拖动可接管旋转，Reset 恢复视角，Heatmap 切换到俯视图，3D view 返回。
 - 第 3 页固定蓝色区域，依次显示 N = 8、16、32、64 时的格点。点数字可以停在相应的尺度，右侧按钮可暂停、继续或重播。
-- 第 4 页沿用 N = 64 的格点。12 秒动画先放入橙色硬墙，再转到斜视图。红色标出盘内穿墙的部分。示意曲面抬升后，指向左侧仍低于零的盘外谷底。图下可暂停、拖动或重播。按一次右方向键，只有右侧文字切换到内部点的条件均值问题，左图保持当前播放状态。开启减少动态效果时默认显示末帧。
-- 第 5 页取 N = 256。点 Replay，看固定样本在圆盘内的最低点升至零。New sample 可切换随机种子。
-- 第 5 页可用 D 切换明暗。Full simulation 在新标签页打开你提供的中文原版，进入机制场景。完整模拟参数独立，默认 N 为 512，方形墙。若要对应幻灯片，把 N 改为 256，选择圆盘，将种子设为 7。主讲稿中第 5 页使用恰好消除负值的抬升量作为滑块终点。演讲者窗口与观众窗口同步幻灯片内的控件，独立标签页需在投影屏上操作。
-- 第 9 页拖动半径，看单位抬升的容量如何随墙的大小变化。滑块获得键盘焦点后，按 Esc 返回翻页。
+- 第 4 页沿用第 3 页的格点。橙色圆盘画完后，右侧同时出现红蓝两条说明，停在俯视图。第一次按右方向键显示条件事件及公式。第二次按键后，镜头直接降至 6° 仰角，显示完整曲面，再淡化盘外部分。蓝点标出盘外一处负值。两段动画均可暂停、拖动或重播，开启减少动态效果时各段直接显示末帧。
+- 第 5 页同时播放三组热浴模拟。开始时聚焦左图，点击图形区域或按右方向键依次聚焦中图、右图、中右两图。三图同步循环，每轮 30 秒。切换焦点不会重播。可暂停、拖动进度条，点击倍速在 1×、0.5× 和 0.25× 之间切换。蓝色虚线标记固定的盘内空间平均高度，橙色圆盘表示零高度的硬墙，红色标出穿墙部分。
+- 第 6 页用文字和公式提出排斥高度问题。
+- 第 7 页先标出自由场在圆盘上的最低点。第一次按右方向键显示极小值公式和 $m_N$ 的定义，第二次将同一个样本在圆盘上抬高 $m_N$，并提出对排斥高度的猜想。开启减少动态效果时直接显示末帧。
+- 第 8 页固定显示定理 1。第一次按右方向键，定理下方的 $\log^\star N$ 定义换成二阶极限，第二次显示结论。按左方向键可逐步返回。
+- 第 10 页拖动半径，看单位抬升的容量如何随墙的大小变化。滑块获得键盘焦点后，按 Esc 返回翻页。
 
 ## 修改讲稿
 
@@ -28,12 +38,12 @@ starter.md 是空白骨架。gff.md、examples/gff/slides.md 和 walk.md 是继�
 
 | 页码 | 讲述重点 | 论文定位 |
 | --- | --- | --- |
-| 1–7 | 从条件分布和固定样本的区别引出排斥高度 | eq:intro-green、eq:center_max、thm:Repulsion-height |
-| 8–11 | 容量、极小值右尾与硬墙概率 | eq:cap-continuum、thm:HW-prob、cor:HW-11g |
-| 12–16 | 平衡平均、同心圆盘上的递推与 log-star 下界 | eq:intro-decomp-VN、lem:equilibrium-average-concentration、prop:lower-bnd-ball、eq:h-iteration、eq-h-recursion、eq:low-bnd-all-point |
+| 1–8 | 从硬墙约束和能量、熵的权衡引出排斥高度 | eq:intro-green、eq:center_max、thm:Repulsion-height |
+| 9–12 | 容量、极小值右尾与硬墙概率 | eq:cap-continuum、thm:HW-prob、cor:HW-11g |
+| 13–17 | 平衡平均、同心圆盘上的递推与 log-star 下界 | eq:intro-decomp-VN、lem:equilibrium-average-concentration、prop:lower-bnd-ball、eq:h-iteration、eq-h-recursion、eq:low-bnd-all-point |
 
-这里采用论文中更强的 log-star 下界以及偏移参数 t。最后部分是证明思路，省略调和余项的集中估计证明和上界证明。树模型、整个区域和 L-内部的完整尾估计没有展开。第 16 页末句是供讨论的问题。
+这里采用论文中更强的 log-star 下界以及偏移参数 t。最后部分是证明思路，省略调和余项的集中估计证明和上界证明。树模型、整个区域和 L-内部的完整尾估计没有展开。第 17 页末句是供讨论的问题。
 
 ## 数值演示源文件
 
-simulation/engine.js 取自所提供模拟的 src/engine.js，改用 ES module 并导出原有的单点更新函数 heatBath。simulation/opening.js 负责封面随机选点、播放节奏和负值投影。components/LatticeApproximation.vue 绘制第 3 页的格点。simulation/frames.js 准备第 5 页演示帧，components/GffLab.vue 和 components/FieldSlice.vue 负责投影交互。simulation/demo.html 是原 dist/gff-entropic-repulsion.html 的独立副本，场高度和穿墙点已改用讲稿配色，放映时会移除原网页外部字体请求。数值设置与检查见 FIGURES.md。
+simulation/engine.js 取自所提供模拟的 src/engine.js，改用 ES module 并导出原有的单点更新函数 heatBath。simulation/opening.js 负责封面随机选点、播放节奏和负值投影。components/LatticeApproximation.vue 绘制第 3 页的格点。第 5 页由 components/HeatBathTriptych.vue 控制播放和焦点，simulation/triptych.js 生成轨迹，simulation/triptychSurface.js 绘制曲面。旧版单样本抬升演示保留在 components/MechanismScene.vue。simulation/mechanism.js 复用原网页的机制场景，simulation/mechanism.css 只调整内嵌版的排版。simulation/demo.html 是原 dist/gff-entropic-repulsion.html 的独立副本，场高度和穿墙点已改用讲稿配色，放映时会移除原网页外部字体请求。数值设置与检查见 FIGURES.md。

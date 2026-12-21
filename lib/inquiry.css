@@ -1,0 +1,89 @@
+/* Only the content pages in Sections I–III opt into this typography. */
+.math-slide.is-inquiry {
+  --teal:#086e63;
+  --pale:#e4eff5;
+  --sand:#ffe1c8;
+  --fine:1px solid var(--hair);
+}
+.math-slide.is-inquiry h1 { margin-bottom:25px; }
+.is-inquiry .spread {
+  display:grid; grid-template-columns:minmax(0,1fr) 429px;
+  column-gap:35px; align-items:start;
+}
+.is-inquiry .spread > * { min-width:0; }
+.is-inquiry .spread > article { padding-top:4px; }
+.is-inquiry .spread.even { grid-template-columns: repeat(2,minmax(0,1fr)); gap:34px; }
+.is-inquiry .spread.wider { grid-template-columns:minmax(0,1fr) 392px; gap:35px; }
+.is-inquiry :is(article,section,div).copy {font-size:27px; line-height:1.30;}
+.is-inquiry .intro { font-size:30px; }
+.is-inquiry .display { font-size:34px; color:var(--blue); }
+.is-inquiry .result { font-size:37px; color:var(--blue); }
+.is-inquiry .equation {font-size:31px;}
+.is-inquiry .display .katex-display,.is-inquiry .result .katex-display,
+.is-inquiry .equation .katex-display { margin:18px 0 21px; }
+.is-inquiry .compact .katex-display {margin:11px 0 12px;}
+.is-inquiry .flush .katex-display > .katex {text-align:left;}
+.is-inquiry .rust,.is-inquiry .rust strong {color:var(--rust);}
+.is-inquiry .navy {color:var(--blue);}
+.is-inquiry .green {color:var(--teal);}
+.is-inquiry .credit {color:var(--muted);font:500 18px/1.4 var(--text);}
+.is-inquiry .question { font-size:30px; font-style:italic; color:var(--rust); text-wrap:pretty; }
+.is-inquiry .aside { margin-top:24px; border-left:3px solid var(--rust); padding:0 0 0 17px; }
+.is-inquiry .aside p { text-wrap:pretty; }
+.is-inquiry .below {margin-top:24px;}
+.is-inquiry .gap {margin-top:16px;}
+.is-inquiry .breath {margin-top:34px;}
+.is-inquiry .bar {border-top:var(--fine);margin-top:24px;padding-top:20px;}
+.is-inquiry .source {font-weight:600;color:var(--blue);}
+.is-inquiry figure {margin:0;user-select:none;font-variant-numeric:tabular-nums;}
+.is-inquiry figure svg {display:block; width:100%; }
+.is-inquiry figure text {font-family:var(--text);font-size:19px;fill:var(--muted);}
+.is-inquiry figure .book {font-family:var(--book);font-size:24px;fill:var(--ink);}
+.is-inquiry figure .math {font:italic 25px var(--book);fill:var(--ink);}
+.is-inquiry figure figcaption {font:450 19px/1.35 var(--text);color:var(--muted);}
+.is-inquiry button {font:inherit;color:var(--blue);cursor:pointer;}
+.is-inquiry button:hover,.is-inquiry button:focus-visible {color:var(--rust);}
+.is-inquiry button[aria-pressed="true"] { color:var(--rust); box-shadow:inset 0 -2px currentColor; }
+.is-inquiry button:disabled { cursor:default; }
+.is-inquiry .tools {display:flex;align-items:center;gap:13px;font:500 18px/1.4 var(--text);color:var(--muted);font-variant-numeric:tabular-nums;}
+.is-inquiry input[type=range] {accent-color:var(--blue);min-width:0;flex:1;cursor:pointer;height:24px; margin:0;}
+.is-inquiry .tools .spacer {flex:1}
+.is-inquiry .tools button {white-space:nowrap;}
+.is-inquiry .steptext {min-height:38px;}
+.is-inquiry .verdict { margin:25px 0 0; border:solid var(--hair); border-width:1px 0; padding:7px 0 10px; }
+.is-inquiry .verdict .katex-display { margin:15px 0; }
+@media (prefers-reduced-motion:no-preference) {
+  .is-inquiry .enter {animation:inquiry-appear .26s ease both;}
+  @keyframes inquiry-appear {from {opacity:0} to {opacity:1}}
+}
+
+.math-slide.is-inquiry.field-split {padding-top:35px}
+.math-slide.is-inquiry.field-split h1 {margin-bottom:10px}
+.is-inquiry .split-formula .katex-display {margin:6px 0 13px;}
+.is-inquiry.field-split .steptext {margin-top:13px}
+.is-inquiry .steptext {text-align:center;font-size:26px;}
+
+.is-inquiry .verdict + p {margin-top:23px;}
+.is-inquiry .verdict .katex-display + p {margin-top:10px;}
+.is-inquiry .covering .compact .katex-display {margin-top:16px;margin-bottom:19px;}
+.is-inquiry .covering .reading {margin:27px 0 0}
+.is-inquiry .covering .reading p {margin-top:15px;}
+.is-inquiry .covering .equation {font-size:30px;}
+
+.is-inquiry .sign-test {padding:18px 0;border-block:1px solid var(--hair);}
+.is-inquiry .sign-test article {padding:0 4px 0 0; font-size:26px;}
+.is-inquiry .sign-test article p+p {margin-top:9px;}
+.is-inquiry .sign-test article+article {padding-left:26px;border-left:1px solid var(--hair);}
+.is-inquiry.why-log .verdict {font-size:30px;}
+
+.is-inquiry .layer-costs .layer-math {margin:16px 0 14px;}
+.is-inquiry .layer-math table {width:100%;font-size:25px;line-height:1.25;}
+.is-inquiry .layer-math table tr {border-bottom:1px solid #bdcdd6;}
+.is-inquiry .layer-math th,.is-inquiry .layer-math td {padding:6px 9px;}
+.is-inquiry .layer-math td {font-size:26px;}
+.is-inquiry .layer-math th {font:500 19px/1.45 var(--text);color:var(--muted);}
+.is-inquiry .layer-math td:nth-child(2),.is-inquiry .layer-math td:nth-child(3),.is-inquiry .layer-math th:nth-child(2),.is-inquiry .layer-math th:nth-child(3) {text-align:center;}
+
+.is-inquiry .rim-comparison {font-size:29px;margin:26px 0 32px}
+.is-inquiry .iteration-shift {margin:0 0 25px;}
+.is-inquiry .iteration-shift .katex-display {margin:9px 0;color:var(--blue);}

@@ -11,7 +11,8 @@ const { $renderContext } = useSlideContext()
 const live = computed(()=>active.value && ['slide','presenter'].includes($renderContext.value))
 const canvas=ref(null), view=shallowRef(null)
 const t=ref(0)
-const playing=computed(()=>clock.value>0 && t.value<duration)
+const playing=computed(()=>clock.value>0)
+const loopDuration=duration+2 // Leave the final averages visible before restarting.
 const phase=computed(()=>t.value<wallTime?'Free field':t.value<chainTime?'Placing the wall':'Heat bath')
 const label=computed(()=>{
   if(t.value<wallTime) return 'N = '+props.size
@@ -33,8 +34,8 @@ function paint(time) {
 function refresh() {
   cancelAnimationFrame(raf)
   if(!live.value) return
-  const now=clock.value>0?(Date.now()-clock.value)/1000:-clock.value
-  const frame=Math.floor(now*fps+.000001)/fps
+  const now=playing.value ? ((Date.now()-clock.value)/1000)%loopDuration : -clock.value
+  const frame=Math.min(duration,Math.floor(now*fps+.000001)/fps)
   if(!view.value || frame!==t.value) paint(frame)
   if(playing.value) raf=requestAnimationFrame(refresh)
 }
@@ -59,8 +60,8 @@ function sync() {
 }
 useAnimationKeys(live, toggle, () => play(0))
 watch(clock,refresh)
-watch(live,(on,was)=>{
-  if(was && !on && clock.value>0) clock.value=-t.value
+watch(live,on=>{
+  if(on && started && playing.value && $renderContext.value==='slide') play(0)
   sync()
 })
 onMounted(sync)
@@ -102,17 +103,17 @@ onUnmounted(()=>cancelAnimationFrame(raf))
 </template>
 
 <style scoped>
-.opening { margin:0; width:100%; font: 16px/1.25 var(--text); color:var(--muted); font-variant-numeric:tabular-nums }
+.opening { margin:0; width:100%; font: 19px/1.25 var(--text); color:var(--muted); font-variant-numeric:tabular-nums }
 .drawing {position:relative;cursor:pointer}
 .drawing canvas {width:100%;display:block}
-.means {position:absolute;left:0;right:0;bottom:42px;display:flex;justify-content:center;gap:20px;align-items:baseline}
+.means {position:absolute;left:0;right:0;bottom:42px;display:flex;justify-content:center;gap:20px;align-items:baseline;white-space:nowrap}
 .means span:first-child {color:var(--ink);font-weight:560}
 .means b {display:inline-block;min-width:54px;color:var(--ink);font:600 22px/1.1 var(--book);text-align:right}
-.count {gap:12px;font-size:18px;--dot-color:#00378e}
+.count {gap:12px;font-size:20px;--dot-color:#00378e}
 .count span::before {content:'';display:inline-block;background:var(--dot-color);border-radius:50%;width:12px;height:12px;margin-right:10px}
 .count b {color:var(--dot-color);font-size:26px;min-width:64px}
 .opening figcaption {display:flex;align-items:center;justify-content:center;gap:12px;height:36px;margin:-33px auto 0;position:relative}
-.readout {width:306px;text-align:right;white-space:nowrap}
+.readout {width:350px;text-align:right;white-space:nowrap}
 .phase {color:var(--ink);font-weight:560}
 .metric {margin:0 4px 0 12px}
 .metric::before {content:'·';margin-right:12px}

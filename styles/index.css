@@ -20,6 +20,8 @@
   font:400 27px/1.33 var(--book); font-kerning:normal;
   -webkit-font-smoothing:antialiased;
 }
+/* Keep the sample decks at their original sizes. */
+.seminar .math-slide { font-size:28px; --primary-size:36px; }
 .math-slide.night {
   --paper:#0e1d30; --ink:#f9f8ef; --muted:#bdcedb; --blue:#79d0ff; --rust:#ffad76; --hair:#43596e;
   color-scheme:dark;
@@ -49,7 +51,7 @@
 .math-slide li::marker { color:var(--rust); }
 .math-slide .katex { font-size:.995em; }
 .math-slide .katex-display { margin:20px 0 24px; }
-.math-slide .primary-eq { font-size:33px; color:var(--blue); }
+.math-slide .primary-eq { font-size:var(--primary-size,33px); color:var(--blue); }
 .math-slide.wide-equation .primary-eq { font-size:30px; }
 .math-slide .primary-eq .katex-display { margin:25px 0 29px; }
 .math-slide .muted { color:var(--muted); font:400 20px/1.45 var(--text); }
@@ -91,32 +93,57 @@
 .math-columns article { padding-top:4px; }
 .math-columns aside { min-width:0; }
 .math-slide.field-definition .math-columns {grid-template-columns:minmax(0,1fr) 460px;gap:30px}
-.field-definition .math-columns article {font-size:25.5px}
-.math-slide.dgff-definition .math-columns article {font-size:24px;line-height:1.3}
-.math-slide.dgff-definition article .katex-display {margin:12px 0}
+.field-definition .math-columns article { font-size:28px; }
+.math-slide.dgff-definition .math-columns article { font-size:27px; line-height:1.28; }
+.dgff-definition .math-columns ul { margin:0; }
+.dgff-definition .math-columns article > div { margin-top:22px; }
+.dgff-definition article .katex-display { font-size:34px; margin:11px 0; }
+.dgff-definition .field-map, .dgff-definition .field-map .key { font-size:20px; }
 .math-slide.wall-event .math-columns { grid-template-columns:460px minmax(0,1fr); gap:38px; }
 .wall-event .math-columns aside { grid-area:1/1; }
-.wall-event .math-columns article { grid-area:1/2; font-size:25px; }
+.wall-event .math-columns article { grid-area:1/2; font-size:27px; }
 .wall-event .wall-inside, .wall-event .wall-outside {
   margin:24px 0; padding-left:16px; border-left:3px solid currentColor; text-wrap:balance;
 }
 .wall-event .wall-inside, .wall-event .math-columns strong { color:var(--rust); }
 .wall-event .wall-outside, .wall-event .math-columns li strong { color:var(--blue); }
-.wall-event article mark {
+.repulsion-question .math-columns article { font-size:28px; line-height:1.31; }
+.repulsion-question .math-columns li+li { margin-top:12px; }
+.repulsion-question .math-columns ul { margin:0 0 34px; }
+.repulsion-question .balance-question { font-size:30px; }
+.repulsion-question .balance-question p > strong { color:var(--rust); }
+.repulsion-question .balance-answer { margin-top:32px; }
+.repulsion-question .primary-eq { font-size:38px; }
+.repulsion-question .primary-eq .katex-display { margin:12px 0 0; }
+.repulsion-question .height-pair {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  padding-top:9px; font-size:27px; text-align:center;
+}
+.repulsion-question .height-pair .primary-eq { font-size:35px; }
+.math-slide.valley-question .math-columns { grid-template-columns:minmax(0,1fr) 424px; gap:30px; }
+.valley-question article { font-size:27px; line-height:1.27; }
+.valley-question article .primary-eq { font-size:34px; }
+.valley-question .math-columns article .katex-display { margin:14px 0 16px; }
+.valley-question .valley-guess { margin-top:26px; }
+.valley-question .valley-guess strong { color:var(--rust); }
+.repulsion-question article mark {
   color:var(--blue); font-weight:600; background:#fff1b3;
   padding:0 .12em; border-radius:.12em;
 }
-.wall-event .wall-equation { font-size:28px; }
+.wall-event .wall-equation { font-size:32px; color:var(--blue); }
 .wall-event .wall-equation .katex-display { margin:19px 0 25px; }
 @media (prefers-reduced-motion:no-preference) {
   .wall-event :is(.wall-inside, .wall-outside, .wall-condition, .wall-equation) { transition:opacity .45s; }
 }
-.wall-event:has(.wall-map:not(.placed)) .wall-inside,
-.wall-event:has(.wall-map:not(.tilted, .bulk)) .wall-outside,
-.wall-event:has(.wall-map:not(.solved, .bulk)) .wall-condition {
+.wall-event:has(.wall-map:not(.outlined)) :is(.wall-inside, .wall-outside),
+.wall-event .wall-hidden {
   opacity:0; visibility:hidden;
 }
 .math-slide.is-heuristics .math-columns { grid-template-columns:minmax(0,1fr) 456px; gap:35px; }
+.math-slide.disk-step .math-columns { grid-template-columns:minmax(0,1fr) 395px; gap:26px; }
+.math-slide:is(.capacity,.disk-step) article .katex-display { font-size:34px; color:var(--blue); }
+.capacity .radial, .capacity .radial .controls { font-size:20px; }
+.capacity .radial .heading { font-size:22px; }
 .math-slide .math-columns.solo { display:block; }
 .math-slide .math-columns aside > :is(img,video) { max-width:100%; max-height:413px; margin:auto; }
 .math-columns blockquote { font-size:25px; }
@@ -127,6 +154,15 @@
 .proof-step .katex-display { margin:14px 0 5px; font-size:27px; }
 .proof-step .katex-display > .katex { text-align:left; }
 .is-proof .takeaway { margin-top:24px; }
+.seminar .math-slide :is(.takeaway, blockquote, .theorem-after) { font-size:27px; }
+.seminar .math-slide :is(.takeaway, blockquote) { text-wrap:balance; }
+.seminar .wide-equation .theorem-after .katex-display { font-size:30px; }
+.seminar .is-theorem:not(.numbered-theorem) .theorem-after .katex-display { font-size:31px; }
+.seminar .is-theorem .theorem-after p + div { margin-top:16px; }
+.seminar .is-proof .proof-step { margin-top:34px; }
+.seminar .proof-step .katex-display { font-size:32px; margin:20px 0 8px; }
+.seminar .proof-step .primary-eq .katex-display { font-size:36px; margin:24px 0 10px; }
+.seminar .is-proof .takeaway { margin-top:34px; }
 .math-slide.is-visualization h1 { margin-bottom:21px; font-size:45px; }
 .stage { height:435px; display:flex; align-items:center; justify-content:center; }
 .sim-view .demo-frame { display:grid; place-items:center; height:100%; font:400 48px/1.2 var(--book); font-variant-numeric:tabular-nums; }

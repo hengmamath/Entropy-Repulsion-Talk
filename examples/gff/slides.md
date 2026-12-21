@@ -87,7 +87,7 @@ label: The hard wall
 import BulkDiagram from './BulkDiagram.vue'
 </script>
 
-# How high does the field lift?
+# Question on Repulsion height
 
 ::body::
 

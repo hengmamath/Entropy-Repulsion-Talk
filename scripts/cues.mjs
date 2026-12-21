@@ -1,0 +1,46 @@
+// One prompt for the initial state and for each forward reveal.
+// These are written for the speaker. The audience never sees the cues.
+export const cues=[
+  ['Pause on the negative clusters. Replay once and compare the two averages.'],
+  ['Show the same draw from above. Which walk visits count?', 'Count both orientations of an edge. Recover the single-site update.'],
+  ['Double the resolution, keeping the blue outline fixed.'],
+  ['Only the orange region carries the wall.', 'Every site there must pass at once.', 'Find the negative blue point outside. Why is it allowed?'],
+  ['We fix the average by hand. The full shift is the typical free depth.', 'At half height, picture the fluctuations we have ruled out.', 'At full height, even a successful run is a selected example.', 'Ask what we gain in return for the energy of the lift.'],
+  ['Now impose only the wall. How high will the field rise?', 'Left, fix one site. Right, find the minimum in each free sample.'],
+  ['Follow the ring. Read the signed minimum of this one sample.', 'Let the sample pick the site. How many standard deviations down?', 'Use symmetry and compare expected maxima in two boxes.', 'From the weak limit to clusters. Does the bulk mean match both terms?'],
+  ['What size of saving could the old result miss?', 'Point out the fixed macroscopic margin.', 'Read the two errors separately. Try a trillion.', 'Entropy seems to win at one site. Did the whole disk rise that far?'],
+  ['From one point to the whole disk. How do we measure a uniform shift?'],
+  ['Why would a bump in the middle fool an arithmetic mean?', 'Freeze the plateau. Follow the drop from 17.50 to 1.88.', 'Take one walk step from the rim. Where can the Laplacian live?', 'Read the projection coefficient, then its variance.'],
+  ['Four rings, one site. Read across. Split the harmonic extension.', 'All 96 green dots on the last surface are at zero.', 'Return to the original low point. What will change?', 'Resample. Try Rim, Resample interior, Centre. Independence is before conditioning.'],
+  ['Ask for the second measurement before revealing it.', 'The orange quantity averages rim sites prior to taking expectation.', 'Three quarters versus eleven quarters. Where is the compromise?'],
+  ['Measure the lift on the rim. Look for the cost of lifting less just inside it.'],
+  ['The order was known. The coefficient was not.', 'Measure the threshold from the usual free minimum.', 'Drag right. The white point is the wall left after removing the blue lift.', 'Read the conditional density as a product. Ask how quickly the second factor falls.'],
+  ['Zero weighted average forces us to look near the rim. Count boxes by area.', 'Hold the wall fixed. Watch the count rise while the gap falls.', 'Stop at gap one. Read each row as a product of two competing factors.', 'Move the wall instead. Follow the green 1.00.', 'Choose sites using local fields alone. Can the harmonics rescue them together?', 'Use a large fixed gap for the upper estimate. Explain what the lower estimate needs.'],
+  ['Move just one unit. Pause before writing a balance.', 'This is a guess. Do not differentiate a two-sided bound.', 'Test the guess on both sides. The positive side needs a global bound.', 'Use a unit interval and control the tails. Set the wall back to zero.', 'The same integral also bounds mean absolute error. What is still missing at the centre?'],
+  ['Return to the original point. Could the gap become the next target?'],
+  ['Fit a dyadic disk around the original site.', 'Shrink the wall first. Shrink the field domain while the wall is still at zero.', 'Peel off the rim data. Notice the same radius ratio on the next disk.', 'The maximum absolute value is over the disk. It can lie off this chord.', 'Add the extension back. Why is an error bounded in mean enough?', 'Both estimates hold after conditioning. Follow the two copies of the same logarithm.'],
+  ['Read the inequality as a bound on what is still missing.', 'A logarithm in target height, one halving in physical radius.', 'The price of comparison stays bounded.', 'A small target already, in a very large disk.', 'Stop. Positive association is enough.', 'Distinguish ordinary iterated logs from the table. Return to the original site.'],
+  ['Repeat the point and rim comparison. Leave the bounded-error question on screen.']
+]
+export const headlines=[
+  'How high does the wall push the field?',
+  'Two descriptions of the same field',
+  'One fixed domain, finer mesh',
+  'One constraint at every wall site',
+  'Choosing an average by hand',
+  'The repulsion height',
+  'How deep is the deepest valley?',
+  'The repulsion height to second order',
+  'I. Measuring the common lift',
+  'Capacity and the common lift',
+  'An orthogonal decomposition',
+  'Does the whole disk rise together?',
+  'II. The cost of the hard wall',
+  'Splitting the cost of repulsion',
+  'The critical boundary layer',
+  'Balancing energy and entropy',
+  'III. Back to the bulk',
+  'Recovering the missing height',
+  'Why does log-star appear?',
+  'One wall, two heights'
+]

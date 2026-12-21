@@ -18,13 +18,13 @@ const tex = s => katex.renderToString(s)
       <span style="top:50%;color:var(--rust)" v-html="tex('D_{2^{n-1}}')" />
       <span style="top:82%;color:var(--blue)" v-html="tex('D_{2^{n-2}}')" />
     </div>
-    <figcaption>Schematic · The <b>next wall</b> has half the radius of the <strong>current wall</strong>.</figcaption>
+    <figcaption>The <b>next wall</b> has half the radius of the <strong>current wall</strong>.</figcaption>
   </figure>
 </template>
 <style scoped>
-figure{margin:0 auto;width:395px;font:19px/1.4 var(--text)}
+figure{margin:0 auto;width:395px;font:21px/1.4 var(--text)}
 .disks{position:relative}
 span{position:absolute;left:82%;transform:translateY(-50%);font-size:25px}
-figcaption{margin:19px 0 0;color:var(--muted)}
+figcaption{margin:19px 0 0;color:var(--muted);text-wrap:balance}
 figure figcaption strong{color:var(--rust)}
 </style>

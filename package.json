@@ -6,6 +6,8 @@
     "dev": "slidev slides.md",
     "offline": "node scripts/build.mjs --offline",
     "build": "node scripts/build.mjs",
+    "check": "node scripts/check-math.mjs",
+    "notes": "node scripts/guide.mjs",
     "gff": "slidev gff.md",
     "offline:gff": "node scripts/build.mjs --offline gff.md"
   },

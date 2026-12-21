@@ -145,7 +145,7 @@ watchEffect(() => {
       @keydown.esc="$event.target.blur()" @click.stop @touchstart.stop @touchmove.stop @touchend.stop
       @pointerup="$event.target.blur()" />
     <figcaption>
-      <span>Free field</span><span v-if="size !== span">N = {{ size }}</span><span>Seed {{ seed }}</span>
+      <span>Free field</span><span v-if="size !== span">N = {{ size }}</span><span class="seed">Seed {{ seed }}</span>
       <template v-if="!isPrintMode">
         <span>Drag to rotate</span>
         <button type="button" @click.stop="stopRotation(); angle = home" aria-label="Reset" title="Reset the viewing angle">Reset</button>
@@ -161,8 +161,8 @@ watchEffect(() => {
 canvas { width: 100%; display: block; touch-action: none; cursor: grab; }
 canvas:active { cursor: grabbing; }
 figcaption { display: flex; justify-content: center; gap: 12px; align-items: center; font-size: 16px; color: var(--muted); margin-top: -25px; }
-.field-definition figcaption {gap:9px;margin-top:0}
-.field-definition figcaption > :first-child {display:none}
+.field-definition figcaption {font-size:19px; gap:9px; margin-top:0}
+.field-definition figcaption > :first-child, .field-definition .seed {display:none}
 .field-definition figcaption > :nth-child(2)::before {display:none}
 figcaption > * + *::before { content: '·'; margin-right: 12px; color: var(--muted); }
 button { color: var(--blue); cursor: pointer; }

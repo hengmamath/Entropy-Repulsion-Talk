@@ -93,7 +93,7 @@ figcaption { margin-top:20px; gap:20px; font-size:21px; }
 .domain::before { width:17px; height:13px; background:#e3eff7; border:2px solid; }
 .sites::before { width:9px; height:9px; background:currentColor; }
 .scales { margin-left:auto; gap:5px; }
-button { font:500 17px/30px var(--text); color:var(--muted); min-width:32px; cursor:pointer; }
+button { font:500 20px/32px var(--text); color:var(--muted); min-width:34px; cursor:pointer; }
 button[aria-pressed=true] { color:var(--blue); font-weight:700; box-shadow:inset 0 -2px; }
 button:enabled:hover { color:var(--rust); }
 .play { color:var(--blue); }

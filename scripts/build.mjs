@@ -28,6 +28,8 @@ const html = source
     (_, file) => '<script type="module">' + asset(file).replace(/<\/script/gi, '<\\/script') + '</script>')
 if (!html.includes('<script type="module">') || /(?:href|src)="\.\/assets\//.test(html))
   throw new Error('Unexpected HTML structure. Check the Vite build before sharing.')
+if (!html.includes('gff-talk-file:'))
+  throw new Error('File-specific navigation channels were not added to this export.')
 const file = join(folder, basename(entry, '.md') + '-' + Date.now() + '.html')
 // Keep font licences alongside the font data in the distributable file.
 const credits = ['Inter-OFL.txt','STIX-OFL.txt'].map(name => readFileSync(join('assets/fonts',name),'utf8')).join('\n')

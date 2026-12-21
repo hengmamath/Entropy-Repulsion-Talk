@@ -1,0 +1,20 @@
+/* Only loaded in the embedded mechanism scene. */
+:root { --below:#004bff; --below-label:#003ecf }
+:root[data-theme="light"] {
+  --bg:#fdfcf8; --panel:#fdfcf8; --ink:#132239; --muted:#475c70;
+  --amber:#a33f1c; --sky:#104f7e; --wall:#a52e61; --line:#b4c4cb;
+}
+:root[data-theme="dark"] { --bg:#0e1d30; --panel:#0e1d30; --ink:#f9f8ef; --muted:#bdcedb; --below-label:#92bdff }
+body { height:100%; grid-template-rows:100%; overflow:hidden; --sans:Arial,sans-serif; --serif:Georgia,serif }
+header.top, #btnSide, aside#side { display:none }
+main { grid-template-columns: 1fr }
+#stage { height:100% }
+#hud { top:0; left:0; right:0; gap:0; justify-content:space-between; max-width:none; padding-right:16px }
+.hud-item.big .v { font-size:30px; line-height:1.1; color:var(--below-label) }
+.hud-item .k { font-size:16px; margin:0; color:var(--ink) }
+#legend { left:0; right:24px; bottom:7px; font-size:15px; color:var(--ink) }
+#legend .bar { width:125px; height:12px }
+#legend .below-key { margin-left:auto; display:flex; align-items:center; gap:9px; font:bold 18px/1.25 var(--sans); color:var(--below-label) }
+#legend .below-key .sw { opacity:1; width:17px; height:17px; background:var(--below); margin:0; border-radius:3px }
+#gl { cursor:grab }
+#gl:active { cursor:grabbing }
