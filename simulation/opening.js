@@ -12,14 +12,6 @@ function ease(v) {
   const u=clamp(v)
   return u*u*(3-2*u)
 }
-// Ramp up and down over the first and last 10% of the turn.
-function turn(v) {
-  v = clamp(v)
-  if (v < .1) return 5*v*v/.9
-  if (v > .9) return 1-5*(1-v)*(1-v)/.9
-  return (v-.05)/.9
-}
-
 // Mean draws per site at 4, 6, 7, 8, 9, 10 and 20 s: 0, 1, 2, 3, 5, 10, 512.
 // The playback rate is continuous, including at the start of the chain.
 function updatesPerSite(t) {
@@ -71,22 +63,28 @@ export function openingModel(N,seed) {
     }
     return samples[index]
   }
-  function frame(t) {
+  function frame(t,turn=0,lift=0) {
     // Reveal the footprint only once the disk reaches height zero.
     const contact = chainTime-.15
     const placement = ease((t-wallTime)/(contact-wallTime))
-    const returnToSide = ease((t-liftTime)/1.5)
-    const focus = placement-returnToSide
-    const base = 480-40*focus+22*returnToSide
-    const slope = 11.6+4.8*focus-3.9*returnToSide, scale = 26-9*focus
-    const angle = home+Math.PI/4*turn(t/wallTime)
-    const dx=20.6*40/N, dy=slope*40/N
+    // Raise the elevation from 30 to 36 degrees before the wall enters, then keep the
+    // camera fixed, so every later change on screen is a change of the field.
+    // Dragging adds its own turn (radians) and lift (degrees) to this path.
+    const angle = home+turn, elevation = Math.min(65,Math.max(12,30+6*ease(t/wallTime)+lift))
+    const sine = Math.sin(elevation*Math.PI/180)
+    // Fit the height of the drawing between the top of the canvas and the readout.
+    // The constants leave room for every spike of seed 355 at the default angle.
+    const unit = Math.min(20.6,870/(56.6*sine+12.3))
+    const base = 438+1.15*unit, slope = unit*sine, scale = 1.265*unit
+    const dx=unit*40/N, dy=slope*40/N
     const index = Math.max(0,Math.floor((Math.min(t,duration)-chainTime)*fps+1e-6))
+    const height = -(1-placement)*(Math.abs(min)+2), diskY = base-scale*height
+    const rx = dx*radius, ry = dy*radius, wallAlpha = ease((t-wallTime)/.35)
     return {
-      ...sampleAt(index), angle, base, scale, slope,
-      diskY:base+scale*(1-placement)*(Math.abs(min)+2),
-      dx, dy, rx:dx*radius, ry:dy*radius,
-      wallAlpha:ease((t-wallTime)/.35), focus,
+      ...sampleAt(index), angle, unit, base, scale, slope,
+      diskY, dx, dy, rx, ry, wallAlpha,
+      wall:{height, alpha:wallAlpha, cy:diskY, rx, ry},
+      counting:t<liftTime+1.5, // Leave the zero on screen before the averages replace it.
       projectionAlpha:ease((t-contact)/(chainTime-contact))
     }
   }
@@ -100,29 +98,31 @@ function drawWall(ctx,N,view) {
   ctx.save()
   ctx.globalAlpha=wallAlpha
   ctx.translate(600,diskY)
-  const disk=new Path2D()
-  disk.ellipse(0,0,rx,ry,0,0,2*Math.PI)
-  ctx.fillStyle='rgba(28,119,106,.055)'
-  ctx.fill(disk)
-  ctx.lineWidth=8
-  ctx.strokeStyle='rgba(255,253,245,.85)'
-  ctx.stroke(disk)
-  ctx.strokeStyle='#105b54'
-  ctx.lineWidth=4
+  // The surface renderer paints the disk itself. The rim gives the depth:
+  // light and dashed behind the field, heavy and solid in front of it.
+  const arc=(from,color,width) => {
+    ctx.beginPath()
+    ctx.ellipse(0,0,rx,ry,0,from,from+Math.PI)
+    ctx.strokeStyle=color
+    ctx.lineWidth=width
+    ctx.stroke()
+  }
+  ctx.globalAlpha=.85*wallAlpha
   ctx.setLineDash([11,8])
-  ctx.stroke(disk)
+  arc(Math.PI,'rgba(255,253,245,.8)',5.5)
+  arc(Math.PI,'#105b54',2.8)
+  ctx.globalAlpha=wallAlpha
   ctx.setLineDash([])
-  ctx.beginPath()
-  ctx.ellipse(0,0,rx,ry,0,0,Math.PI)
-  ctx.stroke()
+  arc(0,'rgba(255,253,245,.9)',9.5)
+  arc(0,'#105b54',5.5)
 
   // Draw the sites last so the rim does not cover edge sites. Enlarge
-  // sparse marks smoothly, without changing their centres or the data.
+  // sparse marks slightly and smoothly, without changing their centres or the data.
   if (view.projectionAlpha>0 && below.length) {
     const cs=Math.cos(angle), sn=Math.sin(angle)
     const dots=new Path2D()
     const emphasis=ease(1-below.length/250)
-    const radius=1.86+4.6*emphasis
+    const radius=1.8+1.3*emphasis
     for (const k of below) {
       const a=k%(N+1)-N/2, b=Math.floor(k/(N+1))-N/2
       const x=dx*(cs*a-sn*b), y=dy*(sn*a+cs*b)
@@ -131,7 +131,7 @@ function drawWall(ctx,N,view) {
     }
     ctx.globalAlpha=view.projectionAlpha
     ctx.strokeStyle='rgba(255,255,255,.82)'
-    ctx.lineWidth=.95+2.9*emphasis
+    ctx.lineWidth=1+1.2*emphasis
     ctx.stroke(dots)
     ctx.fillStyle='#00378e'
     ctx.fill(dots)
@@ -143,8 +143,8 @@ export function openingRenderer(N,seed) {
   const model=openingModel(N,seed)
   const draw=makeSurface(N,seed,model.free)
   let previous
-  return (canvas,t) => {
-    const view=model.frame(t)
+  return (canvas,t,turn,lift) => {
+    const view=model.frame(t,turn,lift)
     if (previous?.field !== view.field || previous.angle !== view.angle || previous.slope !== view.slope ||
         previous.diskY !== view.diskY || previous.projectionAlpha !== view.projectionAlpha) {
       draw(canvas,view.angle,view)

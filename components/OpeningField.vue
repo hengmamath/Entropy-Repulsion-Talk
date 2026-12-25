@@ -20,29 +20,55 @@ const label=computed(()=>{
   const average=view.value.perSite
   return average.toFixed(average<10?2:1)+(average===1?' update/site':' updates/site')
 })
-const showCount=computed(()=>view.value.focus>0 || view.value.below.length>0)
+const showCount=computed(()=>view.value.counting || view.value.below.length>0)
 const height = x => (Math.abs(x)<.005?0:x).toFixed(2).replace('-','−')
 // A positive clock encodes a shared start instant, a nonpositive one a paused time.
 const clock=useSharedNumber('opening-time',0,-duration)
-let render, raf, started=false
+// The turn and lift that dragging adds to the camera, in radians and degrees.
+const turn=useSharedNumber('opening-turn',0)
+const lift=useSharedNumber('opening-lift',0,-90,90)
+let render, raf, started=false, stale=false
 function paint(time) {
   if (!canvas.value) return
   render ??= openingRenderer(props.size,props.seed)
   t.value=Math.max(0,Math.min(time,duration))
-  view.value=render(canvas.value,t.value)
+  view.value=render(canvas.value,t.value,turn.value,lift.value)
+  stale=false
 }
 function refresh() {
   cancelAnimationFrame(raf)
   if(!live.value) return
   const now=playing.value ? ((Date.now()-clock.value)/1000)%loopDuration : -clock.value
   const frame=Math.min(duration,Math.floor(now*fps+.000001)/fps)
-  if(!view.value || frame!==t.value) paint(frame)
+  if(!view.value || stale || frame!==t.value) paint(frame)
   if(playing.value) raf=requestAnimationFrame(refresh)
 }
 function play(time) { clock.value=Date.now()-1000*time }
 function toggle() {
   if(playing.value) clock.value=-t.value
   else play(t.value>=duration?0:t.value)
+}
+function replay() {
+  drag=null
+  turn.value=lift.value=0
+  play(0)
+}
+let drag=null, dragged=false
+function grab(e) {
+  if(e.button!==0 || !live.value) return
+  dragged=false
+  drag={x:e.clientX,y:e.clientY,turn:turn.value,lift:lift.value}
+  e.currentTarget.setPointerCapture(e.pointerId)
+}
+function rotate(e) {
+  if(!drag) return
+  const dx=e.clientX-drag.x, dy=e.clientY-drag.y, width=canvas.value.getBoundingClientRect().width
+  // A press that hardly moves is still a click, which plays or pauses.
+  dragged ||= Math.hypot(dx,dy)>4
+  if(!dragged) return
+  // The near side follows the pointer. Dragging down looks from higher up.
+  turn.value=drag.turn - 3*dx/width
+  lift.value=Math.min(29,Math.max(-24,drag.lift+60*dy/width))
 }
 function sync() {
   if(!canvas.value) return
@@ -58,10 +84,11 @@ function sync() {
   }
   refresh()
 }
-useAnimationKeys(live, toggle, () => play(0))
+useAnimationKeys(live, toggle, replay)
 watch(clock,refresh)
+watch([turn,lift],()=>{ stale=true; refresh() })
 watch(live,on=>{
-  if(on && started && playing.value && $renderContext.value==='slide') play(0)
+  if(on && started && playing.value && $renderContext.value==='slide') replay()
   sync()
 })
 onMounted(sync)
@@ -70,9 +97,11 @@ onUnmounted(()=>cancelAnimationFrame(raf))
 
 <template>
   <figure class="field-surface opening">
-    <div class="drawing" @click.stop="toggle">
-      <canvas ref="canvas" width="1200" height="1000" role="img"
-        aria-label="A free field rotates 45 degrees. The disk marks a hard wall at zero. Each dark blue dot marks a site below the wall. The last few dots grow for visibility as heat-bath updates break up the clusters."/>
+    <div class="drawing" @click.stop="dragged || toggle()" @pointerdown.stop="grab" @pointermove="rotate"
+      @pointerup="canvas.blur()" @lostpointercapture="drag=null" @touchstart.stop @touchmove.stop @touchend.stop>
+      <canvas ref="canvas" width="1200" height="1000" role="img" tabindex="0"
+        @keydown.left.stop.prevent="turn+=.1" @keydown.right.stop.prevent="turn-=.1" @keydown.esc="canvas.blur()"
+        aria-label="A free field seen from a corner. The view tips up slightly and then stays fixed. The disk marks a hard wall at zero. Each dark blue dot marks a site below the wall. The last few dots grow slightly for visibility as heat-bath updates break up the clusters. Drag to rotate."/>
       <div class="means count" v-if="view && t>=chainTime && showCount">
         <span>Sites below the wall</span>
         <b>{{ view.below.length.toLocaleString('en-US') }}</b>
@@ -92,7 +121,7 @@ onUnmounted(()=>cancelAnimationFrame(raf))
         </button>
         <input type="range" min="0" :max="duration" step="0.01" :value="t" aria-label="Opening animation"
           :aria-valuetext="phase+', '+label" @input="clock=-Number($event.target.value)" @pointerup="$event.target.blur()"/>
-        <button type="button" aria-label="Replay animation" title="Replay" @click="play(0)">
+        <button type="button" aria-label="Replay animation" title="Replay from the original view" @click="replay">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 3v5h5M3.4 7.5A7 7 0 1 1 4 14"/>
           </svg>
@@ -104,15 +133,16 @@ onUnmounted(()=>cancelAnimationFrame(raf))
 
 <style scoped>
 .opening { margin:0; width:100%; font: 19px/1.25 var(--text); color:var(--muted); font-variant-numeric:tabular-nums }
-.drawing {position:relative;cursor:pointer}
+.drawing {position:relative;cursor:grab;touch-action:none;user-select:none}
+.drawing:active {cursor:grabbing}
 .drawing canvas {width:100%;display:block}
-.means {position:absolute;left:0;right:0;bottom:42px;display:flex;justify-content:center;gap:20px;align-items:baseline;white-space:nowrap}
+.means {position:absolute;left:0;right:0;bottom:32px;display:flex;justify-content:center;gap:20px;align-items:baseline;white-space:nowrap}
 .means span:first-child {color:var(--ink);font-weight:560}
 .means b {display:inline-block;min-width:54px;color:var(--ink);font:600 22px/1.1 var(--book);text-align:right}
 .count {gap:12px;font-size:20px;--dot-color:#00378e}
 .count span::before {content:'';display:inline-block;background:var(--dot-color);border-radius:50%;width:12px;height:12px;margin-right:10px}
 .count b {color:var(--dot-color);font-size:26px;min-width:64px}
-.opening figcaption {display:flex;align-items:center;justify-content:center;gap:12px;height:36px;margin:-33px auto 0;position:relative}
+.opening figcaption {display:flex;align-items:center;justify-content:center;gap:12px;height:36px;margin:-23px auto 0;position:relative}
 .readout {width:350px;text-align:right;white-space:nowrap}
 .phase {color:var(--ink);font-weight:560}
 .metric {margin:0 4px 0 12px}

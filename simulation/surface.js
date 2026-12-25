@@ -52,9 +52,22 @@ export function makeSurface(N, seed, free = freeSample(N, seed)) {
       }
     }
   }
+  // A horizontal disk hides the surface only where the surface lies below it.
+  function drawWall({height:level,alpha,cy,rx,ry}) {
+    for(let j=Math.max(0,Math.ceil(cy-ry));j<=Math.min(height-1,cy+ry);j++) for(let i=Math.ceil(600-rx);i<=600+rx;i++) {
+      const u=(i-600)/rx, v=(j-cy)/ry, k=j*w+i, p=4*k
+      if(u*u+v*v>1 || depth[k]>=level) continue
+      const a=.92*alpha, b=(1-a)*pixels[p+3]/255
+      pixels[p]=(a*128+b*pixels[p])/(a+b)
+      pixels[p+1]=(a*184+b*pixels[p+1])/(a+b)
+      pixels[p+2]=(a*172+b*pixels[p+2])/(a+b)
+      pixels[p+3]=255*(a+b)
+    }
+  }
   return (canvas,angle,view) => {
     h = view?.field ?? free
     const base = view?.base ?? 480
+    const unit = view?.unit ?? 20.6
     const slope = view?.slope ?? 11.6
     const scale = view?.scale ?? 26
     const mask = view?.mask
@@ -70,7 +83,7 @@ export function makeSurface(N, seed, free = freeSample(N, seed)) {
     }
     for(let i=0,k=0;i<=N;i++) for(let j=0;j<=N;j++,k++) {
       const a=(j/N-.5)*40,b=(i/N-.5)*40
-      x[k]=600+20.6*(cs*a-sn*b)
+      x[k]=600+unit*(cs*a-sn*b)
       y[k]=base+slope*(sn*a+cs*b)-scale*h[k]
     }
     for(let i=0;i<N;i++) for(let j=0;j<N;j++) {
@@ -91,6 +104,7 @@ export function makeSurface(N, seed, free = freeSample(N, seed)) {
       for(let j=p;j<p+3;j++) pixels[j]=a*pixels[j]+(1-a)*interiorPixels[j]
       pixels[p+3]=255
     }
+    if(view?.wall?.alpha>0) drawWall(view.wall)
     canvas.getContext('2d').putImageData(image,0,0)
   }
 }

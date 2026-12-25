@@ -1,14 +1,15 @@
 # Entropic repulsion · 50 分钟报告
 
-[离线放映](output/slides-1798216182280.html)　·　[逐步英文讲稿](output/rehearsal-1798213896812.html)　·　[两张 A4 提示单](output/pdf/lectern-cues-1798213899540.pdf)　·　[可编辑源稿](slides.md)
+[离线放映](output/slides-1798224936869.html)　·　[逐步英文讲稿](output/rehearsal-1798225057251.html)　·　[两张 A4 提示单](output/pdf/lectern-cues-1798213899540.pdf)　·　[可编辑源稿](slides.md)
 
-在此工作区可以直接打开[本地预览](http://localhost:3147/)。带去别的电脑放映只用复制第一个 HTML。它包含字体、动画、模拟、讲者视图和全部页内备注。排练页 HTML 也能单独离线打开。当前主文件是项目根目录的 [slides.md](slides.md)。被替换的 24 页版文件备份在 [before-25-pages-20261225.zip](output/before-25-pages-20261225.zip)。
+在此工作区可以直接打开[本地预览](http://localhost:3147/)。带去别的电脑放映只用复制第一个 HTML。它包含字体、动画、模拟、讲者视图和全部页内备注。排练页 HTML 也能单独离线打开。当前主文件是项目根目录的 [slides.md](slides.md)。被替换的 24 页版文件备份在 [before-25-pages-20261225.zip](output/before-25-pages-20261225.zip)，换开场动画之前的文件备份在 [before-opening-plan-3-20261225.zip](output/before-opening-plan-3-20261225.zip)。
 
 ## 现场操作
 
 - 用 Chrome 双击离线文件后，按 `Home` 回到开头，`F` 全屏。按 `S` 打开讲者窗口。双屏时把原窗口放在投影上，**在讲者窗口里翻页和操作**。离线放映时 Slidev 只把讲者视图的页码变化发给观众视图。要关掉讲者窗口，先将鼠标移出幻灯区域，切回放映窗口后再翻页。若浏览器拦截弹窗，可以用主窗口配合手机上的英文提词页。
 - `→` / `←` 逐步展开或返回，`↓` / `↑` 整页切换，`O` 总览，`End` 到结尾。第 6 页从后页返回时恢复第一栏的焦点。本版有 25 页。预览可直接进入 [Section I](http://localhost:3147/#/2)、[Section II](http://localhost:3147/#/12)、[Section III](http://localhost:3147/#/17) 和 [Section IV](http://localhost:3147/#/21)。
 - 在带播放控件的画面用 `P` 暂停或继续，`R` 重播当前动作。拖动进度条可精确定位，键盘焦点还在控件上时按 `Esc` 再翻页。第 2、12 页的章首动画和第 8 页起的逐步动画在系统开启“减少动态效果”时默认显示终点，仍能手动重播。第 18 页的分割滑块是手动参数。
+- 第 1 页的曲面可以用鼠标拖动，播放和暂停时都行。左右拖是转动，向上拖是从更低处看，向下拖是从更高处看。只点一下仍是暂停或继续。按 `R` 恢复视角并重播。
 - 演讲到第 25 页即可结束。有人追问内部点的上界时按 `U`，再按一次看估计，第三次回到结语。这两个讨论画面不占主讲时间。
 - 英文提词页点击任意一行展开相应讲稿。页内 `Start` 表示刚进入，箭头后的数字是同页累计点击数。`Show full notes` 展开全文。纸质版仅保留每一步的时间和动作。
 
@@ -37,16 +38,20 @@
 
 ### 开场 100 秒的口语试讲
 
-原封面的完整备注约 193 个英文词，逐字念会挤压看图的时间。下面这段可以直接试讲，时间点对应本次双窗排练。先开好讲者窗口。第一遍随画面指认，第二遍留时间让听众跟踪变化。
+封面的完整备注约 210 个英文词，逐字念会挤压看图的时间。下面这段可以直接试讲，时间点对应新的开场动画。先开好讲者窗口。第一遍随画面指认，第二遍留时间让听众跟踪变化。
 
 | 累计时间 | 动作 | 英文口语 |
 | --- | --- | --- |
 | 00:00 | `R` 重播 | Watch what happens when a wall meets this random surface. |
-| 00:05 | `P` 暂停 | The disk is at height zero. Every dark blue dot marks a site below the wall. How could the surface get rid of all those dots? |
-| 00:20 | `P` 继续 | Pick one site at a time. Redraw its height given its neighbours. Inside the disk, the new height must be nonnegative. |
-| 00:35 | `P` 暂停 | The dots are gone. Look at the two averages. Why should anything change outside the disk? There is no wall there. |
-| 00:53 | `R` 重播 | Follow the edge this time. A site just outside the disk can have a neighbour inside. A local update can carry the effect of the wall across that edge. |
-| 01:13 | `P` 暂停 | This is one finite run. Now pick one point well inside the disk. Under the hard-wall condition, how high is that point on average? That is the question Maximilian Fels, Oren Louidor and I set out to answer. |
+| 00:05 | `P` 暂停，沿绿圈指一圈 | Inside the green circle there is a wall at height zero. Every dark blue dot marks a site below the wall. How could the surface get rid of all those dots? |
+| 00:20 | `P` 继续 | Pick one site at a time. Redraw its height given its neighbours. Inside the circle, the new height must be nonnegative. |
+| 00:35 | `P` 暂停，指两个平均值 | The dots are long gone, yet the surface kept rising. Inside, the average went from almost zero to more than four. Why should anything change outside the circle? There is no wall there. |
+| 00:53 | `R` 重播 | Follow the edge this time. A site just outside the circle can have a neighbour inside. A local update can carry the effect of the wall across that edge. |
+| 01:13 | `P` 暂停，按住曲面向上拖 | From the side you can see how far the middle has risen. This is one run, chosen for clarity. Pick one point well inside the disk. Under the hard-wall condition, how high is that point on average? That is the question Maximilian Fels, Oren Louidor and I set out to answer. |
+
+两次在动画末尾按 `P` 的时机要准：动画走到 20 秒后只停 2 秒，随后从头循环。错过了就把进度条拖到最右端。
+
+有人问这次运行是否典型时，可以答：“I picked this run because it is easy to read. Over about 600 runs, the final average inside the disk was typically around 4.5.”
 
 01:40 翻到第一节。先指橙色圆盘，再指盘内的蓝点。01:48 进入第 3 页，从协方差和密度解释刚才的单点更新。14:12 进入第二节，15:38 从内部一点移向边沿，24:40 看边沿内侧，35:46 回到中心点。47:31 进入结语。
 
@@ -68,5 +73,5 @@ pnpm notes
 
 - 主稿和 Slidev 英文备注在 [slides.md](slides.md)。章首页使用 [chapter.vue](layouts/chapter.vue) 和 [ChapterDisk.vue](components/ChapterDisk.vue)。正文使用 [inquiry.vue](layouts/inquiry.vue) 和 [inquiry.css](lib/inquiry.css)。图在 [components](components)，离散计算在 [simulation](simulation)，三维视角由 [diskCamera.js](lib/diskCamera.js) 控制，曲面绘制见 [diskView.js](simulation/diskView.js)，逐步动画时钟在 [cue.js](lib/cue.js)。
 - 每次构建都生成新文件名。修改展开次数时同步调整 [timing.mjs](scripts/timing.mjs) 和 [cues.mjs](scripts/cues.mjs)。重新生成的提词页可直接打印 A4。最上面的文件链接指向本次交付版。在 `.vue` 文件里写减去一个括号时，减号后要留空格。UnoCSS 会把 `name-(…)` 当成类名分组，去掉括号，算式就变了。
-- 第 1–12 页的正文和讲者备注与 24 页版逐字相同。论文在 `paper/`，已换成 12 月 25 日版。旧稿可在根目录运行 `pnpm exec slidev slides-before-second-order.md --port 3148` 单独预览。
+- 第 2–12 页的正文和讲者备注与 24 页版逐字相同，第 1 页换了开场动画，备注也相应改了几句。论文在 `paper/`，已换成 12 月 25 日版。旧稿可在根目录运行 `pnpm exec slidev slides-before-second-order.md --port 3148` 单独预览。
 - [数学、图形和验收记录](CHECKS.md) 含原始文献、模拟含义、审查意见与验证范围。[第 22 页的外域比较](DISK-COMPARISON.md) 供作者核对，主讲时不用展开。
