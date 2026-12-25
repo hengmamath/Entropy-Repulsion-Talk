@@ -19,6 +19,7 @@ export function surface(canvas){
   ctx.scale(ratio,ratio)
   const x=new Float64Array(psi.length),y=x.slice(),f=x.slice()
   const n=size/2
+  const probes=[[-9,9],[0,9],[0,0],[9,0],[9,-9]].map(([j,i])=>(i+n)*stride+j+n)
   const faces=[]
   for(let i=0;i<size;i++)for(let j=0;j<size;j++)faces.push(i*stride+j)
   function polygon(indices,fill,stroke,line=.7){
@@ -32,7 +33,7 @@ export function surface(canvas){
     ctx.beginPath();ctx.arc(cx,cy,r,0,2*Math.PI);ctx.fillStyle=color;ctx.fill()
   }
   return function render(position){
-    const relax=Math.min(1,position)
+    const relax=Math.max(0,Math.min(1,position))
     const u=Math.max(0,position-1)
     const angle=.76*(1-u)**2,ax=Math.cos(angle),ay=Math.sin(angle)
     const rise=Math.sin(.35+(Math.PI/2-.35)*u),unit=6.08+.18*u
@@ -67,6 +68,32 @@ export function surface(canvas){
       ctx.beginPath()
       for (const k of corners.slice(1)) ctx.lineTo(x[k],y[k])
       ctx.lineWidth=1.7;ctx.strokeStyle='#104f7e';ctx.stroke()
+    }
+    // Draw the unit shift at five actual sites. Only the arrows grow on
+    // entry. The platform and its energy stay fixed until the first click.
+    if(position<.12){
+      ctx.save()
+      ctx.globalAlpha=1-Math.max(0,position/.12)
+      ctx.lineJoin='round'
+      ctx.lineCap='round'
+      const lift=111*Math.min(1,position+1)
+      for(const k of probes){
+        const base=y[k]+111,tip=base-lift
+        if(lift>10){
+          ctx.beginPath()
+          ctx.moveTo(x[k],base);ctx.lineTo(x[k],tip)
+          ctx.moveTo(x[k]-5,tip+9);ctx.lineTo(x[k],tip);ctx.lineTo(x[k]+5,tip+9)
+          ctx.lineWidth=5;ctx.strokeStyle='#fffaf0';ctx.stroke()
+          ctx.lineWidth=2.5;ctx.strokeStyle='#a33f1c';ctx.stroke()
+        }
+        disc(x[k],base,5.1,'white')
+        disc(x[k],base,3.8,'#104f7e')
+      }
+      ctx.textAlign='center'
+      ctx.font='600 25px "STIX Two Text", serif'
+      ctx.fillStyle='#a33f1c'
+      ctx.fillText('+1',214,49)
+      ctx.restore()
     }
     if(u>0){
       ctx.globalAlpha=u

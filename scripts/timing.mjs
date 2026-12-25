@@ -1,25 +1,30 @@
 // Seconds allocated to the initial state and each forward reveal.
 export const timings=[
   [100],
-  [45,65],
+  [8], // I. The model and the question
+  [37,65],
   [60],
   [25,32,43],
   [43,29,32,36],
   [22,44],
   [20,26,52,38],
-  [53,32,57,36],
-  [14], // I. Measuring the common lift
-  [35,52,65,54],
+  [25,20],
+  [15,15],
+  [20,10,18,9,8],
+  [6], // II. The main results
+  [14,34,17,15],
+  [22,52,36,26],
+  [45,52,65,54],
   [70,24,30,66],
-  [36,40,54],
-  [14], // II. The cost of the hard wall
-  [43,39,44,60],
-  [76,33,74,36,68,73],
-  [58,23,74,61,44],
-  [14], // III. Back to the bulk
-  [22,68,52,46,51,77],
-  [46,22,15,14,20,88],
-  [120],
+  [14], // III. The cost of the hard wall
+  [40,34,42,52],
+  [64,46,62,36,58],
+  [58,56,50,54],
+  [14], // IV. Back to the bulk
+  [26,66,50,44,50,74],
+  [46,22,15,14,20,84],
+  [52,50,52,26],
+  [110],
 ]
 export const minute=seconds=>String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')
 let elapsed=0
@@ -31,6 +36,7 @@ export const runningOrder=timings.flatMap((times,i)=>times.map((seconds,j)=>{
 export const duration=elapsed
 export const openingCues=[
   'Pause on the negative clusters, then again at the two spatial averages. Let the audience see which side of the circle can still be negative.',
+  null,
   'Toggle the heatmap before the density. For the conditional variance, count both orientations of each edge in the sum.',
   'Choose a doubling by hand. We dilate the domain and then rescale the drawing. The lattice spacing in the drawing halves.',
   'Keep the same mesh. Wait for a prediction about the blue point outside before returning to the conditional event.',

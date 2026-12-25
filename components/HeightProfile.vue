@@ -1,0 +1,130 @@
+<script setup>
+import { computed } from 'vue'
+import katex from 'katex'
+import { macros } from '../lib/macros.js'
+import { smoothStep } from '../lib/koch.js'
+import { useCue } from '../lib/cue.js'
+import { layerWidth,bulkHeight,rimHeight,freeProfile,outside,heightProfile } from '../simulation/scales.js'
+const props=defineProps({ step:{type:Number,default:0}, summary:Boolean })
+const tex=s=>katex.renderToString(s,{macros:{...macros}})
+
+// 0: one common lift as a guess. 1: move the site outwards. 2: enlarge the rim.
+const cue=props.summary?null:useCue('profile',()=>props.step,[0,1,2,2],6800,{linear:true})
+const {playing,moving,toggle,replay,seek,u}=cue??{}
+const v=computed(()=>cue?cue.value.value:1)
+const edge=1-layerWidth
+const site=computed(()=>{
+  const p=Math.min(1,v.value)
+  if(p<.42)return edge*smoothStep(p/.42)
+  return p<.7?edge+layerWidth*(p-.42)/.28:1+smoothStep((p-.7)/.3)
+})
+const zoom=computed(()=>smoothStep((v.value-1)/.42))
+const detail=computed(()=>smoothStep((v.value-1.45)/.3))
+const far=computed(()=>1-smoothStep((v.value-1)/.14))
+// Curve labels fade out as the zoom starts and return at their new places.
+const close=computed(()=>zoom.value>.5)
+const label=computed(()=>close.value?smoothStep((zoom.value-.7)/.3):far.value)
+
+// Radii run from -2 to 2. Each axis zooms at a constant rate about one fixed point.
+const width=988, height=246
+const axis=(from,to,size,next)=>{
+  const w=size*(next/size)**zoom.value
+  return [to+(from-to)*(w-next)/(size-next),w]
+}
+const view=computed(()=>{
+  const [x,w]=axis(-2.12,.74,4.24,.42), [y,h]=axis(-3.3,12.4,25.6,10.2)
+  return [r=>(r-x)/w*width, a=>height - (a-y)/h*height]
+})
+const line=points=>{
+  if(!points.length)return ''
+  const [X,Y]=view.value
+  return 'M'+points.map(([r,a])=>X(r).toFixed(2)+' '+Y(a).toFixed(2)).join('L')
+}
+const range=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n)
+const upTo=(a,b,n)=>site.value>a?range(a,Math.min(b,site.value),n).map(r=>[r,heightProfile(r)]):[]
+const mirror=points=>points.map(([r,a])=>[-r,a])
+const bulk=computed(()=>upTo(0,edge,240))
+const rim=computed(()=>upTo(edge,1,2))
+const outer=computed(()=>upTo(1,2,120))
+const guess=[...range(-2,-1,60),...range(1,2,60)].map(r=>[r,bulkHeight*(Math.abs(r)<=1?1:outside(Math.abs(r)))])
+const fall=Array.from({length:80},(_,i)=>{
+  const rho=layerWidth*.93**i
+  return [1-rho,freeProfile(1-rho)]
+})
+const area=computed(()=>{
+  const half=[...bulk.value,...rim.value,...outer.value]
+  return line([[-site.value,0],...mirror(half).reverse(),...half,[site.value,0]])
+})
+const dot=computed(()=>[view.value[0](site.value),view.value[1](heightProfile(site.value)),view.value[1](0)])
+const at=(r,a,dx=0,dy=0)=>({left:(view.value[0](r)+dx)/width*100+'%',top:view.value[1](a)+dy+'px'})
+</script>
+
+<template>
+  <figure class="profile">
+    <div class="plot">
+      <svg :viewBox="'0 0 '+width+' '+height" role="img" aria-label="The height along a diameter. It follows m of the distance to the rim, is flat in the boundary layer, and decays harmonically outside the wall.">
+        <path :d="area" fill="#e9f1f5" :opacity="1-.45*zoom"/>
+        <g v-if="detail>0" :opacity="detail">
+          <path :d="line([[edge,40],[1,40],[1,0],[edge,0]])+'Z'" fill="var(--sand)" opacity=".62"/>
+          <path :d="line(fall)" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-dasharray="7 6"/>
+          <path :d="line([[1,40],[1,0]])" stroke="var(--rust)" stroke-width="1.3"/>
+          <path :d="'M'+view[0](edge)+' 43v-9m0 4.5H'+view[0](1)+'m0 -4.5v9'" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+          <path :d="'M'+(view[0](edge)+26)+' '+(view[1](bulkHeight)+3)+'V'+(view[1](rimHeight)-6)+'m-5 -8l5 8l5 -8'" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+        </g>
+        <path v-if="!summary" :d="line(guess)" fill="none" stroke="#70818e" stroke-width="2" stroke-dasharray="6 5"/>
+        <g :opacity="far">
+          <path :d="line([[-2,0],[2,0]])" stroke="var(--blue)" stroke-width="2.4"/>
+          <path :d="line([[-1,0],[1,0]])" stroke="var(--rust)" stroke-width="6.5"/>
+        </g>
+        <g fill="none" stroke-linejoin="round" stroke-width="3.6">
+          <path v-for="(half,i) in [bulk,mirror(bulk)]" :key="'b'+i" :d="line(half)" stroke="var(--blue)"/>
+          <path v-for="(half,i) in [outer,mirror(outer)]" :key="'o'+i" :d="line(half)" stroke="var(--ink)" stroke-width="3"/>
+          <path v-for="(half,i) in [rim,mirror(rim)]" :key="'r'+i" :d="line(half)" stroke="var(--rust)" stroke-width="6"/>
+        </g>
+        <g v-if="!summary" :opacity="far">
+          <path :d="'M'+dot[0]+' '+dot[1]+'V'+dot[2]" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="3 4"/>
+          <circle :cx="dot[0]" :cy="dot[1]" r="7.4" fill="var(--ink)" stroke="white" stroke-width="2"/>
+          <circle :cx="dot[0]" :cy="dot[2]" r="5" fill="var(--ink)" stroke="white" stroke-width="1.6"/>
+        </g>
+      </svg>
+      <template v-if="far>0">
+        <span v-if="summary" :style="at(-2.08,21.4)" class="note left">Main term for concentric disks<br>of radii 1 and 2, <span v-html="tex('N=10^6')"/></span>
+        <span v-else :style="[at(-2.08,21.4),{opacity:far}]" class="note left">One common lift<br>would give <span v-html="tex('m_N\\,\\psi_{V_N}')"/></span>
+        <span :style="[at(-.62,0,0,-30),{opacity:far}]" class="note rust">hard wall at 0</span>
+        <span :style="[at(-.88,0,0,3),{opacity:far}]" class="rust" v-html="tex('V_N')"/>
+        <span :style="[at(-1.55,0,0,3),{opacity:far}]" class="navy" v-html="tex('W_N')"/>
+        <span v-if="!v" :style="at(site,bulkHeight,26,14)" v-html="tex('x')"/>
+      </template>
+      <span v-if="summary" :style="at(0,bulkHeight,0,14)" class="navy" v-html="tex('m_N')"/>
+      <span v-if="v>.22" :style="[at(close?.8:.5,close?20.3:17.6),{opacity:label*smoothStep((v-.22)/.1)}]" class="navy" v-html="tex('m_{\\rho_{V_N}(x)}')"/>
+      <span v-if="v>.5" :style="[close?at(edge+.045,rimHeight,0,-36):at(edge,rimHeight,-46,20),{opacity:label*smoothStep((v-.5)/.1)}]" class="rust" v-html="tex('m_{N/\\log N}')"/>
+      <span v-if="v>.8&&far>0" :style="[at(1.76,15.4),{opacity:Math.min(far,smoothStep((v-.8)/.1))}]" v-html="tex('\\psi_{V_N}(x)\\,m_{N/\\log N}')"/>
+      <template v-if="detail>0">
+        <span :style="[{left:(view[0](1-layerWidth/2)/width*100)+'%',top:'3px'},{opacity:detail}]" v-html="tex('N/\\log N')"/>
+        <span :style="[at(edge,18.4,-76,-12),{opacity:detail}]" v-html="tex('\\approx2\\sqrt g\\,\\log\\log N')"/>
+        <span :style="[at(.765,bulkHeight,0,-31),{opacity:detail}]" class="navy" v-html="tex('m_N')"/>
+        <span :style="[at(.835,13.9),{opacity:detail}]" class="rust" v-html="tex('V_N')"/>
+        <span :style="[at(1.07,13.9),{opacity:detail}]" class="navy" v-html="tex('W_N\\setminus V_N')"/>
+      </template>
+    </div>
+    <div v-if="!summary" class="tools" @click.stop @pointerdown.stop @touchstart.stop @touchmove.stop @touchend.stop @keydown.stop @keyup.stop @keydown.esc="$event.target.blur()">
+      <span>Main term, concentric disks of radii 1 and 2, <span v-html="tex('N=10^6')"/>. Error not drawn.</span>
+      <template v-if="moving">
+        <input type="range" min="0" max="1" step=".002" :aria-label="step===1?'Move the site outwards':'Enlarge the rim'" :value="u" @input="seek(+$event.target.value)" @pointerup="$event.target.blur()"/>
+        <CueButtons :playing="playing" @toggle="toggle" @replay="replay"/>
+      </template>
+    </div>
+  </figure>
+</template>
+
+<style scoped>
+.plot {position:relative;}
+.plot svg {overflow:hidden;}
+.plot > span {position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:24px;line-height:1.2;}
+.plot > .left {transform:none;}
+.plot > .note {font:500 19px/1.3 var(--text);}
+.plot > .note.left {color:var(--muted);}
+.note :deep(.katex) {font-size:1.12em;}
+.tools {margin-top:9px;}
+.tools input {max-width:260px;margin-left:auto;}
+</style>

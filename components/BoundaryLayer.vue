@@ -8,16 +8,12 @@ const tex=s=>katex.renderToString(s,{macros:{...macros}})
 const ratioText=tex('R=N/'),approxText=tex('R\\approx N/'),sText=tex('s=')
 const countText=tex('\\lfloor4N/R\\rfloor')
 const props=defineProps({step:Number})
-const {value,playing,toggle,replay,seek}=useCue('layer',()=>props.step,[2,5,3,4,4],5050,{linear:true})
-const now=computed(()=>cover(value.value,props.step>=3))
+const {value,playing,toggle,replay,seek}=useCue('layer',()=>props.step,[2,5,5],5050,{linear:true})
+const now=computed(()=>cover(value.value,false))
 const exact=computed(()=>Number.isInteger(now.value.ratio))
 const ratioLabel=computed(()=>exact.value?now.value.ratio:now.value.ratio.toFixed(2))
 const gap=computed(()=>now.value.gap.toFixed(2).replace('-','−'))
 const colour=computed(()=>now.value.gap>1.02?'var(--rust)':now.value.gap<.98?'var(--blue)':'var(--teal)')
-function adjust(e) {
-  const p=Number(e.target.value)
-  seek(props.step===1?(p-2)/3:props.step===2?(5-p)/2:p-3)
-}
 </script>
 
 <template>
@@ -47,9 +43,8 @@ function adjust(e) {
     </figcaption>
     <figcaption v-else class="values first">Schematic packing · <span v-html="countText"/> boxes</figcaption>
     <div v-if="step>0" class="tools" @click.stop @pointerdown.stop @touchstart.stop @touchmove.stop @touchend.stop @keydown.stop @keyup.stop @keydown.esc="$event.target.blur()">
-      <span>{{step===3?'Raise the target':step===2?'Find gap 1':'Shrink R'}}</span>
-      <input type="range" :aria-label="step===3?'Raise the target':step===2?'Find unit gap':'Shrink the strip'" :min="step===1?2:3" :max="step===3?4:5"
-        step=".002" :value="value" @input="adjust" @pointerup="$event.target.blur()"/>
+      <span>Shrink R</span>
+      <input type="range" aria-label="Shrink the strip" min="2" max="5" step=".002" :value="value" @input="seek((+$event.target.value-2)/3)" @pointerup="$event.target.blur()"/>
       <CueButtons :playing="playing" @toggle="toggle" @replay="replay"/>
     </div>
   </figure>

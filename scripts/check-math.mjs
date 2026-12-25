@@ -6,7 +6,9 @@ import { stride, rim, interior, equilibrium, imin, min, valley, drawing, edgePro
 import { energyAt } from '../simulation/potentialView.js'
 import { mesh, project, hidden, siteAt, valleyAnchor, valleyPose, splitPose } from '../simulation/diskView.js'
 import { row } from '../simulation/valleySlice.js'
-import { cover, trajectory as targets } from '../simulation/scales.js'
+import { cover, trajectory as targets, layerWidth, bulkHeight, rimHeight, heightProfile, beta, gapAt, boxCost, targetFor, splitCost, cheapest, flat } from '../simulation/scales.js'
+import { boundary } from '../lib/lattice.js'
+import { snowflake } from '../lib/koch.js'
 const max=(list,f)=>list.reduce((v,k)=>Math.max(v,Math.abs(f(k))),0)
 const total=(list,f)=>list.reduce((v,k)=>v+f(k),0)
 const near=(x,y,tol=1e-10)=>assert.ok(Math.abs(x-y)<tol, x+' != '+y)
@@ -57,6 +59,38 @@ for(let j=0;j<=96;j++){
   }
 }
 console.log('Verified both turns at 97 poses, all probes on the two scripted draws and all row anchors.')
+
+// Check the dashed contour independently, projecting onto every wall edge.
+// Positive signed distance means the site is inside the polygon.
+function wallDistance(x,y,wall) {
+  let inside=false, best=Infinity
+  let [a,b]=wall.at(-1)
+  for(const [c,d] of wall) {
+    const dx=c-a, dy=d-b
+    if((b>y)!==(d>y) && a+(y-b)*dx/dy>x) inside=!inside
+    const u=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy)))
+    best=Math.min(best,(x-a-u*dx)**2+(y-b-u*dy)**2)
+    a=c
+    b=d
+  }
+  return (inside?1:-1)*Math.sqrt(best)
+}
+const margin=5*440/64
+let insetError=0
+for(let frame=0;frame<=180;frame++){
+  const {wall,bulk}=snowflake(frame/180,margin)
+  assert.ok(wall.every(([x,y])=>Math.max(Math.abs(x),Math.abs(y))<151.25))
+  assert.ok(wallDistance(-3*440/64,-2*440/64,wall)>margin)
+  near(wall[0][0]-bulk[0][0],margin,.002)
+  for(let i=0;i<bulk.length;i++){
+    const [x,y]=bulk[i], [u,v]=bulk[(i+1)%bulk.length]
+    near(wallDistance(x,y,wall),margin,1e-8)
+    insetError=Math.max(insetError,Math.abs(wallDistance((x+u)/2,(y+v)/2,wall)-margin))
+  }
+  if(frame===180) assert.equal(wall.length,3*4**4)
+}
+assert.ok(insetError<.06)
+console.log('Koch wall at 181 poses, max inset midpoint error in drawing units',insetError)
 
 // Cross-check the sine transform on both code paths. For a vector of mode
 // coefficients, twice the quadratic cost equals their squared Euclidean norm.
@@ -180,3 +214,63 @@ for(let k=1;k<series.length;k++)near(series[k],2*Math.sqrt(g)*Math.log(series[k-
 assert.deepEqual(series.map(t=>t.toFixed(2)),['68.52','6.75','3.05','1.78','0.92'])
 for(let n=5;n<=1024;n++)assert.ok(2*Math.sqrt(g)*Math.log(height(n))<=height(n-1))
 console.log('deterministic target iteration',series)
+
+// Pages 14 and 25: the main term of Theorem 1 (ii) for disks of radii 1 and 2, N = 10^6.
+const m=R=>Math.sqrt(g)*(2*Math.log(R)-.75*Math.log(Math.log(R)))
+const N=1e6
+for(let i=0;i<=2000;i++){
+ const r=i/1000, rho=Math.max(N*(1-r),N/Math.log(N))
+ near(heightProfile(r),r<=1?m(rho):m(N/Math.log(N))*Math.log(2/r)/Math.log(2),1e-9)
+ if(i)assert.ok(heightProfile(r)<=heightProfile(r-1e-3))
+}
+assert.ok(1-layerWidth<1&&heightProfile(1-layerWidth/2)===rimHeight)
+near(heightProfile(2),0)
+console.log('profile',bulkHeight,'to',rimHeight,'drop',bulkHeight-rimHeight,'against',2*Math.sqrt(g)*Math.log(Math.log(N)))
+
+// Page 19: with the gap equal to one at R = N/2^k, the layers add up to order e^{beta s}.
+const sums=[]
+for(let k=4;k<=11;k++){
+ const s=targetFor(k), cost=j=>2**j*boxCost(gapAt(j,s))
+ near(gapAt(k,s),1)
+ for(let j=k;j<20;j++)assert.ok(cost(j+1)<cost(j))
+ sums.push(Array.from({length:40},(_,j)=>cost(j+1)).reduce((a,b)=>a+b)*Math.exp(-beta*s))
+}
+assert.ok(Math.min(...sums)>6&&Math.max(...sums)<11)
+near(beta,1/(2*Math.sqrt(g)))
+console.log('layer sums over e^{beta s}',Math.min(...sums),'to',Math.max(...sums))
+
+// Page 20: the cheapest split follows 2 sqrt(g) log t and its window does not widen.
+const shifts=[],widths=[]
+for(let t=bulkHeight;t<1e5;t*=1.3){
+ const s=cheapest(t), low=splitCost(t,s)
+ for(let u=-8;u<=8;u+=.05)assert.ok(splitCost(t,s+u)>low*(1-1e-12))
+ shifts.push(s-2*Math.sqrt(g)*Math.log(t))
+ const inside=[]
+ for(let u=-8;u<=8;u+=.01)if(splitCost(t,s+u)<low+t)inside.push(u)
+ widths.push(inside.at(-1)-inside[0])
+}
+assert.ok(Math.min(...shifts)>1.4&&Math.max(...shifts)<2.1)
+assert.ok(widths.every((w,i)=>!i||w<widths[i-1]+.015)) // grid step .01
+console.log('cheapest split minus 2 sqrt(g) log t',shifts[0],'to',shifts.at(-1),'window',Math.min(...widths),'to',Math.max(...widths))
+
+// Page 24: at every position on Gamma the convex wall region stays in Q_M and W_N in D_{2M}.
+const {M,R,reach,radius,rho,shape}=flat
+const outline=boundary.split(' ').map(p=>p.split(',').map(Number))
+assert.ok(outline.length>100&&rho<R)
+// Signed distance to the rounded square, positive inside.
+const depth=(x,y)=>{const a=Math.abs(x)-M/2,b=Math.abs(y)-M/2;return M/2-Math.hypot(Math.max(a,0),Math.max(b,0))-Math.min(Math.max(a,b),0)}
+let crosses=false
+for(let y=-reach;y<=reach;y++){
+ near(depth(M-R,y),R)
+ for(let a=0;a<360;a++){
+   const u=Math.cos(a*Math.PI/180),v=Math.sin(a*Math.PI/180)
+   assert.ok(depth(M-R+rho-radius+radius*u,y+radius*v)>0)
+ }
+ for(const [a,b] of outline){
+   const p=[M-R+rho-radius+shape*a,y-shape*b]
+   assert.ok(Math.hypot(...p)<2*M)
+   if(depth(...p)<0)crosses=true
+ }
+}
+assert.ok(crosses)
+console.log('wall region inside the flat-sided wall at',2*reach+1,'positions, outer domain crosses its side')

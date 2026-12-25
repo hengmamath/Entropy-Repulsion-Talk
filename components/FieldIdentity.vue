@@ -54,7 +54,8 @@ function move(e){
     const k=siteAt((e.clientX-r.left)*scale,(e.clientY-r.top)*scale)
     if(k!==null)probe.value=k
   }else{
-    turn(drag.az-(e.clientX-drag.x)*scale*.65,drag.el+(e.clientY-drag.y)*scale*.35)
+    // Keep the space in "- (": UnoCSS rewrites name-(…) in .vue files and drops the brackets.
+    turn(drag.az - (e.clientX-drag.x)*scale*.65,drag.el+(e.clientY-drag.y)*scale*.35)
   }
 }
 function pick(site){pause();probe.value=site}

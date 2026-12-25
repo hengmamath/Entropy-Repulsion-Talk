@@ -1,4 +1,4 @@
-/* Only the content pages in Sections I–III opt into this typography. */
+/* Only slides using the inquiry layout opt into this typography. */
 .math-slide.is-inquiry {
   --teal:#086e63;
   --pale:#e4eff5;
@@ -83,6 +83,13 @@
 .is-inquiry .layer-math td {font-size:26px;}
 .is-inquiry .layer-math th {font:500 19px/1.45 var(--text);color:var(--muted);}
 .is-inquiry .layer-math td:nth-child(2),.is-inquiry .layer-math td:nth-child(3),.is-inquiry .layer-math th:nth-child(2),.is-inquiry .layer-math th:nth-child(3) {text-align:center;}
+
+.is-inquiry .profile-text {min-height:158px;}
+.is-inquiry .legend {font-size:25px;}
+.is-inquiry .narrow {font-size:27px;}
+.is-inquiry .heights {margin-top:18px;padding-top:12px;border-top:1px solid var(--hair);font-size:26px;}
+.is-inquiry .heights section + section {padding-left:26px;border-left:1px solid var(--hair);}
+.is-inquiry .heights p + p {margin-top:6px;}
 
 .is-inquiry .rim-comparison {font-size:29px;margin:26px 0 32px}
 .is-inquiry .iteration-shift {margin:0 0 25px;}

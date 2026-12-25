@@ -1,6 +1,8 @@
 # My GFF Talk
 
-当前主稿是根目录的 [slides.md](slides.md)，共 20 页。请直接编辑这份主稿。完整的操作说明、时间表和导出文件见[排练指南](REHEARSAL.md)。
+当前主稿是根目录的 [slides.md](slides.md)，共 25 页，依据 12 月 25 日版论文。请直接编辑这份主稿。操作说明、时间表和导出文件见[排练指南](REHEARSAL.md)，改了哪些页、依据论文哪些行，见 [CHECKS.md](CHECKS.md) 的第一节。
+
+[第一节](http://localhost:3147/#/2)介绍模型和问题，第 1–12 页的内容与 24 页版相同。[第二节](http://localhost:3147/#/12)给出主要结果：[第 13 页](http://localhost:3147/#/13?clicks=1)是定理 1 (i)，[第 14 页](http://localhost:3147/#/14?clicks=1)是定理 1 (ii)。[第三节](http://localhost:3147/#/17)讨论硬墙的代价，证明思路在[第 19 页](http://localhost:3147/#/19)和[第 20 页](http://localhost:3147/#/20)。[第四节](http://localhost:3147/#/21)先证墙内每一点的下界，再用[第 24 页](http://localhost:3147/#/24)处理边沿附近和盘外。
 
 在项目根目录运行 `pnpm dev --port 3147` 打开[本地预览](http://localhost:3147/)。用 `pnpm check` 检查数学计算，`pnpm offline` 生成离线放映文件，`pnpm notes` 生成英文提词页。
 
