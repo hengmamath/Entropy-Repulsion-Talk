@@ -1,10 +1,11 @@
 import { freeSample, makeSurface } from './surface.js'
 import engine from './engine.js'
 
-export const wallTime = 3
-export const chainTime = 4
-const liftTime = 10
-export const duration = 20
+export const wallTime = .5
+export const chainTime = 1.5
+const liftTime = 7.5
+const turnTime = 12.5
+export const duration = 17.5
 export const fps = 30
 const home = .67
 const clamp = v => Math.min(1, Math.max(0,v))
@@ -12,15 +13,15 @@ function ease(v) {
   const u=clamp(v)
   return u*u*(3-2*u)
 }
-// Mean draws per site at 4, 6, 7, 8, 9, 10 and 20 s: 0, 1, 2, 3, 5, 10, 512.
-// The playback rate is continuous, including at the start of the chain.
+// Mean draws per site at 1.5, 3.5, 4.5, 5.5, 6.5, 7.5 and 12.5 s: 0, 1, 2, 3, 5, 10, 1024.
+// The averages climb like the logarithm of this count and are close to their equilibrium values by 1024.
+// Doubling it about every 0.75 s from 7.5 s on therefore shows a steady rise.
 function updatesPerSite(t) {
   const s = t-chainTime
   if (s <= 2) return s*s/4
   if (s <= 4) return s-1
   if (t <= liftTime) return s-1+(s-4)**2+Math.max(0,s-5)**2
-  const u = t-liftTime
-  return 10+7*u+4.32*u*u
+  return 10*102.4**((t-liftTime)/(turnTime-liftTime))
 }
 
 export function openingModel(N,seed) {
@@ -49,42 +50,55 @@ export function openingModel(N,seed) {
     return {field, below, updates, perSite:updates/sites, inside:inside/insideCount, outside:outside/outsideCount}
   }
   const samples=[snapshot(free)]
-  function sampleAt(index) {
-    // Only the playback rate changes. Run every intermediate local update.
-    // Cache actual states so backward seeks and presenter views agree.
-    while(samples.length<=index) {
-      const target=Math.round(sites*updatesPerSite(chainTime+samples.length/fps))
-      for (;updates<target;updates++) {
-        const pick=Math.floor(scan.u()*sites)
-        const k=(1+Math.floor(pick/(N-1)))*width+1+pick%(N-1)
-        engine.heatBath(field,mask,bath,0,k,width)
-      }
-      samples.push(snapshot(field.slice()))
+  const last=(turnTime-chainTime)*fps
+  // Only the playback rate changes. Run every intermediate local update.
+  // Cache actual states so backward seeks and presenter views agree.
+  function run(limit=Infinity) {
+    const target=Math.round(sites*updatesPerSite(chainTime+samples.length/fps))
+    for (const stop=Math.min(target,updates+limit);updates<stop;updates++) {
+      const pick=Math.floor(scan.u()*sites)
+      const k=(1+Math.floor(pick/(N-1)))*width+1+pick%(N-1)
+      engine.heatBath(field,mask,bath,0,k,width)
     }
+    if (updates===target) samples.push(snapshot(field.slice()))
+  }
+  function sampleAt(index) {
+    while(samples.length<=index) run()
     return samples[index]
   }
+  // The last samples are costly, above all with two windows open, so run ahead in idle time.
+  let started=false
+  function ahead(idle) {
+    while(samples.length<=last && idle.timeRemaining()>1) run(1e4)
+    if(samples.length<=last) requestIdleCallback(ahead)
+  }
   function frame(t,turn=0,lift=0) {
+    if(t>0 && !started) {
+      started=true
+      globalThis.requestIdleCallback?.(ahead)
+    }
     // Reveal the footprint only once the disk reaches height zero.
     const contact = chainTime-.15
     const placement = ease((t-wallTime)/(contact-wallTime))
-    // Raise the elevation from 30 to 36 degrees before the wall enters, then keep the
-    // camera fixed, so every later change on screen is a change of the field.
-    // Dragging adds its own turn (radians) and lift (degrees) to this path.
-    const angle = home+turn, elevation = Math.min(65,Math.max(12,30+6*ease(t/wallTime)+lift))
+    // The camera and the field never change together. Hold the view while the chain runs,
+    // then stop the field and turn by 90 degrees, which returns the square to the same outline.
+    // Dragging adds its own turn (radians) and lift (degrees).
+    const angle = home+Math.PI/2*ease((t-turnTime)/(duration-turnTime))+turn
+    const elevation = Math.min(65,Math.max(12,36+lift))
     const sine = Math.sin(elevation*Math.PI/180)
     // Fit the height of the drawing between the top of the canvas and the readout.
-    // The constants leave room for every spike of seed 355 at the default angle.
+    // The constants leave room for every spike of seed 340 at the default angle.
     const unit = Math.min(20.6,870/(56.6*sine+12.3))
-    const base = 438+1.15*unit, slope = unit*sine, scale = 1.265*unit
+    const base = 410+1.15*unit, slope = unit*sine, scale = 1.265*unit
     const dx=unit*40/N, dy=slope*40/N
-    const index = Math.max(0,Math.floor((Math.min(t,duration)-chainTime)*fps+1e-6))
+    const index = Math.max(0,Math.floor((Math.min(t,turnTime)-chainTime)*fps+1e-6))
     const height = -(1-placement)*(Math.abs(min)+2), diskY = base-scale*height
     const rx = dx*radius, ry = dy*radius, wallAlpha = ease((t-wallTime)/.35)
     return {
       ...sampleAt(index), angle, unit, base, scale, slope,
       diskY, dx, dy, rx, ry, wallAlpha,
       wall:{height, alpha:wallAlpha, cy:diskY, rx, ry},
-      counting:t<liftTime+1.5, // Leave the zero on screen before the averages replace it.
+      counting:t<liftTime+1, // Leave the zero on screen before the averages replace it.
       projectionAlpha:ease((t-contact)/(chainTime-contact))
     }
   }

@@ -1,8 +1,8 @@
 # Entropic repulsion · 50 分钟报告
 
-[离线放映](output/slides-1798224936869.html)　·　[逐步英文讲稿](output/rehearsal-1798225057251.html)　·　[两张 A4 提示单](output/pdf/lectern-cues-1798213899540.pdf)　·　[可编辑源稿](slides.md)
+[离线放映](output/slides-1798236312519.html)　·　[逐步英文讲稿](output/rehearsal-1798236074752.html)　·　[两张 A4 提示单](output/pdf/lectern-cues-1798213899540.pdf)　·　[可编辑源稿](slides.md)
 
-在此工作区可以直接打开[本地预览](http://localhost:3147/)。带去别的电脑放映只用复制第一个 HTML。它包含字体、动画、模拟、讲者视图和全部页内备注。排练页 HTML 也能单独离线打开。当前主文件是项目根目录的 [slides.md](slides.md)。被替换的 24 页版文件备份在 [before-25-pages-20261225.zip](output/before-25-pages-20261225.zip)，换开场动画之前的文件备份在 [before-opening-plan-3-20261225.zip](output/before-opening-plan-3-20261225.zip)。
+在此工作区可以直接打开[本地预览](http://localhost:3147/)。带去别的电脑放映只用复制第一个 HTML。它包含字体、动画、模拟、讲者视图和全部页内备注。排练页 HTML 也能单独离线打开。当前主文件是项目根目录的 [slides.md](slides.md)。被替换的 24 页版文件备份在 [before-25-pages-20261225.zip](output/before-25-pages-20261225.zip)，两次修改开场动画之前的文件备份在 [before-opening-plan-3-20261225.zip](output/before-opening-plan-3-20261225.zip) 和 [before-opening-plan-4-20261226.zip](output/before-opening-plan-4-20261226.zip)。
 
 ## 现场操作
 
@@ -38,20 +38,20 @@
 
 ### 开场 100 秒的口语试讲
 
-封面的完整备注约 210 个英文词，逐字念会挤压看图的时间。下面这段可以直接试讲，时间点对应新的开场动画。先开好讲者窗口。第一遍随画面指认，第二遍留时间让听众跟踪变化。
+封面的完整备注约 220 个英文词，逐字念会挤压看图的时间。下面这段可以直接试讲，时间点对应新的开场动画。先开好讲者窗口，把进度条拖到最左端，画面停在自由场上。第一遍随画面指认，第二遍留时间让听众跟踪变化。
 
 | 累计时间 | 动作 | 英文口语 |
 | --- | --- | --- |
-| 00:00 | `R` 重播 | Watch what happens when a wall meets this random surface. |
+| 00:00 | 00:03 按 `P` 播放 | Watch what happens when a wall meets this random surface. |
 | 00:05 | `P` 暂停，沿绿圈指一圈 | Inside the green circle there is a wall at height zero. Every dark blue dot marks a site below the wall. How could the surface get rid of all those dots? |
 | 00:20 | `P` 继续 | Pick one site at a time. Redraw its height given its neighbours. Inside the circle, the new height must be nonnegative. |
-| 00:35 | `P` 暂停，指两个平均值 | The dots are long gone, yet the surface kept rising. Inside, the average went from almost zero to more than four. Why should anything change outside the circle? There is no wall there. |
+| 00:36 | `P` 暂停，指两个平均值 | The dots are long gone, yet the surface kept rising. Inside, the average went from almost zero to about five. Why should anything change outside the circle? There is no wall there. |
 | 00:53 | `R` 重播 | Follow the edge this time. A site just outside the circle can have a neighbour inside. A local update can carry the effect of the wall across that edge. |
-| 01:13 | `P` 暂停，按住曲面向上拖 | From the side you can see how far the middle has risen. This is one run, chosen for clarity. Pick one point well inside the disk. Under the hard-wall condition, how high is that point on average? That is the question Maximilian Fels, Oren Louidor and I set out to answer. |
+| 01:11 | `P` 暂停，按住曲面向上拖 | From the side you can see how far the middle has risen. This is one run, chosen for clarity. Pick one point well inside the disk. Under the hard-wall condition, how high is that point on average? That is the question Maximilian Fels, Oren Louidor and I set out to answer. |
 
-两次在动画末尾按 `P` 的时机要准：动画走到 20 秒后只停 2 秒，随后从头循环。错过了就把进度条拖到最右端。
+动画在 12.5 秒时停住场，镜头用 5 秒转 90°，这时画面的变化只来自视角。两次在末尾按 `P` 的时机要准：动画走到 17.5 秒后只停 2 秒，随后从头循环。错过了就把进度条拖到最右端。第一次暂停宜早，墙放好约 1 秒后蓝点还成片，再晚就散开了。
 
-有人问这次运行是否典型时，可以答：“I picked this run because it is easy to read. Over about 600 runs, the final average inside the disk was typically around 4.5.”
+有人问这次运行是否典型时，可以答：“I picked this run because it is easy to read. Over about a thousand runs, the final average inside the disk was typically around 4.8.”
 
 01:40 翻到第一节。先指橙色圆盘，再指盘内的蓝点。01:48 进入第 3 页，从协方差和密度解释刚才的单点更新。14:12 进入第二节，15:38 从内部一点移向边沿，24:40 看边沿内侧，35:46 回到中心点。47:31 进入结语。
 

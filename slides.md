@@ -35,16 +35,17 @@ Joint work with
 
 ::figure::
 
-<OpeningField :seed="355" :size="128" />
+<OpeningField :seed="340" :size="128" />
 
 <!--
 Warm peaks rise above zero and blue valleys dip below it.
-The view tips up slightly and then stays fixed. Now put a disk at height zero under the middle of the interface.
+Now put a disk at height zero under the middle of the interface.
 Each dark blue dot on the disk marks a site where the field is still negative. Watch the clusters break up. The last few dots grow a little so you can see them. The green disk itself shows only where the field dips below it.
 At each step we choose one interior site uniformly with replacement and resample its height given its four neighbours. Inside the disk we truncate the Gaussian at zero.
 During initialization a negative site inside the disk disappears from the map the first time we update it. Once the count reaches zero the field satisfies the constraint.
 Watch the mean outside the disk. The neighbouring heights transmit the effect of the wall beyond its edge.
 The two means are spatial averages of the current configuration. Playback speeds up. Updates per site gives the total number of draws divided by the number of interior sites.
+After about a thousand updates per site the averages have nearly levelled off. Then the field stops and the view turns by 90 degrees.
 This is one finite trajectory. How high is the conditional mean at a point deep inside the disk?
 This is joint work with Maximilian Fels and Oren Louidor.
 -->

@@ -18,7 +18,7 @@ const label=computed(()=>{
   if(t.value<wallTime) return 'N = '+props.size
   if(t.value<chainTime) return 'Circular disk'
   const average=view.value.perSite
-  return average.toFixed(average<10?2:1)+(average===1?' update/site':' updates/site')
+  return (average<10?average.toFixed(2):Math.round(average).toLocaleString('en-US'))+(average===1?' update/site':' updates/site')
 })
 const showCount=computed(()=>view.value.counting || view.value.below.length>0)
 const height = x => (Math.abs(x)<.005?0:x).toFixed(2).replace('-','−')
@@ -39,7 +39,8 @@ function refresh() {
   cancelAnimationFrame(raf)
   if(!live.value) return
   const now=playing.value ? ((Date.now()-clock.value)/1000)%loopDuration : -clock.value
-  const frame=Math.min(duration,Math.floor(now*fps+.000001)/fps)
+  // The camera moves at 60 frames a second, the chain at 30.
+  const frame=Math.min(duration,Math.floor(now*2*fps+.000001)/(2*fps))
   if(!view.value || stale || frame!==t.value) paint(frame)
   if(playing.value) raf=requestAnimationFrame(refresh)
 }
@@ -101,7 +102,7 @@ onUnmounted(()=>cancelAnimationFrame(raf))
       @pointerup="canvas.blur()" @lostpointercapture="drag=null" @touchstart.stop @touchmove.stop @touchend.stop>
       <canvas ref="canvas" width="1200" height="1000" role="img" tabindex="0"
         @keydown.left.stop.prevent="turn+=.1" @keydown.right.stop.prevent="turn-=.1" @keydown.esc="canvas.blur()"
-        aria-label="A free field seen from a corner. The view tips up slightly and then stays fixed. The disk marks a hard wall at zero. Each dark blue dot marks a site below the wall. The last few dots grow slightly for visibility as heat-bath updates break up the clusters. Drag to rotate."/>
+        aria-label="A free field seen from a corner. The disk marks a hard wall at zero. Each dark blue dot marks a site below the wall. The last few dots grow slightly for visibility as heat-bath updates break up the clusters. When the averages have nearly levelled off, the field stops and the view turns by 90 degrees. Drag to rotate."/>
       <div class="means count" v-if="view && t>=chainTime && showCount">
         <span>Sites below the wall</span>
         <b>{{ view.below.length.toLocaleString('en-US') }}</b>
