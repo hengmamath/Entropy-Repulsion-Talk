@@ -73,5 +73,5 @@ pnpm notes
 
 - 主稿和 Slidev 英文备注在 [slides.md](slides.md)。章首页使用 [chapter.vue](layouts/chapter.vue) 和 [ChapterDisk.vue](components/ChapterDisk.vue)。正文使用 [inquiry.vue](layouts/inquiry.vue) 和 [inquiry.css](lib/inquiry.css)。图在 [components](components)，离散计算在 [simulation](simulation)，三维视角由 [diskCamera.js](lib/diskCamera.js) 控制，曲面绘制见 [diskView.js](simulation/diskView.js)，逐步动画时钟在 [cue.js](lib/cue.js)。
 - 每次构建都生成新文件名。修改展开次数时同步调整 [timing.mjs](scripts/timing.mjs) 和 [cues.mjs](scripts/cues.mjs)。重新生成的提词页可直接打印 A4。最上面的文件链接指向本次交付版。在 `.vue` 文件里写减去一个括号时，减号后要留空格。UnoCSS 会把 `name-(…)` 当成类名分组，去掉括号，算式就变了。
-- 第 2–12 页的正文和讲者备注与 24 页版逐字相同，第 1 页换了开场动画，备注也相应改了几句。论文在 `paper/`，已换成 12 月 25 日版。旧稿可在根目录运行 `pnpm exec slidev slides-before-second-order.md --port 3148` 单独预览。
+- 第 2–12 页的正文和讲者备注与 24 页版逐字相同，第 1 页换了开场动画，备注也相应改了几句。依据的是 12 月 25 日版论文，论文不放在本目录，在上一级的 `GFF_Talk/paper/`。旧稿可在根目录运行 `pnpm exec slidev slides-before-second-order.md --port 3148` 单独预览。
 - [数学、图形和验收记录](CHECKS.md) 含原始文献、模拟含义、审查意见与验证范围。[第 22 页的外域比较](DISK-COMPARISON.md) 供作者核对，主讲时不用展开。
