@@ -3,7 +3,7 @@ import { computed, ref, shallowRef, watch, onMounted, onUnmounted } from 'vue'
 import { useIsSlideActive, useSlideContext } from '@slidev/client'
 import { useSharedNumber } from '../lib/speaker.js'
 import { useAnimationKeys } from '../lib/animation.js'
-import { duration, wallTime, chainTime, fps, openingRenderer } from '../simulation/opening.js'
+import { duration, wallTime, chainTime, fps, tilt, openingRenderer } from '../simulation/opening.js'
 
 const props = defineProps({ seed: {type:Number,default:37}, size: {type:Number,required:true} })
 const active = useIsSlideActive()
@@ -12,7 +12,7 @@ const live = computed(()=>active.value && ['slide','presenter'].includes($render
 const canvas=ref(null), view=shallowRef(null)
 const t=ref(0)
 const playing=computed(()=>clock.value>0)
-const loopDuration=duration+2 // Leave the final averages visible before restarting.
+const loopDuration=30 // Seconds. The final view stays until the animation restarts.
 const phase=computed(()=>t.value<wallTime?'Free field':t.value<chainTime?'Placing the wall':'Heat bath')
 const label=computed(()=>{
   if(t.value<wallTime) return 'N = '+props.size
@@ -69,7 +69,7 @@ function rotate(e) {
   if(!dragged) return
   // The near side follows the pointer. Dragging down looks from higher up.
   turn.value=drag.turn - 3*dx/width
-  lift.value=Math.min(29,Math.max(-24,drag.lift+60*dy/width))
+  lift.value=Math.min(65-tilt,Math.max(12-tilt,drag.lift+60*dy/width))
 }
 function sync() {
   if(!canvas.value) return
@@ -102,7 +102,7 @@ onUnmounted(()=>cancelAnimationFrame(raf))
       @pointerup="canvas.blur()" @lostpointercapture="drag=null" @touchstart.stop @touchmove.stop @touchend.stop>
       <canvas ref="canvas" width="1200" height="1000" role="img" tabindex="0"
         @keydown.left.stop.prevent="turn+=.1" @keydown.right.stop.prevent="turn-=.1" @keydown.esc="canvas.blur()"
-        aria-label="A free field seen from a corner. The disk marks a hard wall at zero. Each dark blue dot marks a site below the wall. The last few dots grow slightly for visibility as heat-bath updates break up the clusters. When the averages have nearly levelled off, the field stops and the view turns by 90 degrees. Drag to rotate."/>
+        aria-label="A free field seen from a corner. The disk marks a hard wall at zero. Each dark blue dot marks a site below the wall. The last few dots grow slightly for visibility as heat-bath updates break up the clusters. When the averages rise only slowly, the field stops and the view turns until an edge of the square faces the viewer. It then sinks, rests in the side view and ends below the wall, looking up through it. Drag to rotate."/>
       <div class="means count" v-if="view && t>=chainTime && showCount">
         <span>Sites below the wall</span>
         <b>{{ view.below.length.toLocaleString('en-US') }}</b>

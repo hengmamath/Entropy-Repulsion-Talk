@@ -45,7 +45,7 @@ At each step we choose one interior site uniformly with replacement and resample
 During initialization a negative site inside the disk disappears from the map the first time we update it. Once the count reaches zero the field satisfies the constraint.
 Watch the mean outside the disk. The neighbouring heights transmit the effect of the wall beyond its edge.
 The two means are spatial averages of the current configuration. Playback speeds up. Updates per site gives the total number of draws divided by the number of interior sites.
-After about a thousand updates per site the averages have nearly levelled off. Then the field stops and the view turns by 90 degrees.
+After about five hundred updates per site the averages rise only slowly. Then the field stops. The view turns until one edge of the square faces us, and sinks. It rests for a moment in the side view and ends below the wall, looking up through it. The blue spikes hang down only outside the disk.
 This is one finite trajectory. How high is the conditional mean at a point deep inside the disk?
 This is joint work with Maximilian Fels and Oren Louidor.
 -->

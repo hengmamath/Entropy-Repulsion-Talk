@@ -1,28 +1,52 @@
-import { freeSample, makeSurface } from './surface.js'
+import { freeSample, makeSurface, projection } from './surface.js'
 import engine from './engine.js'
 
 export const wallTime = .5
 export const chainTime = 1.5
 const liftTime = 7.5
-const turnTime = 12.5
-export const duration = 17.5
+const turnTime = 12
+const tipTime = 14
+const sideTime = 16
+const sinkTime = 17
+export const duration = 19
 export const fps = 30
-const home = .67
+// The camera looks at the centre of the wall. The square is 40 wide.
+const eye = 120 // Distance of the viewer.
+const home = .67, facing = Math.PI/2 // A corner points at the viewer first, and an edge faces the viewer last.
+export const tilt = 45 // Degrees above the horizon at the start.
+const below = 30 // Degrees below it at the end.
 const clamp = v => Math.min(1, Math.max(0,v))
 function ease(v) {
   const u=clamp(v)
   return u*u*(3-2*u)
 }
-// Mean draws per site at 1.5, 3.5, 4.5, 5.5, 6.5, 7.5 and 12.5 s: 0, 1, 2, 3, 5, 10, 1024.
-// The averages climb like the logarithm of this count and are close to their equilibrium values by 1024.
-// Doubling it about every 0.75 s from 7.5 s on therefore shows a steady rise.
+// Mean draws per site at 1.5, 3.5, 4.5, 5.5, 6.5, 7.5 and 12 s: 0, 1, 2, 3, 5, 10, 512.
+// The averages climb like the logarithm of this count and are still about half a unit below equilibrium at 512.
+// Doubling it about every 0.8 s from 7.5 s on therefore shows a steady rise.
 function updatesPerSite(t) {
   const s = t-chainTime
   if (s <= 2) return s*s/4
   if (s <= 4) return s-1
   if (t <= liftTime) return s-1+(s-4)**2+Math.max(0,s-5)**2
-  return 10*102.4**((t-liftTime)/(turnTime-liftTime))
+  return 10*51.2**((t-liftTime)/(turnTime-liftTime))
 }
+
+// Fit the drawing between the top of the canvas and the readout. A few fixed points around the
+// field stand in for it, so the zoom does not follow single spikes: the corners of the square,
+// taller spikes further in, and the raised field over the wall.
+function zoom(camera,radius,corners) {
+  const at = projection({...camera,angle:0,unit:1,base:0})
+  const points = [at(0,radius,8.5),at(0,-radius,8.5)]
+  for (const u of corners) for (const [reach,height] of [[28.28,1.5],[21.21,4.5]])
+    points.push(at(reach*Math.cos(u),reach*Math.sin(u),height),at(reach*Math.cos(u),reach*Math.sin(u),-height))
+  const need = [
+    Math.max(...points.map(p=>Math.abs(p.x-600)))/572,
+    Math.max(...points.map(p=>-p.y))/(camera.base-40),
+    Math.max(...points.map(p=>p.y))/(845-camera.base)
+  ]
+  return need.reduce((sum,x)=>sum+x**16,0)**(-1/16) // A smooth version of 1/max.
+}
+const everyDirection = Array.from({length:8},(_,i)=>i*Math.PI/4)
 
 export function openingModel(N,seed) {
   const mask = engine.shapeMask(N,'disk')
@@ -80,24 +104,24 @@ export function openingModel(N,seed) {
     // Reveal the footprint only once the disk reaches height zero.
     const contact = chainTime-.15
     const placement = ease((t-wallTime)/(contact-wallTime))
-    // The camera and the field never change together. Hold the view while the chain runs,
-    // then stop the field and turn by 90 degrees, which returns the square to the same outline.
+    // The camera and the field never change together. Hold the view while the chain runs, then stop
+    // the field and make one movement at a time: turn until an edge of the square faces the viewer,
+    // sink to the side view, rest there, and sink on to end looking up through the wall.
     // Dragging adds its own turn (radians) and lift (degrees).
-    const angle = home+Math.PI/2*ease((t-turnTime)/(duration-turnTime))+turn
-    const elevation = Math.min(65,Math.max(12,36+lift))
-    const sine = Math.sin(elevation*Math.PI/180)
-    // Fit the height of the drawing between the top of the canvas and the readout.
-    // The constants leave room for every spike of seed 340 at the default angle.
-    const unit = Math.min(20.6,870/(56.6*sine+12.3))
-    const base = 410+1.15*unit, slope = unit*sine, scale = 1.265*unit
-    const dx=unit*40/N, dy=slope*40/N
+    const tip = ease((t-tipTime)/(sideTime-tipTime))
+    const angle = home+(facing-home)*ease((t-turnTime)/(tipTime-turnTime))+turn
+    const elevation = Math.min(65,Math.max(12,tilt+lift))-tilt*tip-below*ease((t-sinkTime)/(duration-sinkTime))
+    const sine = Math.sin(elevation*Math.PI/180), cosine = Math.cos(elevation*Math.PI/180)
+    const camera = {angle, sine, cosine, eye, base:445-70*sine}
+    // Leave room for every direction at first, so turning does not zoom. Move closer while tipping.
+    const size = radius*40/N, corners = [1,3,5,7].map(i=>angle+i*Math.PI/4)
+    camera.unit = (1-tip)*zoom(camera,size,everyDirection)+tip*zoom(camera,size,corners)
     const index = Math.max(0,Math.floor((Math.min(t,turnTime)-chainTime)*fps+1e-6))
-    const height = -(1-placement)*(Math.abs(min)+2), diskY = base-scale*height
-    const rx = dx*radius, ry = dy*radius, wallAlpha = ease((t-wallTime)/.35)
+    const height = -(1-placement)*(Math.abs(min)+2), wallAlpha = ease((t-wallTime)/.35)
     return {
-      ...sampleAt(index), angle, unit, base, scale, slope,
-      diskY, dx, dy, rx, ry, wallAlpha,
-      wall:{height, alpha:wallAlpha, cy:diskY, rx, ry},
+      ...sampleAt(index), wallAlpha,
+      camera,
+      wall:{height, radius:size, alpha:wallAlpha*(sine<0?.18:.92)}, // Glass from below.
       counting:t<liftTime+1, // Leave the zero on screen before the averages replace it.
       projectionAlpha:ease((t-contact)/(chainTime-contact))
     }
@@ -105,41 +129,55 @@ export function openingModel(N,seed) {
   return {free,mask,frame}
 }
 
-// Orthogonal projection along the height axis. Use the surface's exact
-// lattice basis, so even a site hidden behind a peak has a visible footprint.
-function drawWall(ctx,N,view) {
-  const {rx,ry,dx,dy,diskY,angle,below,wallAlpha} = view
-  ctx.save()
-  ctx.globalAlpha=wallAlpha
-  ctx.translate(600,diskY)
-  // The surface renderer paints the disk itself. The rim gives the depth:
-  // light and dashed behind the field, heavy and solid in front of it.
-  const arc=(from,color,width) => {
+// The surface renderer paints the disk itself. Its rim gives the depth. From above the near half is
+// heavy and solid, and the far half, behind the field, is light and dashed. From below both are solid.
+function drawWall(ctx,N,view,hidden) {
+  const {camera,wall,below,wallAlpha} = view
+  const under = camera.sine<0
+  const place = projection({...camera,angle:0}) // The disk looks the same from every side.
+  const rim = Array.from({length:361},(_,i) => {
+    const u=i*Math.PI/180
+    return place(wall.radius*Math.cos(u),wall.radius*Math.sin(u),wall.height)
+  })
+  function arc(from,color,width,alpha,shown=()=>true) {
     ctx.beginPath()
-    ctx.ellipse(0,0,rx,ry,0,from,from+Math.PI)
+    for(let i=from,pen=false;i<=from+180;i++) {
+      const p=rim[i]
+      if(!shown(p)) pen=false
+      else if(pen) ctx.lineTo(p.x,p.y)
+      else { ctx.moveTo(p.x,p.y); pen=true }
+    }
+    ctx.globalAlpha=alpha*wallAlpha
     ctx.strokeStyle=color
     ctx.lineWidth=width
     ctx.stroke()
   }
-  ctx.globalAlpha=.85*wallAlpha
-  ctx.setLineDash([11,8])
-  arc(Math.PI,'rgba(255,253,245,.8)',5.5)
-  arc(Math.PI,'#105b54',2.8)
-  ctx.globalAlpha=wallAlpha
-  ctx.setLineDash([])
-  arc(0,'rgba(255,253,245,.9)',9.5)
-  arc(0,'#105b54',5.5)
+  ctx.save()
+  if(under) {
+    // In the side view the whole rim shows as a line. Sinking, let the field in front of it cover it.
+    const ghost=1-ease(-camera.sine/.2)
+    for(const [from,width] of [[180,3.2],[0,5.5]]) {
+      if(ghost>0) arc(from,'#105b54',width,ghost,hidden)
+      arc(from,'rgba(255,253,245,.85)',width+3.2,1,p=>!hidden(p))
+      arc(from,'#105b54',width,1,p=>!hidden(p))
+    }
+  } else {
+    ctx.setLineDash([11,8])
+    arc(180,'rgba(255,253,245,.8)',5.5,.85)
+    arc(180,'#105b54',2.8,.85)
+    ctx.setLineDash([])
+    arc(0,'rgba(255,253,245,.9)',9.5,1)
+    arc(0,'#105b54',5.5,1)
+  }
 
   // Draw the sites last so the rim does not cover edge sites. Enlarge
   // sparse marks slightly and smoothly, without changing their centres or the data.
   if (view.projectionAlpha>0 && below.length) {
-    const cs=Math.cos(angle), sn=Math.sin(angle)
-    const dots=new Path2D()
+    const site=projection(camera), dots=new Path2D()
     const emphasis=ease(1-below.length/250)
     const radius=1.8+1.3*emphasis
     for (const k of below) {
-      const a=k%(N+1)-N/2, b=Math.floor(k/(N+1))-N/2
-      const x=dx*(cs*a-sn*b), y=dy*(sn*a+cs*b)
+      const {x,y}=site((k%(N+1)/N-.5)*40,(Math.floor(k/(N+1))/N-.5)*40,wall.height)
       dots.moveTo(x+radius,y)
       dots.arc(x,y,radius,0,2*Math.PI)
     }
@@ -159,10 +197,12 @@ export function openingRenderer(N,seed) {
   let previous
   return (canvas,t,turn,lift) => {
     const view=model.frame(t,turn,lift)
-    if (previous?.field !== view.field || previous.angle !== view.angle || previous.slope !== view.slope ||
-        previous.diskY !== view.diskY || previous.projectionAlpha !== view.projectionAlpha) {
-      draw(canvas,view.angle,view)
-      if (view.wallAlpha>0) drawWall(canvas.getContext('2d'),N,view)
+    const same = previous?.field===view.field && previous.projectionAlpha===view.projectionAlpha &&
+      previous.wall.height===view.wall.height && previous.wallAlpha===view.wallAlpha &&
+      ['angle','sine','unit','base'].every(k => previous.camera[k]===view.camera[k])
+    if (!same) {
+      const hidden=draw(canvas,view.camera.angle,view)
+      if (view.wallAlpha>0) drawWall(canvas.getContext('2d'),N,view,hidden)
       previous=view
     }
     return view

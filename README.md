@@ -16,7 +16,7 @@
 
 - 用左右键逐步展开，用上下键整页切换。F 全屏，O 总览，S 开演讲者窗口。
 - 第 1–5 页和第 7 页播放动画时，P 暂停或继续，R 从头重播。在第 2 页的热图上按 R，会返回动画并重播。绘图模式下 R 仍选矩形工具。
-- 第 1 页默认循环播放同一段 17.5 秒的动画，每轮结束停留 2 秒，方便读出平均高度。仰角固定为 36°。0.5–1.5 秒从下方放入零高度的圆盘，只有曲面低于圆盘的地方才露出绿色。1.5–7.5 秒观察圆盘上深蓝色的负值簇破碎、消失，读数为盘内仍低于零的格点数。8.5 秒起改为显示当前样本的盘内外空间平均高度。12.5–17.5 秒场停住，镜头转 90°。每步在全域内部格点中均匀有放回选一点做热浴，只有盘内截断。播放逐渐加快，最终每个内部格点平均更新 1024 次。点击图形暂停或继续，左右拖动图形转动曲面，上下拖动改变仰角。拖动进度条可以定位，回转箭头重播并恢复视角。系统开启减少动态效果时需手动播放。旧版与主稿共用这个动画，旧版用种子 2026，主稿用种子 340。
+- 第 1 页默认循环播放同一段动画，每轮 30 秒：动画走 19 秒，最后的画面停 11 秒，方便看清画面和平均高度。画面按透视绘制，开头仰角 45°，一个角对着观众。0.5–1.5 秒从下方放入零高度的圆盘，只有曲面低于圆盘的地方才露出绿色。1.5–7.5 秒观察圆盘上深蓝色的负值簇破碎、消失，读数为盘内仍低于零的格点数。8.5 秒起改为显示当前样本的盘内外空间平均高度。12 秒时场停住，之后只有镜头在动：12–14 秒转约 52°，让一条边正对观众，14–16 秒降到侧视，停到 17 秒，再用 2 秒沉到墙下方 30°，透过圆盘仰视。每步在全域内部格点中均匀有放回选一点做热浴，只有盘内截断。播放逐渐加快，最终每个内部格点平均更新 512 次。点击图形暂停或继续，左右拖动图形转动曲面，上下拖动改变仰角。拖动进度条可以定位，回转箭头重播并恢复视角。系统开启减少动态效果时需手动播放。旧版与主稿共用这个动画，旧版用种子 2026，主稿用种子 340。
 - 第 2 页展示 N = 128、种子 222 的无约束场，30 秒转一圈。拖动可接管旋转，Reset 恢复视角，Heatmap 切换到俯视图，3D view 返回。
 - 第 3 页固定蓝色区域，依次显示 N = 8、16、32、64 时的格点。点数字可以停在相应的尺度，右侧按钮可暂停、继续或重播。
 - 第 4 页沿用第 3 页的格点。橙色圆盘画完后，右侧同时出现红蓝两条说明，停在俯视图。第一次按右方向键显示条件事件及公式。第二次按键后，镜头直接降至 6° 仰角，显示完整曲面，再淡化盘外部分。蓝点标出盘外一处负值。两段动画均可暂停、拖动或重播，开启减少动态效果时各段直接显示末帧。
@@ -48,4 +48,4 @@ starter.md 是空白骨架。gff.md、examples/gff/slides.md 和 walk.md 是继�
 
 ## 数值演示源文件
 
-simulation/engine.js 取自所提供模拟的 src/engine.js，改用 ES module 并导出原有的单点更新函数 heatBath。simulation/opening.js 负责封面随机选点、播放节奏、镜头和负值投影，封面的圆盘由 simulation/surface.js 与曲面一起绘制。components/LatticeApproximation.vue 绘制第 3 页的格点。第 5 页由 components/HeatBathTriptych.vue 控制播放和焦点，simulation/triptych.js 生成轨迹，simulation/triptychSurface.js 绘制曲面。旧版单样本抬升演示保留在 components/MechanismScene.vue。simulation/mechanism.js 复用原网页的机制场景，simulation/mechanism.css 只调整内嵌版的排版。simulation/demo.html 是原 dist/gff-entropic-repulsion.html 的独立副本，场高度和穿墙点已改用讲稿配色，放映时会移除原网页外部字体请求。数值设置与检查见 FIGURES.md。
+simulation/engine.js 取自所提供模拟的 src/engine.js，改用 ES module 并导出原有的单点更新函数 heatBath。simulation/opening.js 负责封面随机选点、播放节奏、镜头和负值投影，封面的圆盘由 simulation/surface.js 与曲面一起按透视绘制。components/LatticeApproximation.vue 绘制第 3 页的格点。第 5 页由 components/HeatBathTriptych.vue 控制播放和焦点，simulation/triptych.js 生成轨迹，simulation/triptychSurface.js 绘制曲面。旧版单样本抬升演示保留在 components/MechanismScene.vue。simulation/mechanism.js 复用原网页的机制场景，simulation/mechanism.css 只调整内嵌版的排版。simulation/demo.html 是原 dist/gff-entropic-repulsion.html 的独立副本，场高度和穿墙点已改用讲稿配色，放映时会移除原网页外部字体请求。数值设置与检查见 FIGURES.md。

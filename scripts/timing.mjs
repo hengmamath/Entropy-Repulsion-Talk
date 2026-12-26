@@ -35,7 +35,7 @@ export const runningOrder=timings.flatMap((times,i)=>times.map((seconds,j)=>{
 }))
 export const duration=elapsed
 export const openingCues=[
-  'Pause on the negative clusters, then again at the two spatial averages. Drag up for a low view of the raised middle. Let the audience see which side of the circle can still be negative.',
+  'Pause on the negative clusters, then again at the end, looking up from below with the two spatial averages on screen. On the replay, stop in the side view to show the raised middle. Let the audience see which side of the circle can still be negative.',
   null,
   'Toggle the heatmap before the density. For the conditional variance, count both orientations of each edge in the sum.',
   'Choose a doubling by hand. We dilate the domain and then rescale the drawing. The lattice spacing in the drawing halves.',
