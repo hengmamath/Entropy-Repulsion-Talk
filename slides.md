@@ -605,7 +605,7 @@ $$
 </div>
 </div>
 </div>
-<div class="credit">Suggested by Fels, Louidor and Wu (2026)</div>
+<div class="credit">Conjectured by Fels, Louidor and Wu (2026)</div>
 </article>
 </div>
 
@@ -628,7 +628,7 @@ On the tree the GFF has the same kind of energy as on page three, one square for
 
 [click] Zoom in. Roy found a gap of order $\log n$. Fels, Hartung and Louidor identified it up to a bounded error. The logarithm here is to base two. The compromise changes the second term.
 
-[click] Think of $n$ generations as $\log N$ scales. Fels, Louidor and Wu suggested a similar gap in the plane. Does the plane follow the tree?
+[click] Think of $n$ generations as $\log N$ scales. Fels, Louidor and Wu conjectured a similar gap in the plane. Does the plane follow the tree?
 
 **Pause for three to five seconds.**
 
@@ -645,8 +645,6 @@ clicks: 0
 
 # The main *results*
 
-Does the plane follow the tree?
-
 <!--
 **6 s · reach 14:16**
 
@@ -659,32 +657,34 @@ section: II
 level: 2
 label: Back to the plane
 class: height-answer
-clicks: 3
+clicks: 1
 ---
 
-# Repulsion height in the bulk
+# Entropy wins in the bulk, even to second order
 
-<div v-if="$clicks<3" class="spread wider">
+<div class="spread wider">
 <article class="copy">
 
-Fix $\delta>0$. We say that $x\in V_N$ is in the **bulk** if
+Fix $\delta>0$. For $x$ in the **bulk**, $\dist(x/N,\sV^c)\ge\delta$,
 
 <div class="equation">
 
 $$
-\dist(x/N,\sV^c)\ge\delta.
+\E[h_x^{W_N}\mid\Omega^{W_N}_{V_N,+}]=m_N+O(\log^\star N).
 $$
 
 </div>
 
-<div v-if="$clicks>=1" class="bar enter">
+<div class="question" style="color:var(--blue)">Entropy wins at second order,<br>unlike on the tree.</div>
+
+<div v-if="$clicks" class="bar enter">
 
 **Theorem 1 (i) · Fels, Louidor and Ma**
 
-Fix $\sV\Subset\sW$. There is $C=C(\sV,\sW)$ such that, for<br>
-every $\delta>0$, all large $N$ and all $x$ in the bulk,
+For **any domains** $\sV\Subset\sW$ there is $C$ such that,<br>
+for every $\delta>0$, all large $N$ and all $x$ in the bulk,
 
-<div class="equation navy" style="font-size:28px;border-bottom:var(--fine)">
+<div class="equation compact" style="font-size:28px">
 
 $$
 m_N-C\log^\star N
@@ -694,45 +694,22 @@ $$
 
 </div>
 
-<div v-if="$clicks===2" class="enter gap">
-
-<strong style="color:#b21d27">Entropy wins even at second order.</strong>
-
-</div>
 </div>
 </article>
 
-<BulkSite bulk :step="$clicks" />
-
+<div>
+<HeightGauges v-show="!$clicks" :step="$clicks" />
+<BulkSite v-show="$clicks" bulk :step="$clicks" />
 </div>
 
-<div v-else class="enter">
-<div class="equation navy">
-
-$$
-\E\big[h_x^{W_N}\mid\Omega^{W_N}_{V_N,+}\big]
-=m_N+o(\log\log N)\qquad\text{in the bulk}.
-$$
-
-</div>
-
-<CompromiseTable />
-
-<div class="question aside">How much of that height is shared by the whole disk?</div>
 </div>
 
 <!--
-**1 min 20 s · reach 15:36**
+**1 min 14 s · reach 15:30**
 
-The orange circle marks the edge of the wall. Fix a positive margin $\delta$ before taking the limit. The sites on or inside the dashed circle are in the bulk.
+The conjecture was a gap of order $\log\log N$, as on the tree. Watch the picture on the right. In the bulk of the plane the gap closes. Bulk means that x keeps a fixed fraction of N away from the edge of the wall. There the repulsion height is $m_N$, up to log-star. Start at $N$ and keep taking natural logarithms until the result is at most one. The number of steps is $\log^\star N$. This is negligible next to $\log\log N$. Before, we knew that entropy wins at first order. In the bulk it also wins at second order.
 
-[click] Here is our first result. Watch the disk turn into a Koch snowflake. The dashed curve still marks the same distance from the edge. Even the outer boundary could be fractal. The first two terms are universal. The constant depends only on the two domains. The margin decides how large N has to be.
-
-The upper error is bounded. For the lower bound, start at $N$ and keep taking natural logarithms until the result is at most one. The number of steps is $\log^\star N$.
-
-[click] Both errors are negligible on the scale of $\log\log N$. In the bulk, the repulsion height matches the expected depth of the deepest valley through second order.
-
-[click] In higher dimensions we see a compromise immediately. On the tree we have to look one order further. In the plane we still see no gap on that scale. Did the whole disk rise that far?
+[click] Here is the precise statement. The upper error is bounded. Watch the disk turn into a Koch snowflake. The dashed curve still marks the same distance from the edge. Even the outer boundary could be fractal. The first two terms are universal. The constant depends only on the two domains. The margin decides how large N has to be. This was the bulk. Did the whole disk rise that far?
 -->
 
 ---
@@ -750,27 +727,21 @@ clicks: 3
 
 <div class="profile-text">
 
-<div v-if="!$clicks">
-
-Let $\sV$ be **convex** with $C^{1,1}$ boundary. In the bulk, the height is $m_N+O(\log^\star N)$.
-
-<div class="question gap">
+<div v-if="!$clicks" class="question">
 
 Move $x$ towards the rim. Does the height stay at $m_N$?
 
 </div>
 
-</div>
-
 <div v-else class="enter">
 
-**Theorem 1 (ii)** &nbsp;Let $\sV$ be convex with $C^{1,1}$ boundary. Uniformly in $x\in W_N$,
+**Theorem 1 (ii)** &nbsp;Let $\sV$ be **convex** with $C^{1,1}$ boundary. Uniformly in $x\in W_N$,
 
-<div class="equation compact navy">
+<div class="equation compact">
 
 $$
 \E[h_x^{W_N}\mid\Omega^{W_N}_{V_N,+}]
-=\psi_{V_N}(x)\Bigl[\,m_{\rho_{V_N}(x)\,\vee\,\frac N{\log N}}+O(\log^\star N)\Bigr].
+=\psi_{V_N}(x)\Bigl[\,\textcolor{#104f7e}{m_{\rho_{V_N}(x)\textcolor{#a33f1c}{\,\vee\,\frac N{\log N}}}}+O(\log^\star N)\Bigr].
 $$
 
 </div>
@@ -793,33 +764,20 @@ Near the rim the height **stops falling** at $m_{N/\log N}=m_N-2\sqrt g\,\log\lo
 
 </div>
 
-<div v-else class="enter">
-
-<CompromiseTable rim />
-
-<div class="equation compact rust">
-
-$$
-\E[h_x^{W_N}\mid\Omega^{W_N}_{V_N,+}]
-=m_N-2\sqrt g\,\log\log N+O(\log^\star N)
-\qquad\text{on }\partial_{\mathrm{in}}V_N.
-$$
-
-</div>
-
-<div class="question">The compromise is there. We just had to look in the right place.</div>
-</div>
+<HeightGauges v-show="$clicks===3" class="enter" full :step="$clicks">
+<div class="question">At the rim, the plane follows the tree.<br>The compromise is there. We just had to look in the right place.</div>
+</HeightGauges>
 
 <!--
-**2 min 16 s · reach 17:52**
+**2 min 22 s · reach 17:52**
 
-Take a convex wall region with a smooth boundary. We know the height in the bulk. If the disk rose as one piece, every wall site would sit near $m_N$ right up to the rim. That is the dashed line. Move the site outwards. What should happen?
+We know the height in the bulk. If the disk rose as one piece, every wall site would sit near $m_N$ right up to the rim. That is the dashed line. Move the site outwards. What should happen?
 
-[click] Here is the second part of our theorem. One formula covers every site of the outer domain. Follow the dot. Inside, the height is m of the distance to the rim. That is the depth of the deepest valley in the largest disk that still fits around x. Then the dot reaches the rust piece and the height stops falling. This layer has width $N/\log N$. Outside the wall we see the harmonic extension. The factor psi is the chance that a walk from x reaches the wall region before it leaves the outer domain. We draw the main term for N equal to one million. The log-star error is left out.
+[click] Here is the second part of our theorem, for a convex wall region with a smooth boundary. One formula covers every site of the outer domain. Its colours match the curve. Follow the dot. Inside, the height is m of the distance to the rim. That is the depth of the deepest valley in the largest disk that still fits around x. Then the dot reaches the rust piece and the height stops falling. This layer has width $N/\log N$. Outside the wall we see the harmonic extension. The factor psi is the chance that a walk from x reaches the wall region before it leaves the outer domain. We draw the main term for N equal to one million. The log-star error is left out.
 
 [click] Zoom in on the rim. The dashed curve keeps falling. The field does not follow it. Within distance $N/\log N$ of the edge the height stays at one level, up to log-star. That level is below $m_N$ by about $2\sqrt g\,\log\log N$. This is the order of the second term in $m_N$. So near the rim there is a loss at second order. Have we seen this before?
 
-[click] Remember the binary tree? There the gap is at every leaf. In the plane it sits in a thin layer along the rim. Look at the last two rows. Same field, same wall, another site. The compromise is there. We just had to look in the right place. What fixes the height at the rim? And how does the bulk recover the rest?
+[click] Does the plane follow the tree? In the bulk it does not. At the rim it does. Compare the two levels. On the tree the height is m at depth $n-\log_2 n$. Put N equal to $2^n$, and this depth becomes the scale $N/\log N$. So the two gaps agree, not only in order. Why the rim? By symmetry, every leaf of the tree counts as boundary. In the plane only the rim does. The compromise is there. We just had to look in the right place. What fixes the height at the rim? And how does the bulk recover the rest?
 -->
 
 ---
