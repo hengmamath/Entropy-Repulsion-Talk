@@ -93,6 +93,7 @@
 .is-inquiry .heights {margin-top:18px;padding-top:12px;border-top:1px solid var(--hair);font-size:26px;}
 .is-inquiry .heights section + section {padding-left:26px;border-left:1px solid var(--hair);}
 .is-inquiry .heights p + p {margin-top:6px;}
+.is-inquiry .thanks {margin-top:56px;text-align:center;font:600 60px/1.15 var(--book);color:var(--blue);}
 
 .is-inquiry .rim-comparison {font-size:29px;margin:26px 0 32px}
 .is-inquiry .iteration-shift {margin:0 0 25px;}

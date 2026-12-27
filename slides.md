@@ -1899,7 +1899,7 @@ level: 2
 title: One wall, two heights
 label: Entropic repulsion · Fels, Louidor and M.
 class: return-wall
-clicks: 0
+clicks: 1
 ---
 
 <Discussion>
@@ -1908,6 +1908,8 @@ clicks: 0
 # One wall, two heights
 
 <HeightProfile summary />
+
+<div v-if="!$clicks">
 
 <div class="spread even heights">
 <section>
@@ -1931,6 +1933,10 @@ The height of the common lift.
 Can the error $O(\log^\star N)$ be replaced by a constant?
 
 </div>
+
+</div>
+
+<div v-else class="thanks enter">Thank you for your attention!</div>
 </template>
 
 <template #geometry>
@@ -2011,7 +2017,9 @@ Come back to the opening experiment. It was tempting to think of a single height
 
 But a site in the middle has room for another disk. What the common lift saves becomes the demand in that smaller problem. This is how the repulsion height in the bulk matches the expected depth of the deepest valley through second order. That part needs no smooth boundary. As we approach the boundary, the room for smaller disks runs out. The height falls, until the common lift takes over at distance $N/\log N$.
 
-The lower comparison pays a bounded price every time it is used. Does that reflect a genuine loss in height, or could we get a bounded error? That is what our argument leaves open. Thank you.
+The lower comparison pays a bounded price every time it is used. Does that reflect a genuine loss in height, or could we get a bounded error? That is what our argument leaves open.
+
+[click] Thank you for your attention.
 
 **Optional discussion, after the talk.** Press U for the upper bound, U for the estimate, and U again to return here. Translate the original site to every point of a circle just inside a much larger disk. Explain the two monotonicity comparisons on the diagram. The Gaussian entropy inequality follows by applying Jensen to the exponential moment conditional on the event and optimising the parameter. The unconditional variance of the equilibrium average is the reciprocal of twice the smaller capacity. The ratio of capacities differs from one by the order of the relative width of the annulus, by a walk escape estimate. Choosing M equal to N log N cancels the log log saving. The remaining error in the square is order log N, hence a bounded height error.
 -->

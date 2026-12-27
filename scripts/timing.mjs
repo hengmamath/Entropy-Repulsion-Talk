@@ -25,7 +25,7 @@ export const timings=[
   [26,66,50,44,50,74],
   [46,22,15,14,20,84],
   [52,50,52,26],
-  [110],
+  [105,5],
 ]
 export const minute=seconds=>String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')
 let elapsed=0

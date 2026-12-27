@@ -138,8 +138,7 @@ const arrows=computed(()=>{
         </g>
       </svg>
       <template v-if="far>0">
-        <span v-if="summary" :style="at(-2.08,21.4)" class="note left">Main term for concentric disks<br>of radii 1 and 2, <span v-html="tex('N=10^6')"/></span>
-        <span v-else :style="[at(-2.12,21.4,-80*tilt),{opacity:far}]" class="note left">First guess:<br>one common lift by <span v-html="tex('m_N')"/></span>
+        <span v-if="!summary" :style="[at(-2.12,21.4,-80*tilt),{opacity:far}]" class="note left">First guess:<br>one common lift by <span v-html="tex('m_N')"/></span>
         <span :style="[at(-.62+.2*tilt,0,0,-30),{opacity:far}]" class="note rust">hard wall at 0</span>
         <span :style="[at(-.88+.46*tilt,0,0,3),{opacity:far}]" class="rust" v-html="tex('V_N')"/>
         <span :style="[at(-1.55,0,0,3),{opacity:far}]" class="navy" v-html="tex('W_N')"/>

@@ -26,7 +26,7 @@ export const cues=[
   ['Any site of the wall region. Fit a dyadic disk around it.', 'Shrink the wall first. Shrink the field domain while the wall is still at zero.', 'Peel off the boundary data. Notice the same radius ratio on the next disk.', 'The maximum absolute value is over the disk. It can lie off this chord.', 'Add the extension back. Why is an error bounded in mean enough?', 'Both estimates hold after conditioning. Follow the two copies of the same logarithm.'],
   ['Read the inequality as a bound on what is still missing.', 'A logarithm in target height, one halving in physical radius.', 'The price of comparison stays bounded.', 'A small target already, in a very large disk.', 'Stop. Positive association is enough.', 'Distinguish ordinary iterated logs from the table. The bound holds at every site of the wall region.'],
   ['The disk around x is tiny. Walk to the tall neighbours instead.', 'Slide along the flat side. Where would a non-convex region stick out?', 'Two bounds on one contour. Subtract the dashed blue part.', 'One walk collects a height, the other adds zero. The profile is complete.'],
-  ['Bulk and boundary on one curve. Leave the bounded-error question on screen.']
+  ['Bulk and boundary on one curve. Close with the bounded-error question.', 'Thank them. U opens the upper bound if someone asks.']
 ]
 export const headlines=[
   'How high does the wall push the field?',
