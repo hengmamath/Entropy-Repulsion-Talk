@@ -79,8 +79,9 @@ export function diskRenderer(canvas, dpi=2) {
    ctx.globalAlpha=1
  }
  const xy=new Float32Array(coords.length*3)
- return (field,idx,pose,site,top=false)=>{
+ return (field,idx,pose,site,top=false,compareRims=false)=>{
   const k=index.get(site)
+  const showRim=compareRims ? idx===0||idx===3 : idx===3&&border.includes(k)
   const values=sites.map(j=>field[j])
   if(top){
     ctx.clearRect(0,0,W,W)
@@ -90,7 +91,7 @@ export function diskRenderer(canvas, dpi=2) {
       ctx.fillStyle='rgb('+color.join(',')+')'
       ctx.fillRect((Math.floor(origin-cell/2)+x*cell)/dpi,(Math.floor(origin-cell/2)+y*cell)/dpi,p,p)
     }
-    if(idx===3&&border.includes(k))for(const j of border)
+    if(showRim)for(const j of border)
       rimDots(half+coords[j][0]*p-.25,half+coords[j][1]*p-.25,1)
     return {x:half+coords[k][0]*p-.25,y:half+coords[k][1]*p-.25,hidden:false}
   }
@@ -144,7 +145,7 @@ export function diskRenderer(canvas, dpi=2) {
    ctx.font='15px Inter, sans-serif';ctx.textAlign='center';ctx.fillStyle='#475c70'
    ctx.fillText('0',half,half-s*(.36*size)*Math.sin(tilt*Math.PI/180)-4)
   }
-  if(idx===3&&border.includes(k)){
+  if(showRim){
     for(const j of border){
       const x=xy[3*j],y=xy[3*j+1]
       const behind=depth[Math.floor(y)*W+Math.floor(x)]>xy[3*j+2]+.6

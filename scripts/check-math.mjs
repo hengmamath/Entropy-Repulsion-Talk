@@ -7,7 +7,7 @@ import { stride, rim, interior, equilibrium, imin, min, valley, drawing, edgePro
 import { energyAt } from '../simulation/potentialView.js'
 import { mesh, project, hidden, siteAt, valleyAnchor, valleyPose, splitPose } from '../simulation/diskView.js'
 import { row } from '../simulation/valleySlice.js'
-import { cover, trajectory as targets, layerWidth, bulkHeight, rimHeight, heightProfile, beta, gapAt, boxCost, targetFor, splitCost, cheapest, flat } from '../simulation/scales.js'
+import { cover, trajectory as targets, layerWidth, bulkHeight, rimHeight, heightProfile, beta, gapAt, boxCost, targetFor, splitCost, cheapest, flat, iterate } from '../simulation/scales.js'
 import { boundary } from '../lib/lattice.js'
 import { snowflake } from '../lib/koch.js'
 const max=(list,f)=>list.reduce((v,k)=>Math.max(v,Math.abs(f(k))),0)
@@ -173,6 +173,33 @@ for(let i=0;i<5;i++){
 }
 console.log('five draws, reconstruction / weighted mean / interior harmonicity',errors[0].map((_,i)=>Math.max(...errors.map(e=>e[i]))))
 
+// The short talk uses the same 3D sample and probes as the long talk.
+{
+ const {sample,flat,phi,inside}=drawing(0)
+ const readings=k=>[sample,flat,phi,inside].map(field=>+field[k].toFixed(2))
+ assert.deepEqual(readings(imin),[-5.77,-.41,-.37,-4.99])
+ assert.deepEqual(readings(edgeProbe),[-3.55,-.41,-3.14,0])
+ assert.equal(weights[imin],0)
+ assert.ok(weights[edgeProbe]>0)
+ console.log('Shared 3D decomposition at the minimum and boundary',readings(imin),readings(edgeProbe))
+}
+
+// BoundaryAverage example. Changing the coefficient of psi shifts every site,
+// including the marked interior site, which has exactly zero weight.
+{
+ const {phi,inside}=drawing(0)
+ const point=12*stride+25
+ assert.ok(interior.includes(point))
+ near(weights[point],0)
+ const example=(a,k)=>a+phi[k]+inside[k]
+ for(const a of [0,2]){
+   near(total(rim,k=>weights[k]*example(a,k)),a)
+   for(const k of sites)near(example(a,k)-example(0,k),a)
+   assert.deepEqual([example(a,point),a,phi[point],inside[point]].map(x=>+x.toFixed(1)),[a-1,a,.4,-1.4])
+ }
+ console.log('Marked site at equilibrium averages 0 and 2: -1.0 and 1.0 (rounded).')
+}
+
 const chain=fixedSum()
 let meanErr=0
 for(let frame=0;frame<fps*duration;frame++){
@@ -226,6 +253,12 @@ for(let i=0;i<=2000;i++){
 }
 assert.ok(1-layerWidth<1&&heightProfile(1-layerWidth/2)===rimHeight)
 near(heightProfile(2),0)
+// Page 19 of the short talk: each missing height becomes the next target.
+const lifts=[iterate(bulkHeight)]
+for(let i=0;i<3;i++)lifts.push(iterate(lifts[i]))
+assert.ok(lifts.every((t,i)=>t>0&&(!i||t<lifts[i-1])))
+near(lifts[0],2*Math.sqrt(g)*Math.log(m(N)))
+near((bulkHeight-lifts[0])+(lifts[0]-lifts[1]),bulkHeight-2*Math.sqrt(g)*Math.log(lifts[0]))
 console.log('profile',bulkHeight,'to',rimHeight,'drop',bulkHeight-rimHeight,'against',2*Math.sqrt(g)*Math.log(Math.log(N)))
 
 // Page 20: with the gap equal to one at R = N/2^k, the layers add up to order e^{beta s}.

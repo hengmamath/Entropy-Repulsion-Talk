@@ -4,24 +4,17 @@ import { useIsSlideActive,useSlideContext } from '@slidev/client'
 import { useCue } from '../lib/cue.js'
 import { trajectory } from '../simulation/scales.js'
 import katex from 'katex'
-// With `run`, one click plays all the steps.
-const props=defineProps({step:Number,run:Boolean})
+const props=defineProps({step:Number})
 const tex=s=>katex.renderToString(s)
 const data=trajectory(64).map((t,i)=>({
   t:t.toFixed(2),
   radius:tex('2^{'+(64-i)+'}'),
   loss:tex(i===0?'0':(i>1?i:'')+'C'),
 }))
-const {value,playing,moving,toggle,replay,seek}=props.run
-  ?useCue('iteration',()=>props.step,[0,4],5400,{linear:true})
-  :useCue('iteration',()=>props.step,[0,1,2,3,4],1350)
-const shown=computed(()=>props.run?Math.floor(value.value):props.step)
+const {value,playing,moving,toggle,replay}=useCue('iteration',()=>props.step,[0,1,2,3,4],1350)
 const active=useIsSlideActive()
 const {$nav,$page}=useSlideContext()
-function select(i){
-  if(props.run) seek(i/4)
-  else if(active.value) $nav.value.go($page.value,i)
-}
+function select(i){ if(active.value) $nav.value.go($page.value,i) }
 const band=computed(()=>120/2**value.value)
 </script>
 <template>
@@ -30,7 +23,7 @@ const band=computed(()=>120/2**value.value)
       <svg viewBox="0 0 330 260" role="img" aria-label="Each step halves the radius. The previous wall becomes the field domain for the next comparison.">
         <g transform="translate(165 130)">
           <circle r="120" fill="#eff4f5" />
-          <circle v-for="i in 5" :key="i" :r="120/2**(i-1)" fill="none" stroke="#8ba8b9" :opacity="i-1<=shown?1:.3" :stroke-dasharray="i-1<=shown?'none':'3 4'" stroke-width="1.4" />
+          <circle v-for="i in 5" :key="i" :r="120/2**(i-1)" fill="none" stroke="#8ba8b9" :opacity="i-1<=step?1:.3" :stroke-dasharray="i-1<=step?'none':'3 4'" stroke-width="1.4" />
           <circle :r="band" stroke="var(--blue)" fill="#c8e1ee" stroke-width="2.7"/>
           <circle :r="band/2" stroke="var(--rust)" fill="var(--sand)" :stroke-width="band<10?1.1:2.1"/>
           <circle r="1.6" fill="var(--ink)" />
@@ -38,12 +31,12 @@ const band=computed(()=>120/2**value.value)
       </svg>
       <div class="steps">
         <div class="head"><span>Field radius</span><span>Target</span><span>Error added so far</span></div>
-        <button v-for="(row,i) in data" :key="i" type="button" :class="{current:shown===i,waiting:shown<i}"
-         :aria-label="'Show iteration '+i" :aria-current="shown===i?'step':undefined"
+        <button v-for="(row,i) in data" :key="i" type="button" :class="{current:step===i,waiting:step<i}"
+         :aria-label="'Show iteration '+i" :aria-current="step===i?'step':undefined"
           @click.stop="select(i)" @pointerdown.stop @keydown.esc="$event.target.blur()">
           <span v-html="row.radius" />
-          <span class="number">{{shown>=i?row.t:'·'}}</span>
-          <span v-if="shown>=i" v-html="row.loss"/><span v-else>·</span>
+          <span class="number">{{step>=i?row.t:'·'}}</span>
+          <span v-if="step>=i" v-html="row.loss"/><span v-else>·</span>
         </button>
       </div>
     </div>
@@ -51,7 +44,7 @@ const band=computed(()=>120/2**value.value)
       <span class="key field">Field</span><span class="key wall">Wall</span>
       <CueButtons v-if="moving" :playing="playing" @toggle="toggle" @replay="replay"/>
       <span class="spacer"/>
-      <span>Iteration of the bound, starting at <span v-html="tex(run?'m_N,\\ N=2^{64}':'t=m_{2^{64}}')"/></span>
+      <span>Iteration of the bound, starting at <span v-html="tex('t=m_{2^{64}}')"/></span>
     </figcaption>
   </figure>
 </template>

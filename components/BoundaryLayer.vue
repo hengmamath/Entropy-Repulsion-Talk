@@ -7,8 +7,11 @@ import { macros } from '../lib/macros.js'
 const tex=s=>katex.renderToString(s,{macros:{...macros}})
 const ratioText=tex('R=N/'),approxText=tex('R\\approx N/'),sText=tex('s=')
 const countText=tex('\\lfloor4N/R\\rfloor')
-const props=defineProps({step:Number})
-const {value,playing,toggle,replay,seek}=useCue('layer',()=>props.step,[2,5,5],5050,{linear:true})
+const props=defineProps({step:Number,brief:Boolean})
+const min=props.brief?3:2, max=props.brief?4:5
+const {value,playing,toggle,replay,seek}=props.brief
+  ? useCue('critical-boxes',()=>props.step,[min,min,max],4200,{linear:true})
+  : useCue('layer',()=>props.step,[2,5,5],5050,{linear:true})
 const now=computed(()=>cover(value.value,false))
 const exact=computed(()=>Number.isInteger(now.value.ratio))
 const ratioLabel=computed(()=>exact.value?now.value.ratio:now.value.ratio.toFixed(2))
@@ -25,11 +28,15 @@ const colour=computed(()=>now.value.gap>1.02?'var(--rust)':now.value.gap<.98?'va
         <circle v-for="a in [1,2]" :key="a" :r="150-a*now.r" fill="none" stroke="#b95e2e" stroke-width="1.3"/>
         <rect v-for="([x,y,w],i) in now.centres" :key="i" :x="x-w/2" :y="y-w/2" :width="w" :height="w"
          :fill="i===0?'#a33f1c':'#43769a'" :stroke="i===0?'#782a0e':'#164b72'" :stroke-width="w>10?1:.6"/>
-        <g v-if="step===0">
+        <g v-if="step===0&&!brief">
           <path d="M105 0H174" fill="none" stroke="var(--rust)" stroke-width="1.8"/>
           <text x="179" y="7" class="math" style="fill:var(--rust)">B</text>
           <path :d="'M-6 -150h12m-12 '+now.r+'h12m-6 0v-'+now.r" fill="none" stroke="var(--ink)" stroke-width="1.5" />
           <text x="10" :y="-150+now.r/2+8" class="math">R</text>
+        </g>
+        <g v-if="brief">
+          <path :d="'M0 -150H173M0 '+(now.r-150)+'H173M167 -150v'+now.r" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="178" :y="-142+now.r/2" class="math">R</text>
         </g>
       </g>
     </svg>
@@ -37,14 +44,14 @@ const colour=computed(()=>now.value.gap>1.02?'var(--rust)':now.value.gap<.98?'va
       <span class="ratio"><span v-html="exact?ratioText:approxText"></span>{{ratioLabel}}</span>
       <span class="howmany">{{now.boxes}} boxes</span>
     </div>
-    <figcaption v-if="step>0" class="values">
+    <figcaption v-if="!brief&&step>0" class="values">
       <span><span v-html="sText"/> {{now.offset.toFixed(2)}}</span>
       <span :style="{color:colour}">Gap <b>{{gap}}</b></span>
     </figcaption>
-    <figcaption v-else class="values first">Schematic packing · <span v-html="countText"/> boxes</figcaption>
-    <div v-if="step>0" class="tools" @click.stop @pointerdown.stop @touchstart.stop @touchmove.stop @touchend.stop @keydown.stop @keyup.stop @keydown.esc="$event.target.blur()">
+    <figcaption v-else class="values first">{{brief?'Top view':'Schematic packing'}} · <span v-html="countText"/> boxes</figcaption>
+    <div v-if="brief||step>0" class="tools" @click.stop @pointerdown.stop @touchstart.stop @touchmove.stop @touchend.stop @keydown.stop @keyup.stop @keydown.esc="$event.target.blur()">
       <span>Shrink R</span>
-      <input type="range" aria-label="Shrink the strip" min="2" max="5" step=".002" :value="value" @input="seek((+$event.target.value-2)/3)" @pointerup="$event.target.blur()"/>
+      <input type="range" aria-label="Shrink the strip" :min="min" :max="max" step=".002" :value="value" @input="seek((+$event.target.value-min)/(max-min))" @pointerup="$event.target.blur()"/>
       <CueButtons :playing="playing" @toggle="toggle" @replay="replay"/>
     </div>
   </figure>

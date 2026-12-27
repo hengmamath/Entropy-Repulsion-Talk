@@ -15,11 +15,13 @@ export const cues=[
   ['先看图，差距合上。再读定理，解释“内部”和 log-star。', '任意两个区域。看雪花。'],
   ['平顶就是一个共同抬升。请大家猜。', '跟着黑点：圆顶、锈红色的环、外面的斜坡。', '读定理，把公式的颜色和曲线对上。', '放大。指出层宽和落差。'],
   ['边界处的高度降到和树一样的水平。转入证明。'],
-  ['两个独立的部分。一个代价已知，另一个是多少？', '指着 B。先往外移，再往里移。数方盒。', '跟着绿点到最便宜的分法，再读平衡式。'],
-  ['又是同一个问题，只是目标变了。', '看目标一步步变小。每步损失一个常数。'],
+  ['结果讲完了，下面是证明的想法。一句话带过。'],
+  ['先看两圈绿点。左边起伏，右边处处为零。把调和延拓拆成中间两项。', '看边界点。μ 是平衡测度，只放在边界上。最后一项为零，调和余项的加权平均为零。平板在这个样本里略低于零。', '回到内部。零墙对应 t = m_N。共同抬升 t − s 后，余场还要补多少？'],
+  ['先看虚线大盒里的橙色小盒。典型最低点恰好碰到余场的墙。', '数一圈盒子。往里数量减半，往外单盒代价降得更快。', '蓝色来自高斯密度。控制相关性和随机调和项才得到橙色的估计。', '少抬一单位省下多少？回到零墙，报出环带宽度和边界平均。'],
+  ['在内部点缩墙、缩场域。用同心盘定义中心条件均值。', '原橙圈变成蓝圈。给出调和项估计。口头证明墙升高一，均值至多升一。', '先减共同抬升。指着橙色的两项，把递推式移项读成缺口的比较。', '每步只损失常数。回到零墙。对比树的叶子和更小的盘。'],
   ['一条曲线上两个高度。以未解决的问题收尾。', '致谢。有人问上界就按 U。'],
 ]
-export const closing='时间紧的话，第 13 页跳过雪花，第 17 页只讲前两句和表格的最后一行。'
+export const closing='时间紧时略过第 13 页的雪花。第 18 页报出临界盒数和余场估计，保留第 19 页的比较与递推。'
 export const ownHeadings=1
 export const headlines=[
   'How high does the wall push the surface?',
@@ -37,7 +39,9 @@ export const headlines=[
   'Entropy wins in the bulk, even to second order',
   'Height profile',
   'Near the boundary, the plane follows the tree',
-  'Balancing energy and entropy',
-  'Recovering the missing height',
+  'III. Key ideas',
+  'An orthogonal decomposition',
+  'How far does the common lift fall short?',
+  'The missing height becomes the next target',
   'One wall, two heights',
 ]

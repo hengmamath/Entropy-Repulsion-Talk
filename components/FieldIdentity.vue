@@ -8,11 +8,13 @@ import { drawing,imin,edgeProbe,centre,fixed } from '../simulation/projection.js
 import {colorBar} from '../examples/gff/field.js'
 import {diskRenderer,siteAt,panel} from '../simulation/diskView.js'
 import {useDiskCamera} from '../lib/diskCamera.js'
-const props=defineProps({step:Number})
+const props=defineProps({step:Number,compareRims:Boolean})
 const {pose,top,moving,ended,toggle,reset,pause,turn,tilt,switchView}=useDiskCamera(16000,()=>props.step)
 const fields=['sample','flat','phi','inside']
-const symbols=['h^{W_N}','\\langle h^{W_N},\\overline{\\mathrm{esc}}_{V_N}\\rangle','\\varphi^\\perp','h^{V_N^\\circ}'].map(s=>katex.renderToString(s))
-const labels=['Field on the disk','Common lift','Harmonic part','Interior GFF']
+// The long version defines esc one page earlier. The short one has no time for that and writes mu.
+const symbols=['h^{W_N}','\\langle h^{W_N},'+(props.compareRims?'\\mu':'\\overline{\\mathrm{esc}}')+'_{V_N}\\rangle','\\varphi^\\perp','h^{V_N^\\circ}'].map(s=>katex.renderToString(s))
+const labels=[props.compareRims?'Original GFF':'Field on the disk','Common lift','Harmonic part','Interior GFF']
+const asides=props.compareRims?['(restricted to '+katex.renderToString('V_N')+')','(equilibrium average)','(orthogonal to '+katex.renderToString('\\psi')+')','(zero on the boundary)']:[]
 const positions=[imin,edgeProbe,centre]
 const choices=['Original low site','Boundary','Centre']
 const probe=useSharedNumber('probe',imin,0,mask.length-1)
@@ -35,7 +37,7 @@ let paint
 watchPostEffect(()=>{
   if(!root.value)return
   paint??=Array.from(root.value.querySelectorAll('canvas'),el=>diskRenderer(el))
-  markers.value=fields.map((name,i)=>paint[i](sample.value[name],i,pose.value,probe.value,top.value))
+  markers.value=fields.map((name,i)=>paint[i](sample.value[name],i,pose.value,probe.value,top.value,props.compareRims))
 })
 function marker(i){
   const p=markers.value[i]
@@ -75,7 +77,7 @@ function restore(){
         <span v-if="i>0" class="operator" aria-hidden="true">{{i===1?'=':'+'}}</span>
         <div class="column">
           <div class="symbol" v-html="symbols[i]"/>
-          <h3>{{labels[i]}}</h3>
+          <h3>{{labels[i]}}<small v-if="asides[i]" v-html="asides[i]"/></h3>
           <div class="map" :class="{overhead:top}" @pointerdown.prevent="start" @pointermove="move" @lostpointercapture="drag=null">
             <canvas width="432" height="432" role="img" :aria-label="labels[i]+', height '+fixed(sample[field][probe])" />
             <div class="probe" :style="marker(i)" :class="{occluded:markers[i]?.hidden}"/>
@@ -113,6 +115,8 @@ function restore(){
 
 <style scoped>
 .maps {display:grid;grid-template-columns:1fr 38px 1fr 38px 1fr 38px 1fr;align-items:center; text-align:center;}
+.maps h3 {position:relative;}
+.maps h3 small {position:absolute;top:100%;inset-inline:0;font-size:17px;font-weight:400;color:var(--muted);white-space:nowrap;}
 .maps .symbol {height:49px;font-size:31px;line-height:42px;color:var(--blue);}
 .maps .operator {font:400 43px var(--book);color:var(--blue);padding-top:49px;}
 .maps h3 {font:600 25px/1.2 var(--book);margin:0;}

@@ -4,7 +4,7 @@ import katex from 'katex'
 import { smoothStep } from '../lib/koch.js'
 import { useCue } from '../lib/cue.js'
 import { beta,kappa,capacity,cheapest,splitCost,bulkHeight } from '../simulation/scales.js'
-const props=defineProps({step:Number,wall:{type:String,default:'t'}})
+const props=defineProps({step:Number,brief:Boolean})
 const tex=s=>katex.renderToString(s)
 
 // Try every split at t = m_N, N = 10^6. Then let t grow and follow the cheapest one.
@@ -41,7 +41,8 @@ const slack=computed(()=>[-1,1].map(dir=>{
 
 <template>
   <figure class="cost-well">
-    <figcaption>Cost of the split, in units of <span v-html="tex(wall)"/>{{step?' · Shifted down':''}}</figcaption>
+    <figcaption v-if="brief">Illustrative costs in units of <span v-html="tex('t')"/>{{step?' · Shifted down':''}}</figcaption>
+    <figcaption v-else>Cost of the split, in units of <span v-html="tex('t')"/>{{step?' · Shifted down':''}}</figcaption>
     <div class="plot">
       <svg viewBox="0 0 429 288" role="img" aria-label="The cost of the common lift falls with s, the cost of the remainder rises exponentially, and their sum has one minimum near two root g log t.">
         <clipPath id="well"><rect x="0" y="0" width="429" height="250"/></clipPath>
@@ -56,16 +57,16 @@ const slack=computed(()=>[-1,1].map(dir=>{
         <circle :cx="X(split)" :cy="Y(lift(split)+rest(split))" r="7.5" fill="var(--teal)" stroke="white" stroke-width="2"/>
         <path :d="'M'+X(split)+' 244v12'" stroke="var(--teal)" stroke-width="3"/>
       </svg>
-      <span class="guess" :style="{left:X(guess)/429*100+'%'}" v-html="tex('2\\sqrt g\\,\\log '+wall)"/>
+      <span class="guess" :style="{left:X(guess)/429*100+'%'}" v-html="tex('2\\sqrt g\\,\\log t')"/>
       <span class="axis" v-html="tex('s')"/>
     </div>
     <figcaption class="keys"><span class="total">Total</span><span class="lift">Common lift</span><span class="rest">Remainder</span></figcaption>
     <figcaption class="values">
-      <span><span v-html="tex(wall+'=')"/> {{t<100?t.toFixed(1):Math.round(t)}}</span>
+      <span><span v-html="tex('t=')"/> {{t<100?t.toFixed(1):Math.round(t)}}</span>
       <span class="green">{{step||u===1?'Cheapest ':'Trying '}}<span v-html="tex('s=')"/> {{split.toFixed(1)}}</span>
     </figcaption>
     <div v-if="moving" class="tools" @click.stop @pointerdown.stop @touchstart.stop @touchmove.stop @touchend.stop @keydown.stop @keyup.stop @keydown.esc="$event.target.blur()">
-      <span>{{step?'Raise the wall':'Move the split'}}</span>
+      <span>{{step?(brief?'Increase t':'Raise the wall'):'Move the split'}}</span>
       <input type="range" min="0" max="1" step=".002" :aria-label="step?'Raise the wall':'Move the split'" :value="u" @input="seek(+$event.target.value)" @pointerup="$event.target.blur()"/>
       <CueButtons :playing="playing" @toggle="toggle" @replay="replay"/>
     </div>

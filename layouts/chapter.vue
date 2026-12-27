@@ -1,5 +1,5 @@
 <script setup>
-defineProps({ section: { type: String, required: true } })
+defineProps({ section: { type: String, required: true }, plain: Boolean })
 </script>
 
 <template>
@@ -8,7 +8,7 @@ defineProps({ section: { type: String, required: true } })
       <h2>Section {{ section }}</h2>
       <slot />
     </div>
-    <ChapterDisk v-if="['III', 'IV'].includes(section)" :section="section" />
+    <ChapterDisk v-if="!plain && ['III', 'IV'].includes(section)" :section="section" />
   </MathFrame>
 </template>
 
