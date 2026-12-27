@@ -537,16 +537,19 @@ $$
 </div>
 <div v-else class="bar enter">
 
-**Repulsion height at a fixed leaf** $x$
+**Repulsion height at a fixed leaf** $x\in\mathbb L_n$
 
-<div v-if="$clicks===3" class="display compact">
+<div v-if="$clicks===3">
+
+<div class="equation compact">
 
 $$
 \E[h_x^{\mathbb T_n}\mid\Omega_n^+]=c_0 n+o(n).
 $$
 
-Entropy wins at first order.
+</div>
 
+<div class="question" style="color:var(--blue)">Entropy wins at first order, as in the plane.</div>
 </div>
 <div v-else class="enter">
 
@@ -567,7 +570,7 @@ $$
 
 <article v-else class="copy enter">
 
-**Repulsion height at a fixed leaf** $x$
+**Repulsion height at a fixed leaf** $x\in\mathbb L_n$
 
 <div class="equation compact">
 
@@ -578,7 +581,7 @@ $$
 </div>
 
 <div class="bar">
-<div class="display">
+<div class="equation">
 
 $$
 \begin{array}{ccc}
@@ -590,14 +593,16 @@ $$
 
 </div>
 
+<div class="aside">
 <div class="question">Does the plane follow the tree?</div>
 <div class="equation compact">
 
 $$
 \E[h_x^{W_N}\mid\Omega^{W_N}_{V_N,+}]
-\overset{?}{=}m_N-\Theta(\log\log N).
+\overset{\textcolor{#a33f1c}{?}}{=}m_N-\Theta(\log\log N).
 $$
 
+</div>
 </div>
 </div>
 <div class="credit">Suggested by Fels, Louidor and Wu (2026)</div>
