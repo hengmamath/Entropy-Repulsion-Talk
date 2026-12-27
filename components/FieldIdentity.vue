@@ -8,6 +8,7 @@ import { drawing,imin,edgeProbe,centre,fixed } from '../simulation/projection.js
 import {colorBar} from '../examples/gff/field.js'
 import {diskRenderer,siteAt,panel} from '../simulation/diskView.js'
 import {useDiskCamera} from '../lib/diskCamera.js'
+// The short version compares the two rims and shows only the pictures, without readings or controls.
 const props=defineProps({step:Number,compareRims:Boolean})
 const {pose,top,moving,ended,toggle,reset,pause,turn,tilt,switchView}=useDiskCamera(16000,()=>props.step)
 const fields=['sample','flat','phi','inside']
@@ -72,21 +73,21 @@ function restore(){
 
 <template>
   <figure ref="root" class="field-identity" @click.stop @pointerdown.stop @touchstart.stop @touchmove.stop @touchend.stop>
-    <div class="maps">
+    <div class="maps" :class="{bare:compareRims}">
       <template v-for="(field,i) in fields" :key="field">
         <span v-if="i>0" class="operator" aria-hidden="true">{{i===1?'=':'+'}}</span>
         <div class="column">
           <div class="symbol" v-html="symbols[i]"/>
           <h3>{{labels[i]}}<small v-if="asides[i]" v-html="asides[i]"/></h3>
           <div class="map" :class="{overhead:top}" @pointerdown.prevent="start" @pointermove="move" @lostpointercapture="drag=null">
-            <canvas width="432" height="432" role="img" :aria-label="labels[i]+', height '+fixed(sample[field][probe])" />
-            <div class="probe" :style="marker(i)" :class="{occluded:markers[i]?.hidden}"/>
+            <canvas width="432" height="432" role="img" :aria-label="labels[i]+(compareRims?'':', height '+fixed(sample[field][probe]))" />
+            <div v-if="!compareRims" class="probe" :style="marker(i)" :class="{occluded:markers[i]?.hidden}"/>
           </div>
-          <div class="height">{{fixed(sample[field][probe])}}</div>
+          <div v-if="!compareRims" class="height">{{fixed(sample[field][probe])}}</div>
         </div>
       </template>
     </div>
-    <div class="tools" @keydown.esc="$event.target.blur()">
+    <div v-if="!compareRims" class="tools" @keydown.esc="$event.target.blur()">
       <button class="view" @click="switchView">{{top?'3D view':'Top view'}}</button>
       <button class="motion" :disabled="top" @click="toggle">{{moving?'Pause':ended?'Replay':'Rotate'}}</button>
       <input type="range" min="12" max="65" :value="pose.el" aria-label="Angle above horizontal" :disabled="top"
@@ -101,7 +102,7 @@ function restore(){
         <svg viewBox="0 0 20 20"><path d="M3 3v5h5M3.4 7.5A7 7 0 1 1 4 14" stroke="currentColor" fill="none" stroke-width="2"/></svg>
       </button>
     </div>
-    <figcaption class="legend">
+    <figcaption v-if="!compareRims" class="legend">
       <span class="scale" aria-label="Blue negative, light neutral at zero, rust positive">
         −<i :style="{background:colorBar(-1)}"/>0<i :style="{background:colorBar(1)}"/>+
       </span>
@@ -119,6 +120,7 @@ function restore(){
 .maps h3 small {position:absolute;top:100%;inset-inline:0;font-size:17px;font-weight:400;color:var(--muted);white-space:nowrap;}
 .maps .symbol {height:49px;font-size:31px;line-height:42px;color:var(--blue);}
 .maps .operator {font:400 43px var(--book);color:var(--blue);padding-top:49px;}
+.bare .operator {padding-top:76px;}
 .maps h3 {font:600 25px/1.2 var(--book);margin:0;}
 .map {margin:auto;position:relative;width:216px;height:216px;touch-action:none;cursor:grab}
 .map:active{cursor:grabbing}

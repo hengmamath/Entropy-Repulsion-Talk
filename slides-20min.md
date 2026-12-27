@@ -767,35 +767,53 @@ clicks: 2
 
 <FieldIdentity compare-rims :step="$clicks" />
 
-<div class="steptext gap">
-<div v-if="!$clicks">
+<div class="wall-split">
+<div :class="$clicks<1?'later':'enter'">
 
-Before conditioning, the three terms on the right are **independent**.
+Suppose
+
+$h^{W_N}\ge -m_N+t$
+
+($t=m_N$: hard wall event)
 
 </div>
-<div v-else-if="$clicks===1" class="enter">
+<div :class="$clicks<1?'later':'enter'">
 
-On the boundary, **only the common lift survives the weighted average**.
+with common lift
+
+$\textcolor{#104f7e}{t-s}$
 
 </div>
-<div v-else class="enter residual-wall">
+<div :class="$clicks<2?'later':'enter rest'">
 
-With wall $-m_N+t$ $(1\le t\le m_N)$ and common lift $\textcolor{#104f7e}{t-s}$,<br>
-$\varphi^\perp+h^{V_N^\circ}\ge(-m_N+t)-\textcolor{#104f7e}{(t-s)}=-m_N+\textcolor{#a33f1c}{s}.$
+Then the remaining field satisfies
+
+$\varphi^\perp+h^{V_N^\circ}\ge\textcolor{#a33f1c}{-m_N+s}$
 
 </div>
 </div>
 
 <style scoped>
-.steptext .residual-wall {font-size:25px;line-height:1.22;margin-top:-7px;}
+/* The same columns as the four pictures. Each bracket covers the pictures it speaks about. */
+.wall-split {display:grid;grid-template-columns:1fr 38px 1fr 38px 1fr 38px 1fr;text-align:center;margin-top:6px;}
+.wall-split>div {border-top:2px solid var(--hair);padding-top:14px;}
+.wall-split>div:nth-child(2) {grid-column:3;}
+.wall-split>div:nth-child(3) {grid-column:5/-1;}
+.wall-split>.rest {border-color:var(--rust);}
+.wall-split p {margin:0;font-size:23px;}
+.wall-split p+p {margin-top:10px;font-size:31px;white-space:nowrap;}
+.wall-split p+p+p {margin-top:8px;font-size:20px;color:var(--muted);}
+.wall-split .later {visibility:hidden;}
 </style>
 
 <!--
 树上叶子对称，平面上该取哪个平均？先看两圈绿点。同一圈边界，左边的高度在起伏，右边却处处为零。左边的边值去哪儿了？把边值调和延拓，再沿平顶函数 $\psi$ 做正交投影，就得到中间两项。加上最右边的零边界自由场，就恢复了原场。加墙前，右边三项相互独立。
 
-[click] 把圆圈移到边界。最右边这项等于零，调和余项的加权平均为零，剩下的就是这块平板。$\mu$ 是 $V_N$ 的平衡测度，正比于 $-\Delta\psi$，是只放在边界上的概率分布。这个样本里平板略低于零。
+共同抬升是原场的加权平均。权重 $\mu$ 是 $V_N$ 的平衡测度，正比于 $-\Delta\psi$，是只放在边界上的概率分布。另外两项按 $\mu$ 平均都是零。
 
-[click] 现在加墙。把墙放在 $-m_N+t$，让 $t$ 从一到 $m_N$，最后就是零墙。假如平板抬了 $t-s$，扣掉它，余场就要越过 $-m_N+s$。那么，留下多大的 $s$ 最划算？
+[click] 现在加墙，放在 $-m_N+t$，$t=m_N$ 就是硬墙。假设原场在 $V_N$ 上处处不低于它，而平板只抬了 $t-s$。
+
+[click] 扣掉这块平板，后两项加起来就必须处处不低于 $-m_N+s$，和 $t$ 无关。平板少抬的 $s$，要由余场自己承担。那么，留下多大的 $s$ 最划算？
 -->
 
 ---
@@ -806,7 +824,7 @@ label: Proof · The cost of the wall
 clicks: 3
 ---
 
-# How far does the common lift fall short?
+# Balancing energy and entropy
 
 <div v-if="$clicks<2" class="layer-spread">
 
@@ -814,287 +832,162 @@ clicks: 3
 
 <article v-if="!$clicks" class="copy">
 
-First consider the zero-boundary GFF.<br>
-In the blue strip, the distance to the boundary lies between $R$ and $2R$.
-
-<div class="below">
-
-In a box $B$ of side $\asymp R$, the typical minimum is **about $-m_R$**.
-
-</div>
-<div class="aside">
-
-At the critical scale, this minimum is within a constant of the remaining wall.
-
-<div class="equation compact">
-
 $$
-\textcolor{#104f7e}{-m_R}=\textcolor{#a33f1c}{-m_N+s}+O(1).
+\min_B h^{V_N^\circ}\approx\textcolor{#104f7e}{-m_R}
 $$
 
-</div>
-</div>
+It just touches the wall when
+
+$$
+\begin{aligned}
+&{\textcolor{#104f7e}{-m_R}}=\textcolor{#a33f1c}{-m_N+s}+O(1)\\[8pt]
+&\Longrightarrow\ R\asymp N\textcolor{#a33f1c}{e^{-s/(2\sqrt g)}}
+\end{aligned}
+$$
+
 </article>
 
 <article v-else class="copy enter">
 
-Each box costs order one in $-\log\P$.<br>
-How many boxes fit in the strip?
+$N/R\asymp\textcolor{#a33f1c}{e^{s/(2\sqrt g)}}$ boxes,<br>
+each costing order one.
 
-<div class="equation compact">
+<div class="bar shown">
 
-$$
-\frac{\text{area of strip}}{\text{area of box}}
-\asymp \frac{NR}{R^2}=\frac NR.
-$$
-
-</div>
-<div class="bar">
-
-**Further in**, boxes get scarcer as $R$ grows.
-
-</div>
-<div class="gap">
-
-**Nearer the edge**, the cost per box falls faster than the count grows.
-
-</div>
-<div class="equation compact">
+We show that
 
 $$
-\begin{gathered}
-s=2\sqrt g\log(N/R)+O(1)\\
-\frac NR\asymp e^{s/(2\sqrt g)}
-\quad (1\ll s\le\sqrt g\log N).
-\end{gathered}
+\begin{aligned}
+&\P\bigl(\varphi^\perp+h^{V_N^\circ}\ge\textcolor{#a33f1c}{-m_N+s}\bigr)\\
+&\qquad=\exp\bigl\{-\Theta\bigl(\textcolor{#a33f1c}{e^{s/(2\sqrt g)}}\bigr)\bigr\}
+\end{aligned}
 $$
 
 </div>
+
 </article>
 </div>
 
 <article v-else class="copy pricing">
-<div>
 
-The common lift and the remaining field are independent, so their costs add.
+By independence, the costs add.
 
-</div>
-<div class="equation">
+<div class="equation total">
 
 $$
-\underbrace{\textcolor{#104f7e}{\Cap^{W_N}(V_N)\,(t-s)^2}}_{\text{Gaussian lift}}
+\underbrace{\textcolor{#104f7e}{c\,(t-s)^2}}_{\text{energy: common lift}}
 \quad+\quad
-\underbrace{\textcolor{#a33f1c}{\Theta\!\left(e^{s/(2\sqrt g)}\right)}}_{\text{remaining field}}
+\underbrace{\textcolor{#a33f1c}{\Theta\!\left(e^{s/(2\sqrt g)}\right)}}_{\text{entropy: remaining field}}
 $$
 
 </div>
-<div v-if="$clicks===2" class="enter">
+<div v-if="$clicks===3" class="enter">
 
-For $1\ll s\le\sqrt g\log N$, the key estimate includes the harmonic term.
+Minimising over $s$ gives $\;\textcolor{#a33f1c}{s=2\sqrt g\log t+O(1)}$.
 
-<div class="equation compact">
+<div class="found">
 
-$$
--\log\P\!\left(\varphi^\perp+h^{V_N^\circ}\ge -m_N+s\ \text{on }V_N\right)
-\asymp\frac NR\asymp\textcolor{#a33f1c}{e^{s/(2\sqrt g)}}.
-$$
+The <mark>common lift</mark> concentrates around $\textcolor{#104f7e}{t-2\sqrt g\log t}$.
 
 </div>
-<div class="question aside">
+<div class="hard">
 
-How much do we save by lifting one unit less?
+At the hard wall, $t=m_N$, this is $\textcolor{#104f7e}{m_N-2\sqrt g\log\log N}=m_{N/\log N}+O(1)$.
 
-</div>
-</div>
-<div v-else class="enter optimum">
-
-A unit drop saves order $t$ when $t-s\asymp t$. Compare this with the second cost.
-
-<div class="equation compact">
-
-$$
-\frac NR\asymp e^{s/(2\sqrt g)}\asymp t
-\quad\Longrightarrow\quad
-\textcolor{#a33f1c}{s=2\sqrt g\log t+O(1)}.
-$$
-
-</div>
-<div class="bar">
-
-At $t=m_N$, $R\asymp N/\log N$. The **boundary average** concentrates around
-
-<div class="equation compact">
-
-$$
-\textcolor{#104f7e}{m_N-2\sqrt g\log\log N}=m_{N/\log N}+O(1).
-$$
-
-</div>
 </div>
 </div>
 </article>
 
 <style scoped>
-.layer-spread {display:grid;grid-template-columns:427px minmax(0,1fr);gap:36px;align-items:center;min-height:405px;}
-.layer-spread .equation {font-size:28px;}
-.pricing>.equation {font-size:37px;margin:24px 0 25px;}
-.pricing .optimum .bar {margin-top:17px;padding-top:16px;}
+.layer-spread {display:grid;grid-template-columns:427px minmax(0,1fr);gap:48px;align-items:center;min-height:405px;}
+.layer-spread article {display:grid;gap:24px;font-size:30px;}
+.layer-spread article :deep(:is(p,.katex-display)) {margin:0;}
+.layer-spread :deep(.katex-display) {font-size:36px;text-align:left;}
+.layer-spread :deep(.katex-display>.katex) {text-align:left;}
+.layer-spread .shown {display:grid;gap:14px;margin:4px 0 0;padding-top:22px;}
+.pricing .total {font-size:40px;margin:30px 0 38px;}
+.pricing .enter {font-size:28px;text-align:center;}
+.pricing .enter :deep(p) {margin:0;}
+.pricing .found {margin-top:26px;}
+.pricing .hard {margin-top:26px;padding-top:24px;border-top:1px solid var(--hair);}
 </style>
 
 <!--
-先看余场里的零边界自由场。代价指的是过墙概率的负对数。蓝圈里，每个点到边界的距离介于 $R$ 和 $2R$ 之间。看橙色盒子，在虚线大盒上用马尔可夫性质，小盒里的场就是大盒的零边界场，加上一个常数量级的调和扰动。所以小盒里的最低点大约是 $-m_R$。选一圈，让它刚好碰到剩下的墙。
+先看余场里的零边界自由场。代价指的是过墙概率的负对数。蓝圈里，每个点到边界的距离介于 $R$ 和 $2R$ 之间。看橙色盒子，用马尔可夫性质，小盒里的最低点大约是 $-m_R$。选一圈，让它刚好碰到剩下的墙。当 $1\ll s\le\sqrt g\log N$ 时，$m_N-m_R$ 和 $2\sqrt g\log(N/R)$ 只差常数，这就解出了 $R$。$s$ 越大，这一圈离边界越近。
 
-[click] 在这一圈，每个盒子过墙的负对数代价是常数量级。沿边界能放多少个？用环带面积除以方盒面积，得到 $N/R$。再往里走，每过一层，盒数减半，单盒代价至多按层数的平方增长。往外走，盒数翻倍，单盒代价降得更快。所以临界尺度附近决定总代价。在图示范围，$m_N-m_R$ 和 $2\sqrt g\log(N/R)$ 只差常数。解出来，盒数随 $s$ 指数增长。
+[click] 在这一圈，每个盒子过墙的负对数代价是常数量级。沿边界能放多少个？用环带面积除以方盒面积，得到 $N/R$。可以算出，临界尺度附近决定总代价。把刚才的 $R$ 代进去，盒数随 $s$ 指数增长。
 
-[click] 共同抬升和余场独立，所以代价相加。蓝色来自高斯密度，系数是容量，在这里跟一同阶。橙色才是技术难点。盒子之间有相关性，还有整个盘上的随机调和项。我们的估计说明，算上这些影响，代价仍和刚才数出的盒数同阶。
+再看下面的式子，左边就是上一页推出的事件。数盒子只是直观，技术难点在于盒子之间有相关性，还有整个盘上的随机调和项。我们的估计说明，算上这些影响，代价仍和盒数同阶。
 
-[click] 少抬一个单位，平方项省下的代价和 $t$ 同阶。让指数项也到这个量级，解出 $s$ 是 $2\sqrt g\log t$。留得再多，指数项占优。留得太少，高斯代价又太大。比较两侧积分，配合远处的单侧尾界，得到平均绝对误差有界。回到零墙，环带宽度是 $N/\log N$ 量级，边界平均少了一个双对数。逐点结论还需要几何比较。那盘心呢？
+[click] 共同抬升和余场独立，所以代价相加。蓝色是能量，来自高斯密度，是高度的平方乘一个常数，这个正常数和 $s$ 无关。橙色是熵的代价，就是刚才那个概率的负对数。
+
+[click] 对 $s$ 求最小。少抬一个单位，平方项省下的代价和 $t$ 同阶。让指数项也到这个量级，解出 $s$ 是 $2\sqrt g\log t$。留得再多，指数项占优。留得太少，高斯代价又太大。比较两侧积分，配合远处的单侧尾界，得到平均绝对误差有界。取 $t=m_N$ 回到硬墙，环带宽度是 $N/\log N$ 量级，共同抬升，也就是边界平均，少了一个双对数。逐点结论还需要几何比较。那盘心呢？
 -->
 
 ---
 layout: inquiry
 section: III
 level: 2
-label: Proof · The bulk lower bound
-clicks: 3
+label: Proof · Smaller and smaller disks
+clicks: 2
 ---
 
-# The missing height becomes the next target
+# Lower bound in the bulk by iteration
 
-<div v-if="$clicks<2" class="recursive-disk">
+<div class="recursive-disk">
 
-<DiskRecursion :inner="$clicks===1" />
+<DiskRecursion :inner="$clicks>0" />
 
 <article v-if="!$clicks" class="copy">
 
-For a lower bound at a bulk point, shrink the domain and the zero wall to concentric disks.
+The common lift misses $m_N$ by
 
-<div class="below">
+$$
+\textcolor{#a33f1c}{t_1}=2\sqrt g\log m_N.
+$$
 
-Let $\mathfrak H_n(t)$ be the conditional mean at the centre for a wall at $-m_{2^n}+t$.
-
-</div>
 </article>
-
 <article v-else class="copy enter">
 
-Fix the boundary values. Halving the wall radius can only lower the mean.
+On the half disk, $t=\textcolor{#a33f1c}{t_1}$ is the new target.<br>
+A second lift misses it by
 
-<div class="below">
+$$
+\textcolor{#a33f1c}{t_2}=2\sqrt g\log\textcolor{#a33f1c}{t_1}.
+$$
 
-Under the original wall condition, the harmonic remainder is still small here.
-
-</div>
 </article>
 </div>
 
-<div v-if="!$clicks" class="copy bar centre-target">
+<div v-if="$clicks>1" class="enter iterated">
 
-The boundary average contributes $\textcolor{#104f7e}{t-2\sqrt g\log t}$ up to a bounded error.<br>
-The centre has **zero weight** in this average. How high can it rise?
-
-</div>
-<div v-else-if="$clicks===1" class="copy enter control">
-
-<div class="equation compact">
+About $\log^\star N$ steps, each losing $O(1)$:
 
 $$
-\E\!\left[\max_{D_{2^{n-2}}}|\varphi^\perp|\ \middle|\ \text{wall condition}\right]\le C.
+\textcolor{#104f7e}{\E[h_x^{W_N}\mid\Omega^{W_N}_{V_N,+}]\ge m_N-C\log^\star N}
 $$
 
 </div>
-
-Moving a flat wall by one unit changes the mean at the centre by at most one.
-
-</div>
-
-<article v-else class="copy recursion">
-<div>
-
-Halving the radius changes the depth of the minimum by only $O(1)$.
-
-<div v-if="$clicks===2" class="equation compact">
-
-$$
-(-m_{2^n}+t)-\bigl(t-\textcolor{#a33f1c}{2\sqrt g\log t}\bigr)
-= -m_{2^{n-1}}+\textcolor{#a33f1c}{2\sqrt g\log t}+O(1).
-$$
-
-</div>
-
-</div>
-<div class="equation recurrence">
-
-$$
-\mathfrak H_n(t)\ \ge\
-\underbrace{t-\textcolor{#a33f1c}{2\sqrt g\log t}}_{\text{common lift}}
-\ +\
-\underbrace{\mathfrak H_{n-1}\bigl(\textcolor{#a33f1c}{2\sqrt g\log t}\bigr)}_{\text{next disk}}
-\ -C.
-$$
-
-</div>
-<div v-if="$clicks===2" class="enter">
-
-<div class="question">What is still missing at the centre?</div>
-<div class="equation compact">
-
-$$
-t-\mathfrak H_n(t)
-\ \le\
-\textcolor{#a33f1c}{2\sqrt g\log t}
--\mathfrak H_{n-1}\bigl(\textcolor{#a33f1c}{2\sqrt g\log t}\bigr)+C.
-$$
-
-</div>
-
-Each step adds at most a constant to the shortfall.
-
-</div>
-<div v-else class="enter">
-
-After $\log^\star t+O(1)$ steps the target is bounded. Since $\mathfrak H_n(t)\ge 0$,
-
-<div class="equation compact">
-
-$$
-\mathfrak H_n(t)\ge t-C(1+\log^\star t).
-$$
-
-</div>
-<div class="bar">
-
-At the zero wall, $t=m_{2^n}$ and $2^n\asymp N$ for a bulk point $x$.
-
-<div class="equation compact">
-
-$$
-\textcolor{#104f7e}{\E[h_x^{W_N}\mid\Omega^{W_N}_{V_N,+}]\ge m_N-C\log^\star N.}
-$$
-
-</div>
-</div>
-</div>
-</article>
 
 <style scoped>
 .recursive-disk {display:grid;grid-template-columns:400px minmax(0,1fr);gap:52px;align-items:center;}
-.centre-target {line-height:1.55;}
-.control {text-align:center;}
-.control .equation {font-size:31px;margin:7px 0 17px;}
-.recursion .recurrence {font-size:37px;margin:26px 0 32px;}
-.recursion .bar {margin-top:17px;padding-top:14px;}
-.recursion .question {margin:30px 0 22px;}
+.recursive-disk article {display:grid;gap:22px;font-size:30px;}
+.recursive-disk article :deep(:is(p,.katex-display)) {margin:0;}
+.recursive-disk :deep(.katex-display) {font-size:36px;text-align:left;}
+.recursive-disk :deep(.katex-display>.katex) {text-align:left;}
+.iterated {margin-top:20px;border-top:1px solid var(--hair);padding-top:20px;text-align:center;font-size:28px;}
+.iterated :deep(p) {margin:0;}
+.iterated :deep(.katex-display) {font-size:36px;margin:20px 0 0;}
 </style>
 
 <!--
-我们来证内部下界。以内部点 $x$ 为圆心，先缩小零墙，再缩小场的区域，条件均值只会降低。看图，场的半径是 $2^n$，墙的半径是它的一半。把一般墙高下的中心均值记作 $\mathfrak H_n(t)$。刚才算出共同抬升是 $t-2\sqrt g\log t$，盘心还可以往上走。
+我们来证内部下界。以内部点 $x$ 为圆心，先缩小零墙，再缩小场的区域，条件均值只会降低。看图，场的半径是 $2^n$，和 $N$ 同阶，墙的半径是它的一半。上一页算出，共同抬升比 $m_N$ 少一个双对数，只差常数，这里记作 $t_1$。但盘心在边界平均里没有权重，还可以往上走。
 
-[click] 给定原来橙色圆周上的值，里面是调和延拓加零边界自由场，再施加墙条件。原来的橙圈成了蓝圈，墙盘成了新场的区域。把墙的半径也减半，由 FKG，均值只会降低。扣掉调和延拓，墙就弯了。关键是即使在这个稀有事件下，调和余项在内半盘的最大绝对值，期望仍有界。把曲墙降平，损失多少？只把平墙升高一，影响至多是一。因为连外边界也升高一，均值只会更高，而此时整个场恰好平移一。
+[click] 给定原来橙色圆周上的值，里面是调和延拓加零边界自由场。原来的橙圈成了蓝圈，墙盘成了新场的区域。把墙的半径也减半，由 FKG，均值只会降低。扣掉第一次抬升，剩下的墙是 $-m_N+t_1$。这正是上一页的问题，取 $t=t_1$，所以再抬一次只差 $t_2$。
 
-[click] 看第一行。半径减半，最深谷只浅了一个常数。用刚才的比较、调和项估计和边界平均的集中，把随机墙高换成这里的高度，平均只损失常数。看递推式里两个橙色的量。第一项少抬的，恰好是第二项要补的。把式子移项，这一轮的缺口最多比下一轮多一个常数。
+每一步为什么只损失常数？半径减半，最深谷只浅了一个常数。即使在墙的条件下，调和余项在内半盘的最大绝对值，期望仍有界。平墙升高一，盘心的均值至多升高一，所以把曲墙降平也只损失常数。
 
-[click] 每做一次，目标就取一次对数。做大约 log-star 次，剩下的目标有界，中心均值又非负，所以总损失至多是常数乘 log-star。回到零墙，在内部点可以放下半径和 $N$ 同阶的盘，这就证明了下界。树上到了叶子已经没有下一层，平面上还有一个更小的盘。
+[click] 每做一次，目标就取一次对数。做大约 log-star 次，剩下的目标有界，中心均值又非负，所以总损失至多是常数乘 log-star。在内部点可以放下半径和 $N$ 同阶的盘，这就证明了下界。树上到了叶子已经没有下一层，平面上还有一个更小的盘。
 -->
 
 ---

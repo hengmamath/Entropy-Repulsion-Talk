@@ -173,7 +173,7 @@ for(let i=0;i<5;i++){
 }
 console.log('five draws, reconstruction / weighted mean / interior harmonicity',errors[0].map((_,i)=>Math.max(...errors.map(e=>e[i]))))
 
-// The short talk uses the same 3D sample and probes as the long talk.
+// The readings on page 18 of the long talk. The short talk shows the same sample without them.
 {
  const {sample,flat,phi,inside}=drawing(0)
  const readings=k=>[sample,flat,phi,inside].map(field=>+field[k].toFixed(2))
@@ -253,7 +253,7 @@ for(let i=0;i<=2000;i++){
 }
 assert.ok(1-layerWidth<1&&heightProfile(1-layerWidth/2)===rimHeight)
 near(heightProfile(2),0)
-// Page 19 of the short talk: each missing height becomes the next target.
+// Page 16 of the short talk: each missing height becomes the next target.
 const lifts=[iterate(bulkHeight)]
 for(let i=0;i<3;i++)lifts.push(iterate(lifts[i]))
 assert.ok(lifts.every((t,i)=>t>0&&(!i||t<lifts[i-1])))

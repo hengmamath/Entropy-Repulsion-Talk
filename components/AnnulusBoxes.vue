@@ -22,9 +22,6 @@ const visible=computed(()=>props.step===0?[]:boxes.slice(1))
         <rect x="86" y="-13" width="26" height="26" fill="#d56732" stroke="#913517" stroke-width="2" />
         <g v-if="!step">
           <rect x="73" y="-26" width="52" height="52" fill="none" stroke="var(--rust)" stroke-dasharray="6 3" stroke-width="2.4" />
-          <path d="M125 -26L171 -61H197" class="guide" />
-          <text x="201" y="-53" class="math">B</text>
-          <path d="M201 -75L210 -80L220 -75" class="hat" />
           <path d="M-162 0H-78 M-162 -6V6 M-120 -6V6 M-78 -6V6" fill="none" stroke="var(--ink)" stroke-width="1.9"/>
           <text v-for="x in [-141,-99]" :key="x" :x="x" y="-10" text-anchor="middle" class="math">R</text>
         </g>
@@ -33,12 +30,10 @@ const visible=computed(()=>props.step===0?[]:boxes.slice(1))
         <text class="math" text-anchor="middle" y="7">V<tspan dy="6" style="font-size:18px">N</tspan></text>
       </g>
     </svg>
-    <figcaption>{{step?'The boxes need not be independent.':'The dashed box has twice the side length.'}}</figcaption>
   </figure>
 </template>
 
 <style scoped>
-.annulus-boxes .guide,.annulus-boxes .hat {fill:none;stroke:var(--rust);stroke-width:1.8;}
+.annulus-boxes .guide {fill:none;stroke:var(--rust);stroke-width:1.8;}
 .annulus-boxes .math {font-size:28px;}
-.annulus-boxes figcaption {margin:10px 0 0;font-size:19px;}
 </style>

@@ -126,7 +126,7 @@
 .valley-question .math-columns article .katex-display { margin:14px 0 16px; }
 .valley-question .valley-guess { margin-top:26px; }
 .valley-question .valley-guess strong { color:var(--rust); }
-.repulsion-question article mark {
+:is(.repulsion-question article,.pricing) mark {
   color:var(--blue); font-weight:600; background:#fff1b3;
   padding:0 .12em; border-radius:.12em;
 }

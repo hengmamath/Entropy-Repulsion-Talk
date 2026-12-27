@@ -38,6 +38,8 @@ for (const [i,s] of pages.entries()) {
  const title=chapter[i]?s.match(/^title: (.+)$/m)?.[1]:s.match(/^# (.+)$/m)?.[1]
  assert.equal(headlines[i],title,'Rehearsal heading on slide '+(i+1))
 }
+// As at the top right of the slides (MathFrame.vue), the 20-minute version does not count section pages.
+const number=i=>version!=='-20min'?i+1:chapter[i]?'Section':chapter.slice(0,i+1).filter(c=>!c).length
 const marker=i=>chapter[i]?' class="chapter"':''
 const toc=timings.map((_,i)=>{
  const {start}=runningOrder.find(o=>o.slide===i+1)
@@ -55,7 +57,7 @@ const sections=timings.map((_,i)=>{
  }).join('')
  const old=openingCues[i]?'<p class="old"><em>On stage</em> '+esc(openingCues[i])+'</p>':''
  const optional=parts[i][1]?'<details class="extra"><summary><time>U</time><span></span><span>Optional discussion of the upper bound</span></summary><div class="script">'+prose(parts[i][1])+'</div></details>':''
- return '<section id="page-'+(i+1)+'"'+marker(i)+'><h2><span>'+(i+1)+'</span>'+esc(headlines[i])+'<small>'+minute(list[0].start)+' - '+minute(list.at(-1).end)+'</small></h2>'+old+frames+optional+'</section>'
+ return '<section id="page-'+(i+1)+'"'+marker(i)+'><h2><span>'+number(i)+'</span>'+esc(headlines[i])+'<small>'+minute(list[0].start)+' - '+minute(list.at(-1).end)+'</small></h2>'+old+frames+optional+'</section>'
 }).join('')
 const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entropic repulsion · Rehearsal notes</title><style>'+kCss+projectFonts+read('scripts/guide.css')+'</style><script type="text/plain" id="credits">'+credits+'</script></head><body id="top">'+
 '<div class="tools"><a href="#top">Entropic repulsion</a><div><button id="toggle" type="button">Show full notes</button><button id="print" type="button">Print cues</button></div></div>'+
