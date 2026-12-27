@@ -65,6 +65,8 @@ const gauges = computed(() => {
 .ruler {margin:4px 0 9px}
 .row {display:grid;grid-template-columns:repeat(2,1fr);gap:20px;color:var(--rust)}
 .full .row {grid-template-columns:repeat(4,1fr);gap:28px}
+/* On page 13 the tree is only the reference, so it stays grey. */
+.gauges:not(.full) .row {color:var(--muted);--sand:var(--hair)}
 .even {color:var(--blue)}
 .track {position:relative;height:calc(var(--unit) + 52px)}
 .full .track {height:calc(1.35*var(--unit) + 50px)}
@@ -81,8 +83,7 @@ const gauges = computed(() => {
    Strength marks what this page adds. */
 .tag {padding:7px 0 9px;border-radius:8px;text-align:center;font:400 22px/1.2 var(--book);color:var(--ink);background:color-mix(in srgb,var(--sand) 45%,var(--paper));transition:background .3s,color .3s}
 .even .tag {background:var(--blue);color:var(--paper)}
-.tag strong {display:block;font-size:29px;font-weight:600;color:var(--rust);transition:color .3s}
-.even .tag strong {color:inherit}
+.tag strong {display:block;font-size:29px;font-weight:600;color:inherit}
 .who {font:600 26px/1.3 var(--book)}
 .who small {display:block;font:500 18px/1.35 var(--text);color:var(--muted)}
 .answer {margin-top:20px;font-family:var(--book)}

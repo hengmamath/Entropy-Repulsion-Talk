@@ -665,26 +665,13 @@ clicks: 1
 <div class="spread wider">
 <article class="copy">
 
-Fix $\delta>0$. For $x$ in the **bulk**, $\dist(x/N,\sV^c)\ge\delta$,
+<Theorem name="Theorem 1 (i)">
 
-<div class="equation">
+For <span :style="{color:$clicks?'var(--blue)':''}">any domains</span> $\sV\Subset\sW$ there is $C$ such that,<br>
+for every $\delta>0$, all large $N$ and all $x$<br>
+in the <span :style="{color:$clicks?'':'var(--blue)'}">bulk</span>, $\dist(x/N,\sV^c)\ge\delta$,
 
-$$
-\E[h_x^{W_N}\mid\Omega^{W_N}_{V_N,+}]=m_N+O(\log^\star N).
-$$
-
-</div>
-
-<div class="question" style="color:var(--blue)">Entropy wins at second order,<br>unlike on the tree.</div>
-
-<div v-if="$clicks" class="bar enter">
-
-**Theorem 1 (i) · Fels, Louidor and Ma**
-
-For **any domains** $\sV\Subset\sW$ there is $C$ such that,<br>
-for every $\delta>0$, all large $N$ and all $x$ in the bulk,
-
-<div class="equation compact" style="font-size:28px">
+<div class="equation compact" style="font-size:27px">
 
 $$
 m_N-C\log^\star N
@@ -694,7 +681,8 @@ $$
 
 </div>
 
-</div>
+</Theorem>
+
 </article>
 
 <div>
@@ -707,16 +695,16 @@ $$
 <!--
 **1 min 14 s · reach 15:30**
 
-The conjecture was a gap of order $\log\log N$, as on the tree. Watch the picture on the right. In the bulk of the plane the gap closes. Bulk means that x keeps a fixed fraction of N away from the edge of the wall. There the repulsion height is $m_N$, up to log-star. Start at $N$ and keep taking natural logarithms until the result is at most one. The number of steps is $\log^\star N$. This is negligible next to $\log\log N$. Before, we knew that entropy wins at first order. In the bulk it also wins at second order.
+The conjecture was a gap of order $\log\log N$, as on the tree. Watch the picture on the right. In the bulk of the plane the gap closes. Here is the precise statement. Bulk means that x keeps a fixed fraction of N away from the edge of the wall. There the repulsion height is $m_N$. The upper error is bounded and the lower error is log-star. Start at $N$ and keep taking natural logarithms until the result is at most one. The number of steps is $\log^\star N$. This is negligible next to $\log\log N$. Before, we knew that entropy wins at first order. In the bulk it also wins at second order.
 
-[click] Here is the precise statement. The upper error is bounded. Watch the disk turn into a Koch snowflake. The dashed curve still marks the same distance from the edge. Even the outer boundary could be fractal. The first two terms are universal. The constant depends only on the two domains. The margin decides how large N has to be. This was the bulk. Did the whole disk rise that far?
+[click] The theorem holds for any two domains. Watch the disk turn into a Koch snowflake. The dashed curve still marks the same distance from the edge. Even the outer boundary could be fractal. The shape does not matter for the first two terms. The constant depends only on the two domains. The margin decides how large N has to be. This was the bulk. Did the whole disk rise that far?
 -->
 
 ---
 layout: inquiry
 section: II
 level: 2
-label: Fels, Louidor and Ma · From the bulk to the rim
+label: Fels, Louidor and M. · From the bulk to the rim
 class: height-profile
 clicks: 3
 ---
@@ -735,7 +723,13 @@ Move $x$ towards the rim. Does the height stay at $m_N$?
 
 <div v-else class="enter">
 
-**Theorem 1 (ii)** &nbsp;Let $\sV$ be **convex** with $C^{1,1}$ boundary. Uniformly in $x\in W_N$,
+<Theorem name="Theorem 1 (ii)">
+<template #note>
+
+$\sV$ convex with $C^{1,1}$ boundary, uniformly in $x\in W_N$
+
+</template>
+<template #default>
 
 <div class="equation compact">
 
@@ -745,6 +739,9 @@ $$
 $$
 
 </div>
+
+</template>
+</Theorem>
 
 <div v-if="$clicks===1" class="legend">
 
@@ -1220,11 +1217,12 @@ Can $\varphi^\perp$ lift all these boxes at once?
 
 <div v-else class="enter">
 
-**Cost of the remainder · Fels, Louidor and Ma** <br>
+<Theorem name="Cost of the remainder">
+
 Fix $C^{1,1}$ domains $\sV\Subset\sW$ and a sufficiently large $s_0$.<br>
 For large $N$ and $s_0\le s\le\sqrt g\,\log N$,
 
-<div class="verdict equation navy">
+<div class="equation navy">
 
 $$
 -\log\P\big(\varphi^\perp+h^{V_N^\circ}\ge -m_N+s\ \text{on }V_N\big)
@@ -1232,6 +1230,8 @@ $$
 $$
 
 </div>
+
+</Theorem>
 
 <div class="below">
 
@@ -1345,10 +1345,11 @@ The cheapest split stays in a **bounded window**, however large $t$ is.
 
 <div v-else class="enter">
 
-**Theorem 2 · Fels, Louidor and Ma** <br>
+<Theorem name="Theorem 2">
+
 For $C^{1,1}$ domains $\sV\Subset\sW$, uniformly for $1\le t\le m_N$ and large $N$,
 
-<div class="verdict equation navy">
+<div class="equation navy">
 
 $$
 -\log\P\Big(\min_{x\in V_N}h^{W_N}_x\ge-m_N+t\Big)
@@ -1356,6 +1357,8 @@ $$
 $$
 
 </div>
+
+</Theorem>
 
 <div v-if="$clicks===2" class="below">
 
@@ -1890,7 +1893,7 @@ layout: inquiry
 section: IV
 level: 2
 title: One wall, two heights
-label: Entropic repulsion · Fels, Louidor and Ma
+label: Entropic repulsion · Fels, Louidor and M.
 class: return-wall
 clicks: 0
 ---

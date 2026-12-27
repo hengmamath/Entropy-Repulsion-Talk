@@ -83,7 +83,9 @@
 .is-inquiry .layer-math th {font:500 19px/1.45 var(--text);color:var(--muted);}
 .is-inquiry .layer-math td:nth-child(2),.is-inquiry .layer-math td:nth-child(3),.is-inquiry .layer-math th:nth-child(2),.is-inquiry .layer-math th:nth-child(3) {text-align:center;}
 
-.is-inquiry .profile-text {min-height:158px;}
+.is-inquiry .profile-text {min-height:166px;}
+.is-inquiry .profile-text .statement {padding-block:2px 0;}
+.is-inquiry .profile-text .legend {margin-top:7px;}
 .is-inquiry .legend {font-size:25px;}
 .is-inquiry .narrow {font-size:27px;}
 .is-inquiry .heights {margin-top:18px;padding-top:12px;border-top:1px solid var(--hair);font-size:26px;}

@@ -47,8 +47,8 @@ const remark=computed(()=>smoothStep((progress.value-.26)/.38))
     <figcaption v-if="bulk" class="bulk-caption">
       <span v-if="progress<.22" :style="{opacity:1-smoothStep(progress/.22)}">The dashed circle bounds the bulk.</span>
       <span v-if="remark>0" :style="{opacity:remark}">
-        <strong>No boundary regularity is required.</strong><br>
-        Both boundaries may even be <strong class="rust">fractal</strong>.
+        <strong class="mark">No boundary regularity is required.</strong><br>
+        Both boundaries may even be <strong>fractal</strong>.
       </span>
     </figcaption>
     <figcaption v-else>The dot marks one observation site.</figcaption>
@@ -57,5 +57,6 @@ const remark=computed(()=>smoothStep((progress.value-.26)/.38))
 <style scoped>
 figcaption {text-align:center;margin-top:5px;}
 .bulk-caption {min-height:2.7em;line-height:1.35;padding-right:3.7%}
+figcaption .mark {color:var(--ink);padding:2px 9px 3px;border-radius:5px;background:#fff1b3}
 text.math {paint-order:stroke;stroke:var(--paper);stroke-linejoin:round;stroke-width:3px}
 </style>
