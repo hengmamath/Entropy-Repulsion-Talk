@@ -1,5 +1,6 @@
 <script setup>
 import { computed,ref,watch,watchPostEffect } from 'vue'
+import katex from 'katex'
 import { useSlideContext,useIsSlideActive } from '@slidev/client'
 import { useSharedNumber } from '../lib/speaker.js'
 import { mask } from '../simulation/triptych.js'
@@ -10,6 +11,7 @@ import {useDiskCamera} from '../lib/diskCamera.js'
 const props=defineProps({step:Number})
 const {pose,top,moving,ended,toggle,reset,pause,turn,tilt,switchView}=useDiskCamera(16000,()=>props.step)
 const fields=['sample','flat','phi','inside']
+const symbols=['h^{W_N}','\\langle h^{W_N},\\overline{\\mathrm{esc}}_{V_N}\\rangle','\\varphi^\\perp','h^{V_N^\\circ}'].map(s=>katex.renderToString(s))
 const labels=['Field on the disk','Common lift','Harmonic part','Interior GFF']
 const positions=[imin,edgeProbe,centre]
 const choices=['Original low site','Rim','Centre']
@@ -72,6 +74,7 @@ function restore(){
       <template v-for="(field,i) in fields" :key="field">
         <span v-if="i>0" class="operator" aria-hidden="true">{{i===1?'=':'+'}}</span>
         <div class="column">
+          <div class="symbol" v-html="symbols[i]"/>
           <h3>{{labels[i]}}</h3>
           <div class="map" :class="{overhead:top}" @pointerdown.prevent="start" @pointermove="move" @lostpointercapture="drag=null">
             <canvas width="432" height="432" role="img" :aria-label="labels[i]+', height '+fixed(sample[field][probe])" />
@@ -110,7 +113,8 @@ function restore(){
 
 <style scoped>
 .maps {display:grid;grid-template-columns:1fr 38px 1fr 38px 1fr 38px 1fr;align-items:center; text-align:center;}
-.maps .operator {font:400 43px var(--book);color:var(--blue);}
+.maps .symbol {height:49px;font-size:31px;line-height:42px;color:var(--blue);}
+.maps .operator {font:400 43px var(--book);color:var(--blue);padding-top:49px;}
 .maps h3 {font:600 25px/1.2 var(--book);margin:0;}
 .map {margin:auto;position:relative;width:216px;height:216px;touch-action:none;cursor:grab}
 .map:active{cursor:grabbing}

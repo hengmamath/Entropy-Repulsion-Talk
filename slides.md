@@ -439,30 +439,7 @@ clicks: 1
 
 Take the infinite-volume GFF on $\Z^d$, $d\ge3$, with a hard wall on the box $D_N=(0,N)^d\cap\Z^d$.
 
-<div class="below">
-
-**Expected depth of the deepest valley**
-
-<div class="equation compact">
-
-$$
--\E\Big[\min_{y\in D_N} h_y^{\Z^d}\Big]
-\sim \sqrt{2d\,G(0)\log N}.
-$$
-
-</div>
-</div>
-
-**Repulsion height at a bulk site**
-
-<div class="equation compact">
-
-$$
-\E[h_x^{\Z^d}\mid\Omega_{D_N,+}]
-\sim \sqrt{4G(0)\log N}.
-$$
-
-</div>
+<RatioMorph :step="$clicks">A compromise already at first order.</RatioMorph>
 
 <div class="credit">
 
@@ -471,32 +448,16 @@ Here $G(0)=\Var(h_0^{\Z^d})$.
 </div>
 </article>
 
-<div>
-
 <HeightComparison :step="$clicks" />
 
-<div v-if="$clicks" class="enter dimension-result">
-
-$\text{Ratio}\longrightarrow\sqrt{2/d}<1$
-
-<div class="question">A compromise already at first order.</div>
-
 </div>
-</div>
-
-</div>
-
-<style scoped>
-.dimension-result {text-align:center;font-size:30px;color:var(--blue);margin-top:14px}
-.dimension-result .question {font-size:25px;white-space:nowrap;margin-top:10px}
-</style>
 
 <!--
 **30 s · reach 12:39**
 
 Bolthausen, Deuschel and Zeitouni studied dimension three and higher. Take the infinite-volume field and put the wall under a box. Watch the line drop. In three dimensions the repulsion height is only about eighty-two percent of the depth of the deepest valley.
 
-[click] The ratio is the square root of two over d, so it falls further as the dimension grows. We see a compromise already at first order. What about a model closer to the plane?
+[click] Put the repulsion height over the depth of the valley. The variance and the log N cancel. What is left is the square root of two over d, so the ratio falls further as the dimension grows. We see a compromise already at first order. What about a model closer to the plane?
 -->
 
 ---
@@ -930,6 +891,8 @@ This **weighted rim average** is the common lift. The projection is constant on 
 It is Gaussian with variance
 $\displaystyle\frac{1}{2\Cap^{W_N}(V_N)}$.
 
+A lift by $a$ costs $\Cap^{W_N}(V_N)\,a^2$, and the capacity **stays bounded** as $N\to\infty$.
+
 </div>
 
 </div>
@@ -948,11 +911,11 @@ Why not use the arithmetic average? A bump strictly inside the disk changes that
 
 Start with a plateau and a cliff. Here minus Delta means the value minus the average of its four neighbours. The energy is exactly the quadratic form in the exponent of our density. Each undirected edge appeared twice on page three.
 
-[click] Keep the plateau and the outer zeros fixed. Watch the energy drop from 17.50 to about 1.88. We interpolate towards the minimiser. No heat bath is running. Vary one free coordinate. Vanishing derivative says its value is the average of the four neighbours. This determines the whole continuation. It is the function psi from the theorem. Its energy is our discrete capacity. A shift of twice the height costs four times as much.
+[click] Keep the plateau and the outer zeros fixed. Watch the energy drop from 17.50 to about 1.88. We interpolate towards the minimiser. No heat bath is running. Vary one free coordinate. Vanishing derivative says its value is the average of the four neighbours. This determines the whole continuation. It is the function psi from the theorem. Its energy is our discrete capacity.
 
 [click] Now look down. Apply minus Delta to this cheapest profile. Outside the disk it vanishes by the equation. Inside, away from the edge, it vanishes because the profile is constant. On the rim, use the random walk interpretation. The profile is the probability of hitting the disk before exiting the square. Take one step from the rim and subtract that probability from one. These orange weights are the escape probabilities, normalised by their sum. Even on this round patch the largest weight is more than three times the smallest. The sum before normalisation is twice the capacity because the profile equals one on their support.
 
-[click] Write down the coefficient of an orthogonal projection. Moving the Laplacian onto the profile gives exactly this weighted average. It has a particularly simple law. The field is a standard Gaussian in the energy inner product. A unit direction has variance one, so this coefficient has variance the reciprocal of the squared norm. What is left when we remove it?
+[click] Write down the coefficient of an orthogonal projection. Moving the Laplacian onto the profile gives exactly this weighted average. It has a particularly simple law. The field is a standard Gaussian in the energy inner product. A unit direction has variance one, so this coefficient has variance the reciprocal of the squared norm. So lifting the whole disk by a costs the capacity times a squared. The capacity converges as N grows. The number of sites does not enter the price. What is left when we remove this lift?
 -->
 
 ---
@@ -965,17 +928,6 @@ clicks: 3
 ---
 
 # An orthogonal decomposition
-
-<div class="equation compact navy split-formula">
-
-$$
-h^{W_N}=
-\langle h^{W_N},\overline{\mathrm{esc}}_{V_N}\rangle
-+\varphi^\perp+h^{V_N^\circ}
-\qquad\text{on }V_N.
-$$
-
-</div>
 
 <FieldIdentity :step="$clicks" />
 
@@ -992,7 +944,7 @@ The interior GFF is **zero at all 96 rim sites** in this example.
 The harmonic part has **weighted rim average zero**. Redraw the interior?
 
 </div>
-<div v-else class="enter">Redraw only the interior GFF. <strong>Every rim value stays fixed.</strong></div>
+<div v-else class="enter">On the rim, <strong>only the common lift survives the weighted average</strong>.</div>
 
 </div>
 
@@ -1009,9 +961,9 @@ Now use the projection we just found. Take the equilibrium average out of the ex
 
 [click] Return to the original low site. Look at the harmonic remainder in the third panel. Its weighted rim average is zero. It need not vanish at the centre. Keep the ring here. Which numbers will change if I redraw just the interior GFF?
 
-[click] Keep every rim value and resample the last field. Look at the same site. It was at minus 5.77 and now it is above three. The middle two surfaces did not move. If time permits, select Rim, then resample again. The value stays fixed. Select Centre to see what the new interior did.
+[click] Keep every rim value and resample the last field. Look at the same site. It was at minus 5.77 and now it is above one and a half. The middle two surfaces did not move. If time permits, select Rim, then resample again. The value stays fixed. Select Centre to see what the new interior did.
 
-Independence holds for the three terms as random fields before conditioning. Selecting a site by its height can bias the readings. Imposing the wall ties the three terms together. On the rim the last term vanishes and the middle one averages to zero. On average, what is left there is the common lift.
+Independence holds for the three terms as random fields before conditioning. Selecting a site by its height can bias the readings. Imposing the wall ties the three terms together. Now read the last line on the screen. On the rim the interior field vanishes and the harmonic part averages to zero. What is left there, on average, is the common lift.
 -->
 
 ---
