@@ -426,11 +426,11 @@ Put the wall back. The dashed line is the depth of the deepest valley. How far u
 ---
 layout: inquiry
 level: 2
-label: The infinite-volume GFF
+label: A compromise?
 clicks: 1
 ---
 
-# A compromise in higher dimensions
+# The GFF in higher dimensions
 
 <div class="spread wider">
 <article class="copy">
@@ -463,24 +463,49 @@ Bolthausen, Deuschel and Zeitouni studied dimension three and higher. Take the i
 ---
 layout: inquiry
 level: 2
-label: Gaussian free field on a rooted binary tree
-clicks: 3
+label: A guide for the plane
+clicks: 5
 ---
 
-# What about the binary tree?
+# The GFF on a binary tree
 
 <div class="spread tree-comparison">
 
-<HeightComparison tree :step="$clicks" />
+<TreeField v-if="$clicks<3" :step="$clicks" />
+<HeightComparison v-else tree :step="$clicks-2" />
 
-<article v-if="$clicks<3" class="copy">
+<article v-if="$clicks<2" class="copy">
 
-<div v-if="!$clicks">
+Pin the root of $\mathbb T_n$ at zero. The *GFF* $h^{\mathbb T_n}$ has density proportional to
 
-The tree GFF is a **branching random walk**:<br>$h_x^{\mathbb T_n}$ sums the i.i.d. $\mathcal N(0,1)$ steps on the path to $x$.
+<div class="equation compact">
+
+$$
+\exp\!\Big\{-\tfrac12\sum_{\text{edges }y\sim z}(h_y-h_z)^2\Big\}.
+$$
 
 </div>
-<div :class="{below:!$clicks}">
+
+<div v-if="!$clicks" class="question aside">
+
+What does this field look like?
+
+</div>
+<div v-else class="bar enter">
+
+A tree has no loops, so the differences along its edges are **independent** $\mathcal N(0,1)$.
+
+<div class="below">
+
+This is a **branching random walk**. The height at $x$ is the sum of the steps on the path to $x$.
+
+</div>
+</div>
+</article>
+
+<article v-else-if="$clicks<5" class="copy enter">
+
+<div>
 
 **Expected depth of the deepest valley**
 
@@ -497,7 +522,7 @@ $$
 </div>
 </div>
 
-<div v-if="!$clicks" class="bar">
+<div v-if="$clicks===2" class="bar">
 
 **Hard wall at the leaves** $\mathbb L_n$
 
@@ -514,7 +539,7 @@ $$
 
 **Repulsion height at a fixed leaf** $x$
 
-<div v-if="$clicks===1" class="display compact">
+<div v-if="$clicks===3" class="display compact">
 
 $$
 \E[h_x^{\mathbb T_n}\mid\Omega_n^+]=c_0 n+o(n).
@@ -586,9 +611,13 @@ $$
 </style>
 
 <!--
-**1 min 05 s · reach 13:44**
+**1 min 31 s · reach 14:10**
 
-On the tree, the GFF is just a branching random walk. Pin the root at zero and add independent standard Gaussian steps along each path. The blue path gives the height at x. Look for the deepest valley among the leaves at generation $n$. Its expected depth has a linear term and a logarithmic correction.
+On the tree the GFF has the same kind of energy as on page three, one square for each edge. The root is pinned at zero. What does it look like?
+
+[click] Turn the tree on its side. Now up means height. A tree has no loops, so the steps along the edges are independent standard Gaussians. Watch one step move the whole subtree below it. This is a branching random walk. Follow the blue path and add its steps.
+
+[click] Look for the deepest valley among the leaves. Its expected depth has a linear term and a logarithmic correction. The wall stands under the leaves only. The rust leaves are below it.
 
 [click] Now condition every leaf to be nonnegative. At a fixed leaf, entropy wins at first order, just as in the plane.
 
@@ -614,7 +643,7 @@ clicks: 0
 Does the plane follow the tree?
 
 <!--
-**6 s · reach 13:50**
+**6 s · reach 14:16**
 
 Let me now tell you what we found.
 -->
@@ -688,7 +717,7 @@ $$
 </div>
 
 <!--
-**1 min 20 s · reach 15:10**
+**1 min 20 s · reach 15:36**
 
 The orange circle marks the edge of the wall. Fix a positive margin $\delta$ before taking the limit. The sites on or inside the dashed circle are in the bulk.
 
@@ -777,7 +806,7 @@ $$
 </div>
 
 <!--
-**2 min 16 s · reach 17:26**
+**2 min 16 s · reach 17:52**
 
 Take a convex wall region with a smooth boundary. We know the height in the bulk. If the disk rose as one piece, every wall site would sit near $m_N$ right up to the rim. That is the dashed line. Move the site outwards. What should happen?
 
@@ -903,7 +932,7 @@ A lift by $a$ costs $\Cap^{W_N}(V_N)\,a^2$, and the capacity **stays bounded** a
 </div>
 
 <!--
-**3 min 36 s · reach 21:02**
+**3 min 36 s · reach 21:28**
 
 Start with the first question. Imagine raising every site in the disk by one unit. How can we pick out this direction in a random surface? The energy gives us a way.
 
@@ -949,7 +978,7 @@ The harmonic part has **weighted rim average zero**. Redraw the interior?
 </div>
 
 <!--
-**3 min 10 s · reach 24:12**
+**3 min 10 s · reach 24:38**
 
 Follow the four rings as the surfaces turn. They mark one site, the low point from our first sample. The camera angle has changed. Read across, allowing for rounding. The dashed arc marks zero. The common lift here is slightly negative.
 
@@ -979,7 +1008,7 @@ clicks: 0
 What determines the common lift?
 
 <!--
-**14 s · reach 24:26**
+**14 s · reach 24:52**
 
 The common lift sets the height at the rim. It stops short of $m_N$. What limits how much we can save? Look just inside the rim, at these boxes.
 -->
@@ -1085,7 +1114,7 @@ A larger $s$ lowers the first cost for $s<t$.<br>
 </div>
 
 <!--
-**2 min 48 s · reach 27:14**
+**2 min 48 s · reach 27:40**
 
 Measure cost by minus the log probability. A common shift has a Gaussian cost, with the capacity in front. Fels, Louidor and Wu proved that the actual event costs less. Here is the smooth hard-wall case in our notation. Their bounds put the coefficient of log log N between positive constants. They did not identify it. Even this probability estimate does not tell us the height at a point.
 
@@ -1255,7 +1284,7 @@ Its weighted rim average is zero. Its weighted average over the critical boxes h
 </div>
 
 <!--
-**4 min 26 s · reach 31:40**
+**4 min 26 s · reach 32:06**
 
 The remainder has weighted rim average zero. It can rise in the middle, but it cannot rise everywhere. Set the harmonic term aside for a moment. The field left over has zero boundary values here. Look at the sites at distance between R and 2R from the edge.
 
@@ -1407,7 +1436,7 @@ How can the bulk recover the missing $2\sqrt g\,\log t$?
 </div>
 
 <!--
-**3 min 38 s · reach 35:18**
+**3 min 38 s · reach 35:44**
 
 Return to the split. The blue cost falls as we leave more to the remainder. The rust cost barely moves at first, then it takes off. Watch the dot try the splits and settle at the cheapest one. Here $t=m_N$ for N equal to one million.
 
@@ -1437,7 +1466,7 @@ clicks: 0
 Can the gap become the next target?
 
 <!--
-**14 s · reach 35:32**
+**14 s · reach 35:58**
 
 The common lift leaves a gap of about $2\sqrt g\,\log t$. Centre a disk at our original site. Can we pose the wall problem again on a smaller scale?
 -->
@@ -1640,7 +1669,7 @@ $$
 </div>
 
 <!--
-**5 min 10 s · reach 40:42**
+**5 min 10 s · reach 41:08**
 
 Start in arbitrary domains, at any site of the wall region. Take a dyadic radius comparable to its distance from the rim, so we can keep halving it. Within a bounded distance of the rim there is nothing to prove, since the mean is nonnegative. First shrink the wall, then the field domain. The order matters.
 
@@ -1732,7 +1761,7 @@ $$
 </div>
 
 <!--
-**3 min 21 s · reach 44:03**
+**3 min 21 s · reach 44:29**
 
 Subtract the last inequality from t. On the right we have the very same deficit on the next disk, plus a bounded price. The deficit itself may have either sign.
 
@@ -1882,7 +1911,7 @@ This completes **Theorem 1 (ii)**.
 </div>
 
 <!--
-**3 min · reach 47:03**
+**3 min · reach 47:29**
 
 Near the rim, the bound we just proved is far too small. The disk around x is tiny. But x has tall neighbours. Fix the layer of width $N/\log N$. Reveal the field on the inner region and extend it harmonically. What is left has zero boundary values, and given the wall its mean is nonnegative by positive association. So the height at x is at least an average of heights on the inner rim, seen by a walk from x. The inner region is close. The walk leaves the outer domain first with probability at most a constant over log N. Heights are of order log N, so the loss is bounded.
 
@@ -2006,7 +2035,7 @@ Taking square roots gives the upper bound $m_N+O(1)$.
 </Discussion>
 
 <!--
-**1 min 50 s · finish at 48:53**
+**1 min 50 s · finish at 49:19**
 
 Come back to the opening experiment. It was tempting to think of a single height. There really is a common lift. Its price determines the wall probability, and it sets the height at the rim. Leaving a logarithmic amount to the remaining field is economical, because its rare-event cost counts boxes along a boundary layer.
 
