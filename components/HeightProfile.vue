@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watchPostEffect } from 'vue'
+import { computed, reactive, ref, watchPostEffect } from 'vue'
 import katex from 'katex'
 import { macros } from '../lib/macros.js'
 import { smoothStep } from '../lib/koch.js'
@@ -10,10 +10,11 @@ const props=defineProps({ step:{type:Number,default:0}, summary:Boolean })
 const tex=s=>katex.renderToString(s,{macros:{...macros}})
 
 // 0: one common lift as a guess. 1: move the site outwards and build the surface.
-// 2: cut it through the centre, level the camera, enlarge the rim of the section.
-const cue=props.summary?null:useCue('profile',()=>props.step,[0,1,2,2],6800,{linear:true})
-const {playing,moving,toggle,replay,seek,u}=cue??{}
-const v=computed(()=>cue?cue.value.value:1)
+// 2: cut it through the centre and level the camera. 3: enlarge the rim of the section.
+const play=(name,stops,ms)=>props.summary?null:reactive(useCue(name,()=>props.step,stops,ms,{linear:true}))
+const grow=play('profile',[0,1,1],6800), section=play('profile-section',[1,1,1.5,2],3400)
+const cue=computed(()=>props.step<2?grow:section)
+const v=computed(()=>props.summary?1:grow.value+section.value-1)
 const edge=1-layerWidth
 const site=computed(()=>{
   const p=Math.min(1,v.value)
@@ -83,6 +84,20 @@ const at=(r,a,dx=0,dy=0)=>{
   const [x,y]=view.value.P(r,a)
   return {left:(x+dx)/width*100+'%',top:y+dy+'px'}
 }
+// Thin arrows from the labels of the flat section to their curves.
+const arrows=computed(()=>{
+  const p=(r,a,dx=0,dy=0)=>{const [x,y]=view.value.P(r,a);return [x+dx,y+dy]}
+  const list=[
+    ['var(--blue)',p(.44,16.2,0,2),p(.55,heightProfile(.55),-2,7)],
+    ['var(--rust)',p(.86,13.2,0,2),p(1-layerWidth/2,rimHeight,-2,8)],
+    ['var(--ink)',p(1.62,15.4,0,34),p(1.39,heightProfile(1.39),2,-2)],
+  ]
+  if(!props.summary)list.push(['#70818e',p(-2.12,21.4,210,33),p(-1.05,bulkHeight*outside(1.05),-6,2)])
+  return list.map(([stroke,[x,y],[X,Y]])=>{
+    const a=Math.atan2(Y-y,X-x), side=t=>(X-7*Math.cos(a+t))+' '+(Y-7*Math.sin(a+t))
+    return {stroke,d:'M'+x+' '+y+'L'+X+' '+Y+'M'+side(.42)+'L'+X+' '+Y+'L'+side(-.42)}
+  })
+})
 </script>
 
 <template>
@@ -113,6 +128,9 @@ const at=(r,a,dx=0,dy=0)=>{
           <path v-for="(half,i) in [outer,mirror(outer)]" :key="'o'+i" :d="line(half)" stroke="var(--ink)" stroke-width="3"/>
           <path v-for="(half,i) in [rim,mirror(rim)]" :key="'r'+i" :d="line(half)" stroke="var(--rust)" :stroke-width="6-3*tilt"/>
         </g>
+        <g v-if="far>0&&tilt<.2" :opacity="Math.min(far,1-smoothStep(tilt/.2))" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path v-for="{stroke,d} in arrows" :key="stroke" :d="d" :stroke="stroke"/>
+        </g>
         <g v-if="!summary" :opacity="far">
           <path :d="'M'+dot[0]+' '+dot[1]+'L'+dot[2]+' '+dot[3]" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="3 4"/>
           <circle :cx="dot[0]" :cy="dot[1]" r="7.4" fill="var(--ink)" stroke="white" stroke-width="2"/>
@@ -121,15 +139,15 @@ const at=(r,a,dx=0,dy=0)=>{
       </svg>
       <template v-if="far>0">
         <span v-if="summary" :style="at(-2.08,21.4)" class="note left">Main term for concentric disks<br>of radii 1 and 2, <span v-html="tex('N=10^6')"/></span>
-        <span v-else :style="[at(-2.08,21.4,-86*tilt),{opacity:far}]" class="note left">First guess:<br>one common lift by <span v-html="tex('m_N')"/></span>
+        <span v-else :style="[at(-2.12,21.4,-80*tilt),{opacity:far}]" class="note left">First guess:<br>one common lift by <span v-html="tex('m_N')"/></span>
         <span :style="[at(-.62+.2*tilt,0,0,-30),{opacity:far}]" class="note rust">hard wall at 0</span>
         <span :style="[at(-.88+.46*tilt,0,0,3),{opacity:far}]" class="rust" v-html="tex('V_N')"/>
         <span :style="[at(-1.55,0,0,3),{opacity:far}]" class="navy" v-html="tex('W_N')"/>
         <span v-if="!v" :style="at(site,bulkHeight,26,14)" v-html="tex('x')"/>
       </template>
       <span v-if="summary" :style="at(0,bulkHeight,0,14)" class="navy" v-html="tex('m_N')"/>
-      <span v-if="v>.22" :style="[at(close?.8:.5,close?20.3:17.6),{opacity:label*smoothStep((v-.22)/.1)}]" class="navy" v-html="tex('m_{d(x,V_N^c)}')"/>
-      <span v-if="v>.5" :style="[close?at(edge+.045,rimHeight,0,-36):at(edge,rimHeight,-46+118*tilt,20-58*tilt),{opacity:label*smoothStep((v-.5)/.1)}]" class="rust" v-html="tex('m_{N/\\log N}')"/>
+      <span v-if="v>.22" :style="[close?at(.8,20.3):at(.36+.14*tilt,16.2+1.4*tilt),{opacity:label*smoothStep((v-.22)/.1)}]" class="navy" v-html="tex('m_{d(x,V_N^c)}')"/>
+      <span v-if="v>.5" :style="[close?at(edge+.045,rimHeight,0,-36):at(.79+(edge-.79)*tilt,13.2+(rimHeight-13.2)*tilt,72*tilt,-38*tilt),{opacity:label*smoothStep((v-.5)/.1)}]" class="rust" v-html="tex('m_{N/\\log N}')"/>
       <!-- Page 14 defines psi only with the theorem, so its picture uses a word instead. -->
       <span v-if="summary" :style="at(1.76,15.4)" v-html="tex('\\psi(x)\\,m_{N/\\log N}')"/>
       <span v-else-if="v>.8&&far>0" :style="[at(1.76,15.4,14*tilt,16*tilt),{opacity:Math.min(far,smoothStep((v-.8)/.1))}]" class="note">harmonic</span>
@@ -143,9 +161,9 @@ const at=(r,a,dx=0,dy=0)=>{
     </div>
     <div v-if="!summary" class="tools" @click.stop @pointerdown.stop @touchstart.stop @touchmove.stop @touchend.stop @keydown.stop @keyup.stop @keydown.esc="$event.target.blur()">
       <span>Main term, concentric disks of radii 1 and 2, <span v-html="tex('N=10^6')"/>. Error not drawn.</span>
-      <template v-if="moving">
-        <input type="range" min="0" max="1" step=".002" :aria-label="step===1?'Move the site outwards':'Enlarge the boundary layer'" :value="u" @input="seek(+$event.target.value)" @pointerup="$event.target.blur()"/>
-        <CueButtons :playing="playing" @toggle="toggle" @replay="replay"/>
+      <template v-if="cue.moving">
+        <input type="range" min="0" max="1" step=".002" :aria-label="['','Move the site outwards','Cut the surface and turn to the side','Enlarge the boundary layer'][step]" :value="cue.u" @input="cue.seek(+$event.target.value)" @pointerup="$event.target.blur()"/>
+        <CueButtons :playing="cue.playing" @toggle="cue.toggle" @replay="cue.replay"/>
       </template>
     </div>
   </figure>

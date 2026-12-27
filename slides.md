@@ -711,8 +711,6 @@ clicks: 3
 
 # Height profile
 
-<div v-if="$clicks<3">
-
 <HeightProfile :step="$clicks">
 <template #default="{ flat }">
 
@@ -750,27 +748,60 @@ Here $\psi=\psi^{W_N}_{V_N}$ is $1$ on $V_N$, $0$ off $W_N$ and harmonic in betw
 </template>
 </HeightProfile>
 
-</div>
-
-<HeightGauges v-show="$clicks===3" class="enter" full :step="$clicks">
-<div class="question">Near the boundary, the plane follows the tree.<br>On the tree, every leaf is at the boundary.</div>
-</HeightGauges>
-
 <!--
-**2 min 22 s · reach 17:52**
+**1 min 46 s · reach 17:16**
 
 We know the height in the bulk. Suppose the whole disk rose by $m_N$ as one piece. That is this flat top. Outside the wall, the height falls harmonically to zero. Move the site outwards. What should happen?
 
 [click] Follow the dot. The surface grows behind it. Inside, the height is m of the distance to the boundary. That is the depth of the deepest valley in the largest disk that still fits around x. Then the dot reaches the rust ring and the height stops falling. Outside the wall we see the harmonic extension. We draw the main term only.
 
-[click] Cut the surface through the centre and look at the cut from the side. Now zoom in on the boundary. The dashed curve keeps falling. The field does not follow it. Within distance $N/\log N$ of the boundary the height stays at one level, up to log-star. That level is below $m_N$ by about $2\sqrt g\,\log\log N$. This is the order of the second term in $m_N$. Now the second part of our theorem, for a convex wall region with a smooth boundary. One formula covers every site of the outer domain. Its colours match the curve. The factor psi is the chance that a walk from x reaches the wall region before it leaves the outer domain. So near the boundary there is a loss at second order. Have we seen this before?
+[click] Cut the surface through the centre and look at the cut from the side. Now the second part of our theorem, for a convex wall region with a smooth boundary. One formula covers every site of the outer domain. Its colours match the curve. The factor psi is the chance that a walk from x reaches the wall region before it leaves the outer domain.
 
-[click] Yes, on the tree. Put N equal to $2^n$ and compare the two levels. Depth $n-\log_2 n$ on the tree becomes the scale $N/\log N$ in the plane. So the two gaps agree, not only in order. Why there? By symmetry, every leaf of the tree counts as boundary. In the plane only a small fraction of the sites do. The compromise is there. We just had to look in the right place. What fixes the height near the boundary?
+[click] Now zoom in on the boundary. The dashed curve keeps falling. The field does not follow it. Within distance $N/\log N$ of the boundary the height stays at one level, up to log-star. That level is below $m_N$ by about $2\sqrt g\,\log\log N$. This is the order of the second term in $m_N$. So near the boundary there is a loss at second order. Have we seen this before?
 -->
 
 ---
 layout: inquiry
 section: II
+level: 2
+label: The plane and the tree
+class: height-comparison
+clicks: 0
+---
+
+# Near the boundary, the plane follows the tree
+
+<HeightGauges full>
+<div class="question">On the tree, every leaf is at the boundary.</div>
+</HeightGauges>
+
+<!--
+**36 s · reach 17:52**
+
+Yes, on the tree. Put N equal to $2^n$ and compare the two levels. Depth $n-\log_2 n$ on the tree becomes the scale $N/\log N$ in the plane. So the two gaps agree, not only in order. Why there? By symmetry, every leaf of the tree counts as boundary. In the plane only a small fraction of the sites do. The compromise is there. We just had to look in the right place. What fixes the height near the boundary?
+-->
+
+---
+layout: chapter
+section: III
+title: III. The cost of the hard wall
+level: 1
+clicks: 0
+---
+
+# The cost of <br> *the hard wall*
+
+What fixes the height near the boundary?
+
+<!--
+**14 s · reach 18:06**
+
+That was the result. Now the idea of the proof. What does the wall cost? We lift the whole disk as one piece. Then we suppress the deep valleys that remain, just inside the boundary, in these boxes. Start with the lift.
+-->
+
+---
+layout: inquiry
+section: III
 level: 2
 label: The energy of a shift
 class: potential
@@ -883,9 +914,9 @@ A lift by $a$ costs $\Cap^{W_N}(V_N)\,a^2$, and the capacity **stays bounded** a
 </div>
 
 <!--
-**3 min 36 s · reach 21:28**
+**3 min 36 s · reach 21:42**
 
-Start with the first question. Imagine raising every site in the disk by one unit. How can we pick out this direction in a random surface? The energy gives us a way.
+Imagine raising every site in the disk by one unit. How can we pick out this direction in a random surface? The energy gives us a way.
 
 Why not use the arithmetic average? A bump strictly inside the disk changes that average without moving one boundary site. Instead, let us find the cheapest way to lift the entire disk by one unit.
 
@@ -900,7 +931,7 @@ Start with a plateau and a cliff. Here minus Delta means the value minus the ave
 
 ---
 layout: inquiry
-section: II
+section: III
 level: 2
 label: Following Fels, Louidor and Wu (2026)
 class: field-split
@@ -929,7 +960,7 @@ The harmonic part has **weighted boundary average zero**. Redraw the interior?
 </div>
 
 <!--
-**3 min 10 s · reach 24:38**
+**3 min 10 s · reach 24:52**
 
 Follow the four rings as the surfaces turn. They mark one site, the low point from our first sample. The camera angle has changed. Read across, allowing for rounding. The dashed arc marks zero. The common lift here is slightly negative.
 
@@ -943,25 +974,7 @@ Now use the projection we just found. Take the equilibrium average out of the ex
 
 [click] Keep every boundary value and resample the last field. Look at the same site. It was at minus 5.77 and now it is above one and a half. The middle two surfaces did not move. If time permits, select Boundary, then resample again. The value stays fixed. Select Centre to see what the new interior did.
 
-Independence holds for the three terms as random fields before conditioning. Selecting a site by its height can bias the readings. Imposing the wall ties the three terms together. Now read the last line on the screen. On the boundary the interior field vanishes and the harmonic part averages to zero. What is left there, on average, is the common lift.
--->
-
----
-layout: chapter
-section: III
-title: III. The cost of the hard wall
-level: 1
-clicks: 0
----
-
-# The cost of <br> *the hard wall*
-
-What determines the common lift?
-
-<!--
-**14 s · reach 24:52**
-
-The common lift sets the height near the boundary. It stops short of $m_N$. What limits how much we can save? Look just inside the boundary, at these boxes.
+Independence holds for the three terms as random fields before conditioning. Selecting a site by its height can bias the readings. Imposing the wall ties the three terms together. Now read the last line on the screen. On the boundary the interior field vanishes and the harmonic part averages to zero. What is left there, on average, is the common lift. It stops short of $m_N$. What limits how much we can save?
 -->
 
 ---

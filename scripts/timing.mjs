@@ -13,10 +13,11 @@ export const timings=[
   [12,18,16,10,18,17],
   [6], // II. The main results
   [45,29],
-  [18,32,56,36],
+  [18,32,26,30],
+  [36],
+  [14], // III. The cost of the hard wall
   [45,52,65,54],
   [70,24,30,66],
-  [14], // III. The cost of the hard wall
   [40,34,42,52],
   [64,46,62,36,58],
   [58,56,50,54],

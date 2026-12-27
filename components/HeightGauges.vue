@@ -7,10 +7,10 @@ import { macros } from '../lib/macros.js'
 
 // The dashed line is the depth of the deepest valley, as on pages 9 to 11.
 // Page 13 starts from the gap on the tree and closes it in the bulk.
-// Page 14 lets the height near the boundary drop from the level of the bulk to that of the tree.
+// Page 15 lets the height near the boundary drop from the level of the bulk to that of the tree.
 const props = defineProps({ full: Boolean, step: Number })
 const { value, moving, playing, toggle, replay } = props.full
-  ? useCue('rim-gap', () => props.step, [0, 0, 0, 1], 2600, { linear: true })
+  ? useCue('rim-gap', () => 0, [1], 2600, { from: 0, linear: true })
   : useCue('bulk-gap', () => props.step, [0, 0], 2600, { from: 1, linear: true })
 const tex = s => katex.renderToString(s, { macros: { ...macros } })
 
@@ -62,6 +62,7 @@ const gauges = computed(() => {
 .ruler,.name {font:400 24px/1.25 var(--book);white-space:nowrap}
 .ruler {margin:4px 0 9px}
 .row {display:grid;grid-template-columns:repeat(2,1fr);gap:20px;color:var(--rust)}
+.full {--unit:150px}
 .full .row {grid-template-columns:repeat(3,1fr);gap:36px}
 /* The tree is only the reference, so it stays grey. On page 13 the plane starts from it. */
 .gauges:not(.full) .row,.tree {color:var(--muted);--sand:var(--hair)}

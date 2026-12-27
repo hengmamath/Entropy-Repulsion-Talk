@@ -215,7 +215,7 @@ assert.deepEqual(series.map(t=>t.toFixed(2)),['68.52','6.75','3.05','1.78','0.92
 for(let n=5;n<=1024;n++)assert.ok(2*Math.sqrt(g)*Math.log(height(n))<=height(n-1))
 console.log('deterministic target iteration',series)
 
-// Pages 14 and 25: the main term of Theorem 1 (ii) for disks of radii 1 and 2, N = 10^6.
+// Pages 14 and 26: the main term of Theorem 1 (ii) for disks of radii 1 and 2, N = 10^6.
 const m=R=>Math.sqrt(g)*(2*Math.log(R)-.75*Math.log(Math.log(R)))
 const N=1e6
 for(let i=0;i<=2000;i++){
@@ -227,7 +227,7 @@ assert.ok(1-layerWidth<1&&heightProfile(1-layerWidth/2)===rimHeight)
 near(heightProfile(2),0)
 console.log('profile',bulkHeight,'to',rimHeight,'drop',bulkHeight-rimHeight,'against',2*Math.sqrt(g)*Math.log(Math.log(N)))
 
-// Page 19: with the gap equal to one at R = N/2^k, the layers add up to order e^{beta s}.
+// Page 20: with the gap equal to one at R = N/2^k, the layers add up to order e^{beta s}.
 const sums=[]
 for(let k=4;k<=11;k++){
  const s=targetFor(k), cost=j=>2**j*boxCost(gapAt(j,s))
@@ -239,7 +239,7 @@ assert.ok(Math.min(...sums)>6&&Math.max(...sums)<11)
 near(beta,1/(2*Math.sqrt(g)))
 console.log('layer sums over e^{beta s}',Math.min(...sums),'to',Math.max(...sums))
 
-// Page 20: the cheapest split follows 2 sqrt(g) log t and its window does not widen.
+// Page 21: the cheapest split follows 2 sqrt(g) log t and its window does not widen.
 const shifts=[],widths=[]
 for(let t=bulkHeight;t<1e5;t*=1.3){
  const s=cheapest(t), low=splitCost(t,s)
@@ -253,7 +253,7 @@ assert.ok(Math.min(...shifts)>1.4&&Math.max(...shifts)<2.1)
 assert.ok(widths.every((w,i)=>!i||w<widths[i-1]+.015)) // grid step .01
 console.log('cheapest split minus 2 sqrt(g) log t',shifts[0],'to',shifts.at(-1),'window',Math.min(...widths),'to',Math.max(...widths))
 
-// Page 24: at every position on Gamma the convex wall region stays in Q_M and W_N in D_{2M}.
+// Page 25: at every position on Gamma the convex wall region stays in Q_M and W_N in D_{2M}.
 const {M,R,reach,radius,rho,shape}=flat
 const outline=boundary.split(' ').map(p=>p.split(',').map(Number))
 assert.ok(outline.length>100&&rho<R)
