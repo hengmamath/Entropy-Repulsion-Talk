@@ -6,6 +6,8 @@
 
 在项目根目录运行 `pnpm dev --port 3147` 打开[本地预览](http://localhost:3147/)。用 `pnpm check` 检查数学计算，`pnpm offline` 生成离线放映文件，`pnpm notes` 生成英文提词页。
 
+[20 分钟版](slides-20min.md)共 18 页，前 15 页的画面与主稿相同，后面是两页证明和结论，备注是中文。图、动画、样式和公式宏与主稿共用。`pnpm dev:20min` 打开[它的预览](http://localhost:3148/)，页码和时间表见[排练指南的最后一节](REHEARSAL.md#20-分钟版)。
+
 ---
 
 以下为[替换前的讲稿](slides-before-second-order.md)的原始说明，页码和操作仅对应旧版。

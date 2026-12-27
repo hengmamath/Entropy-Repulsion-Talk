@@ -1,5 +1,6 @@
 // Deterministic consistency checks. None is a statistical test of a limit theorem.
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import engine from '../simulation/engine.js'
 import { size, sites, mask, means, mN, fps, duration, trajectory as fixedSum } from '../simulation/triptych.js'
 import { stride, rim, interior, equilibrium, imin, min, valley, drawing, edgeProbe, centre } from '../simulation/projection.js'
@@ -274,3 +275,11 @@ for(let y=-reach;y<=reach;y++){
 }
 assert.ok(crosses)
 console.log('wall region inside the flat-sided wall at',2*reach+1,'positions, outer domain crosses its side')
+
+// The two talks are edited separately. Their theorems must agree.
+const theorems=file=>[...readFileSync(file,'utf8').matchAll(/<Theorem name="(.+?)">.+?<\/Theorem>/gs)]
+const full=new Map(theorems('slides.md').map(([text,name])=>[name,text]))
+const short=theorems('slides-20min.md')
+assert.equal(short.length,2)
+for(const [text,name] of short)assert.equal(text,full.get(name),name+' differs between slides.md and slides-20min.md')
+console.log('Theorems agree in slides.md and slides-20min.md.')

@@ -28,6 +28,9 @@ export const cues=[
   ['The disk around x is tiny. Walk to the tall neighbours instead.', 'Slide along the flat side. Where would a non-convex region stick out?', 'Two bounds on one contour. Subtract the dashed blue part.', 'One walk collects a height, the other adds zero. The profile is complete.'],
   ['Bulk and boundary on one curve. Close with the bounded-error question.', 'Thank them. U opens the upper bound if someone asks.']
 ]
+export const closing='Short on time? Skip the optional resampling on page 18 and read the middle iterations on page 24 in one breath. Keep the two comparisons on page 23 separate.'
+// The first six pages have their own headings here. The others repeat the slide title.
+export const ownHeadings=6
 export const headlines=[
   'How high does the wall push the field?',
   'I. The model and the question',

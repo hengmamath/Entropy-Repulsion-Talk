@@ -4,10 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "slidev slides.md",
+    "dev:20min": "slidev slides-20min.md --port 3148",
     "offline": "node scripts/build.mjs --offline",
+    "offline:20min": "node scripts/build.mjs --offline slides-20min.md",
     "build": "node scripts/build.mjs",
     "check": "node scripts/check-math.mjs",
     "notes": "node scripts/guide.mjs",
+    "notes:20min": "node scripts/guide.mjs slides-20min.md",
     "gff": "slidev gff.md",
     "offline:gff": "node scripts/build.mjs --offline gff.md"
   },

@@ -1,13 +1,18 @@
 // Generate a portable, printable guide without changing any slide or note.
+// slides-20min.md goes with timing-20min.mjs and cues-20min.mjs.
 import {join,resolve} from 'node:path'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
-import {timings,runningOrder,openingCues,minute,duration} from './timing.mjs'
-import {cues,headlines} from './cues.mjs'
+import {minute,schedule} from './timing.mjs'
 import {macros} from '../lib/macros.js'
 import assert from 'node:assert/strict'
 import katex from 'katex'
 
 const read=path=>readFileSync(path,'utf8')
+const entry=process.argv[2]||'slides.md'
+const version=entry.slice('slides'.length,-'.md'.length)
+const {timings,openingCues,slot}=await import('./timing'+version+'.mjs')
+const {cues,headlines,ownHeadings,closing}=await import('./cues'+version+'.mjs')
+const {runningOrder,duration}=schedule(timings)
 const font=path=>'url(data:font/woff2;base64,'+readFileSync(path).toString('base64')+') format("woff2")'
 const kCss=read('node_modules/katex/dist/katex.css')
   .replace(/src: url\(([^)]*\.woff2)\)[^;]+;/g,(_,p)=>'src: '+font('node_modules/katex/dist/'+p)+';')
@@ -18,7 +23,7 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
 const prose=s=>s.trim().split(/\n\n+/).map(p=>'<p>'+esc(p)
   .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
   .replace(/\$([^$]+)\$/g,(_,v)=>katex.renderToString(v,{macros:{...macros}}))+'</p>').join('')
-const pages=read('slides.md').split(/\n---\nlayout: /)
+const pages=read(entry).split(/\n---\nlayout: /)
 const parts=pages.map(s=>s.split('<!--').pop().split('-->')[0].trim().replace(/^\*\*[^*]*\*\*\s*/,'').split('**Optional discussion, after the talk.**'))
 const notes=parts.map(([s])=>s.trim().split('[click]'))
 assert.deepEqual(cues.map(a=>a.length),timings.map(a=>a.length))
@@ -29,7 +34,7 @@ const chapter=pages.map(s=>s.startsWith('chapter\n'))
 for (const [i,s] of pages.entries()) {
  const stamp=s.match(/· (?:reach|finish at) (\d\d:\d\d)\*\*/)?.[1]
  if (stamp) assert.equal(stamp,minute(runningOrder.findLast(o=>o.slide===i+1).end),'Speaker time on slide '+(i+1))
- if (i<6 && !chapter[i]) continue
+ if (i<ownHeadings && !chapter[i]) continue
  const title=chapter[i]?s.match(/^title: (.+)$/m)?.[1]:s.match(/^# (.+)$/m)?.[1]
  assert.equal(headlines[i],title,'Rehearsal heading on slide '+(i+1))
 }
@@ -58,11 +63,11 @@ const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 '<p class="line">The bulk and the boundary give different answers to the same question.</p>'+
 '<p class="hint">Each arrow marks a reveal on the current slide. Select a cue to read the notes, or print the running order for the lectern.</p>'+
 '<p class="keys"><b>S</b> Presenter &emsp; <b>P</b> Pause or play &emsp; <b>R</b> Replay &emsp; <b>U</b> Upper bound on the final slide</p>'+
-'<p class="timing">Finish at '+minute(duration)+'. Keep '+minute(3000-duration)+' in reserve.</p></header>'+sections+
-'<footer>Short on time? Skip the optional resampling on page 18 and read the middle iterations on page 24 in one breath. Keep the two comparisons on page 23 separate.</footer></main></div>'+
+'<p class="timing">Finish at '+minute(duration)+'. '+(duration>slot?'That is '+minute(duration-slot)+' too long':'Keep '+minute(slot-duration)+' in reserve')+'.</p></header>'+sections+
+'<footer>'+closing+'</footer></main></div>'+
 '<script>const toggle=document.getElementById("toggle");toggle.onclick=()=>{const all=[...document.querySelectorAll("details")];const next=all.some(el=>!el.open);all.forEach(el=>el.open=next);toggle.textContent=next?"Hide full notes":"Show full notes"};document.getElementById("print").onclick=()=>window.print()</script></body></html>'
 const folder=resolve(process.env.MATH_TALK_OUTPUT||'output')
 mkdirSync(folder,{recursive:true})
-const target=join(folder,'rehearsal-'+Date.now()+'.html')
+const target=join(folder,'rehearsal'+version+'-'+Date.now()+'.html')
 writeFileSync(target,html,{flag:'wx'})
 console.log(target)

@@ -2,10 +2,11 @@
 import { computed } from 'vue'
 import { useSlideContext } from '@slidev/client'
 import { elapsed, startTalk } from '../lib/talkTime.js'
-import { duration, minute, timings } from '../scripts/timing.mjs'
-const { $renderContext } = useSlideContext()
+import { minute, timings } from '../scripts/timing.mjs'
+import { timings as short } from '../scripts/timing-20min.mjs'
+const { $renderContext, $slidev } = useSlideContext()
 // The upper bulb is empty when the planned talk ends. The cover comes before the timer starts.
-const planned = duration - timings[0][0]
+const planned = ($slidev.configs.talk === '20min' ? short : timings).slice(1).flat().reduce((a, b) => a + b)
 // Side length of the sand left above, so that its area shrinks at a constant rate.
 const left = computed(() => Math.sqrt(Math.max(0, 1 - elapsed.value / planned)))
 </script>

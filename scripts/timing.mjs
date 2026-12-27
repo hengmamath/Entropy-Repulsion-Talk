@@ -28,13 +28,16 @@ export const timings=[
   [105,5],
 ]
 export const minute=seconds=>String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')
-let elapsed=0
-export const runningOrder=timings.flatMap((times,i)=>times.map((seconds,j)=>{
- const start=elapsed
- elapsed+=seconds
- return {slide:i+1,click:j,seconds,start,end:elapsed}
-}))
-export const duration=elapsed
+export const slot=3000
+export function schedule(timings){
+ let elapsed=0
+ const runningOrder=timings.flatMap((times,i)=>times.map((seconds,j)=>{
+  const start=elapsed
+  elapsed+=seconds
+  return {slide:i+1,click:j,seconds,start,end:elapsed}
+ }))
+ return {runningOrder,duration:elapsed}
+}
 export const openingCues=[
   'Pause on the negative clusters, then again at the end, looking up from below with the two spatial averages on screen. On the replay, stop in the side view to show the raised middle. Let the audience see which side of the circle can still be negative.',
   null,

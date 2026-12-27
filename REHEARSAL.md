@@ -1,6 +1,6 @@
 # Entropic repulsion · 50 分钟报告
 
-[离线放映](output/slides-1798287479490.html)　·　[逐步英文讲稿](output/rehearsal-1798290575759.html)　·　[两张 A4 提示单](output/pdf/lectern-cues-1798290575759.pdf)　·　[可编辑源稿](slides.md)
+[离线放映](output/slides-1798287479490.html)　·　[逐步英文讲稿](output/rehearsal-1798290575759.html)　·　[两张 A4 提示单](output/pdf/lectern-cues-1798290575759.pdf)　·　[可编辑源稿](slides.md)　·　[20 分钟版](#20-分钟版)
 
 在此工作区可以直接打开[本地预览](http://localhost:3147/)。带去别的电脑放映只用复制第一个 HTML。它包含字体、动画、模拟、讲者视图和全部页内备注。排练页 HTML 也能单独离线打开。当前主文件是项目根目录的 [slides.md](slides.md)。被替换的 24 页版文件备份在 [before-25-pages-20261225.zip](output/before-25-pages-20261225.zip)，四次修改开场动画之前的文件备份在 [before-opening-plan-3-20261225.zip](output/before-opening-plan-3-20261225.zip)、[before-opening-plan-4-20261226.zip](output/before-opening-plan-4-20261226.zip)、[before-opening-plan-7-20261226.zip](output/before-opening-plan-7-20261226.zip) 和 [before-opening-30s-20261226.zip](output/before-opening-30s-20261226.zip)，加物理背景之前的文件在 [before-physics-background-20261226.zip](output/before-physics-background-20261226.zip)。
 
@@ -75,5 +75,24 @@ pnpm notes
 
 - 主稿和 Slidev 英文备注在 [slides.md](slides.md)。章首页使用 [chapter.vue](layouts/chapter.vue)，第三、四节的图在 [ChapterDisk.vue](components/ChapterDisk.vue)。正文使用 [inquiry.vue](layouts/inquiry.vue) 和 [inquiry.css](lib/inquiry.css)。图在 [components](components)，离散计算在 [simulation](simulation)，三维视角由 [diskCamera.js](lib/diskCamera.js) 控制，曲面绘制见 [diskView.js](simulation/diskView.js)，逐步动画时钟在 [cue.js](lib/cue.js)。
 - 每次构建都生成新文件名。修改展开次数时同步调整 [timing.mjs](scripts/timing.mjs) 和 [cues.mjs](scripts/cues.mjs)。重新生成的提词页可直接打印 A4。最上面的文件链接指向本次交付版。在 `.vue` 文件里写减去一个括号时，减号后要留空格。UnoCSS 会把 `name-(…)` 当成类名分组，去掉括号，算式就变了。
-- 第 2–12 页的正文和讲者备注沿用 24 页版，只在第 3 页的正文与备注、第 5 页的备注里补了物理背景，增加的时间从第 3–5 页内部匀出。第 1 页换了开场动画，备注也相应改了几句。依据的是 12 月 25 日版论文，论文不放在本目录，在上一级的 `GFF_Talk/paper/`。旧稿可在根目录运行 `pnpm exec slidev slides-before-second-order.md --port 3148` 单独预览。
+- 第 2–12 页的正文和讲者备注沿用 24 页版，只在第 3 页的正文与备注、第 5 页的备注里补了物理背景，增加的时间从第 3–5 页内部匀出。第 1 页换了开场动画，备注也相应改了几句。依据的是 12 月 25 日版论文，论文不放在本目录，在上一级的 `GFF_Talk/paper/`。旧稿可在根目录运行 `pnpm exec slidev slides-before-second-order.md --port 3149` 单独预览。
 - [数学、图形和验收记录](CHECKS.md) 含原始文献、模拟含义、审查意见与验证范围。[第 23 页的外域比较](DISK-COMPARISON.md) 供作者核对，主讲时不用展开。
+
+## 20 分钟版
+
+[slides-20min.md](slides-20min.md) 共 18 页、43 个放映状态。第 1–15 页的画面与 50 分钟版的第 1–15 页相同，第 16–17 页是约 3 分钟的证明思路，第 18 页是结论。屏幕上的文字是英文，备注和提示语是中文。用 `pnpm dev:20min` 打开[预览](http://localhost:3148/)，它和 50 分钟版的预览可以同时开。
+
+下面的时间是起点，还没有压到 20 分钟。第 1–15 页照搬 50 分钟版，合计 21:52，超出 01:52。
+
+| 主讲时间 | 页码 | 讲述重点 |
+| --- | --- | --- |
+| 00:00–01:40 | 1 | 开场动画引出问题。 |
+| 01:40–14:10 | 2–11 | 模型、排斥高度、最深谷，比较二维、高维和二叉树。 |
+| 14:10–17:52 | 12–15 | 定理 1 的两部分，再和树对比。 |
+| 17:52–20:57 | 16–17 | 证明思路。 |
+| 20:57–21:52 | 18 | 两个高度、未解决的问题和致谢。 |
+
+- 重新分配时间只需改 [timing-20min.mjs](scripts/timing-20min.mjs) 里的秒数，每行一页，每个数一步。沙漏会跟着变，现在漏完的时刻是计时器的 20:12。备注里不写时间，改秒数后不用改备注。
+- 删去某一步或某一页时，同步调整 [timing-20min.mjs](scripts/timing-20min.mjs) 和 [cues-20min.mjs](scripts/cues-20min.mjs)。`pnpm notes:20min` 生成提词页，并检查三处的页数和步数是否一致。`pnpm offline:20min` 生成离线文件。
+- 第 16 页先把场分成共同抬升和余场，再数临界层的方盒，最后从代价曲线读出平衡点。第 17 页说明内部是同一个问题在小盘上的重复。点击后表格用 5.4 秒走完四步，点任意一行可以重看。
+- 定理 1 的两部分在两份稿子里必须一字不差。只改了其中一份时，`pnpm check` 会报错。

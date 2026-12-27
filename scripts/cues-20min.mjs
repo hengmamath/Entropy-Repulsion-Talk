@@ -1,0 +1,43 @@
+// Prompts for slides-20min.md, as in cues.mjs.
+export const cues=[
+  ['等蓝点散完再往下讲。镜头到墙下面时提出问题，然后介绍合作者。'],
+  ['点明两步：先讲模型，再提问题。'],
+  ['用手画一条从 x 到 y 的随机游动。', '把指数里的和读成能量。提一句布朗运动。'],
+  ['只看蓝色的轮廓。', '格点加密一倍，轮廓不动。'],
+  ['只有橙色区域下面有墙。', '每个格点要同时满足。这是稀有事件。', '找到圆盘外的蓝点，那里没有墙。'],
+  ['左列：平均是零，场穿过墙。', '中列：抬一半，深谷被排除。', '右列：抬到整个深度。说明这是挑出来的一段。', '比较中列和右列：多付能量，换来什么？'],
+  ['能量和熵在竞争。', '左边有墙，右边没有墙。比较这两个数。'],
+  ['跟着圆圈看最低点。', '最深的谷有多深？', '首项和独立时一样。从这里起，它是尺子。'],
+  ['虚线是最深谷的深度。', '两条线重合。熵总是会赢吗？'],
+  ['点出作者。看线从 100% 降到 82%。', '两个公式合成一个比值，公共的部分消掉。'],
+  ['每条边一个平方。', '纵向现在是高度。一步带动整棵子树。说出“分支随机游动”。', '指着最低的叶子。墙只管叶子，而且管所有的叶子。', '一阶上两个高度重合。', '放大，指着差距。对数以二为底。', '一代对应一个尺度。平面会和树一样吗？停一下，请大家猜。'],
+  ['一句话带过。'],
+  ['先看图，差距合上。再读定理，解释“内部”和 log-star。', '任意两个区域。看雪花。'],
+  ['平顶就是一个共同抬升。请大家猜。', '跟着黑点：圆顶、锈红色的环、外面的斜坡。', '读定理，把公式的颜色和曲线对上。', '放大。指出层宽和落差。'],
+  ['边界处的高度降到和树一样的水平。转入证明。'],
+  ['两个独立的部分。一个代价已知，另一个是多少？', '指着 B。先往外移，再往里移。数方盒。', '跟着绿点到最便宜的分法，再读平衡式。'],
+  ['又是同一个问题，只是目标变了。', '看目标一步步变小。每步损失一个常数。'],
+  ['一条曲线上两个高度。以未解决的问题收尾。', '致谢。有人问上界就按 U。'],
+]
+export const closing='时间紧的话，第 13 页跳过雪花，第 17 页只讲前两句和表格的最后一行。'
+export const ownHeadings=1
+export const headlines=[
+  'How high does the wall push the surface?',
+  'I. The model and the question',
+  'The discrete Gaussian free field',
+  'From continuum to lattice',
+  'A hard wall at height zero',
+  'How to stay above the hard wall?',
+  'The repulsion height',
+  'The deepest valley',
+  'Entropy wins, at least to first order',
+  'The GFF in higher dimensions',
+  'The GFF on a binary tree',
+  'II. The main results',
+  'Entropy wins in the bulk, even to second order',
+  'Height profile',
+  'Near the boundary, the plane follows the tree',
+  'Balancing energy and entropy',
+  'Recovering the missing height',
+  'One wall, two heights',
+]
