@@ -25,12 +25,12 @@ const arrived=computed(()=>smoothStep((count*value.value-critical.value)/1.5))
   <figure class="scale-costs">
     <figcaption>Cost of each layer, divided by <span v-html="tex('e^{\\beta s}')"/></figcaption>
     <div class="plot">
-      <svg viewBox="0 0 429 262" role="img" aria-label="Total cost of each dyadic layer from the bulk to the rim. The costs peak near the critical layer and fall off on both sides.">
+      <svg viewBox="0 0 429 262" role="img" aria-label="Total cost of each dyadic layer from the bulk to the boundary. The costs peak near the critical layer and fall off on both sides.">
         <rect v-for="(b,i) in bars" :key="i" :x="b.x" :y="base-b.h" width="20" :height="b.h" :fill="b.gap>=.995?'var(--rust)':'#43769a'"/>
         <path :d="'M8 '+base+'H424'" stroke="var(--ink)" stroke-width="1.8"/>
         <path :d="'M'+marker+' '+(base+6)+'l7 12h-14z'" fill="var(--ink)" :opacity="arrived"/>
         <text x="8" y="258">bulk</text>
-        <text x="424" y="258" text-anchor="end">rim</text>
+        <text x="424" y="258" text-anchor="end">boundary</text>
       </svg>
       <span class="critical" :style="{left:marker/429*100+'%',opacity:arrived}" v-html="tex('L_\\star(s)')"/>
     </div>

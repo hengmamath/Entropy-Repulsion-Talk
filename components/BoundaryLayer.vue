@@ -18,7 +18,7 @@ const colour=computed(()=>now.value.gap>1.02?'var(--rust)':now.value.gap<.98?'va
 
 <template>
   <figure class="layer-view">
-    <svg viewBox="0 0 429 318" role="img" aria-label="A boundary strip between distances R and twice R from the rim. Narrower strips hold more boxes of smaller size.">
+    <svg viewBox="0 0 429 318" role="img" aria-label="A boundary strip between distances R and twice R from the boundary. Narrower strips hold more boxes of smaller size.">
       <g transform="translate(214.5 159)">
         <circle r="150" fill="#eef4f7" stroke="var(--blue)" stroke-width="2.6" />
         <circle :r="150-1.5*now.r" :stroke-width="now.r" stroke="#fad1ad" fill="none" />

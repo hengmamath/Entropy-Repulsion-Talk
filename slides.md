@@ -43,7 +43,7 @@ Now put a disk at height zero under the middle of the interface.
 Each dark blue dot on the disk marks a site where the field is still negative. Watch the clusters break up. The last few dots grow a little so you can see them. The green disk itself shows only where the field dips below it.
 At each step we choose one interior site uniformly with replacement and resample its height given its four neighbours. Inside the disk we truncate the Gaussian at zero.
 During initialization a negative site inside the disk disappears from the map the first time we update it. Once the count reaches zero the field satisfies the constraint.
-Watch the mean outside the disk. The neighbouring heights transmit the effect of the wall beyond its edge.
+Watch the mean outside the disk. The neighbouring heights transmit the effect of the wall beyond its boundary.
 The two means are spatial averages of the current configuration. Playback speeds up. Updates per site gives the total number of draws divided by the number of interior sites.
 After about five hundred updates per site the averages rise only slowly. Then the field stops. The view turns until one edge of the square faces us, and sinks. It rests for a moment in the side view and ends below the wall, looking up through it. The blue spikes hang down only outside the disk.
 This is one finite trajectory. How high is the conditional mean at a point deep inside the disk?
@@ -103,7 +103,7 @@ import FieldSurface from '/examples/gff/FieldSurface.vue'
 
 <!--
 Here is an unconstrained sample on a square with N = 128 and seed 222. It turns once in 30 seconds.
-Look at the edge of the square. The field is pinned to zero there and outside.
+Look at the boundary of the square. The field is pinned to zero there and outside.
 Drag to rotate it or switch to the heatmap and point to a site. Both views use the same field.
 The covariance is the Green function of simple random walk killed on leaving W. It counts the starting visit. Its inverse on W is the negative discrete Laplacian with zero boundary conditions.
 [click] The density is with respect to Lebesgue measure on the heights in W. In the sum, extend h by zero outside W.
@@ -418,7 +418,7 @@ $$
 <!--
 **45 s · reach 12:09**
 
-Put the wall back. The dashed line is the depth of the deepest valley. How far up does the field go? Bolthausen, Deuschel and Giacomin found the leading term of the conditional mean. In their square, the answer is uniform over the whole wall region. Even a site right at the edge has this same leading term.
+Put the wall back. The dashed line is the depth of the deepest valley. How far up does the field go? Bolthausen, Deuschel and Giacomin found the leading term of the conditional mean. In their square, the answer is uniform over the whole wall region. Even a site right at the boundary has this same leading term.
 
 [click] It goes all the way up to the dashed line. To first order the field makes room for the full depth. So entropy wins. Does entropy always win? Let us look at two other models.
 -->
@@ -669,7 +669,7 @@ clicks: 1
 
 For <span :style="{color:$clicks?'var(--blue)':''}">any domains</span> $\sV\Subset\sW$ there is $C$ such that,<br>
 for every $\delta>0$, all large $N$ and all $x$<br>
-in the <span :style="{color:$clicks?'':'var(--blue)'}">bulk</span>, $\dist(x/N,\sV^c)\ge\delta$,
+in the <span :style="{color:$clicks?'':'var(--blue)'}">bulk</span>, $d(x/N,\sV^c)\ge\delta$,
 
 <div class="equation compact" style="font-size:27px">
 
@@ -695,86 +695,77 @@ $$
 <!--
 **1 min 14 s · reach 15:30**
 
-The conjecture was a gap of order $\log\log N$, as on the tree. Watch the picture on the right. In the bulk of the plane the gap closes. Here is the precise statement. Bulk means that x keeps a fixed fraction of N away from the edge of the wall. There the repulsion height is $m_N$. The upper error is bounded and the lower error is log-star. Start at $N$ and keep taking natural logarithms until the result is at most one. The number of steps is $\log^\star N$. This is negligible next to $\log\log N$. Before, we knew that entropy wins at first order. In the bulk it also wins at second order.
+The conjecture was a gap of order $\log\log N$, as on the tree. Watch the picture on the right. In the bulk of the plane the gap closes. Here is the precise statement. Bulk means that x keeps a fixed fraction of N away from the boundary of the wall. There the repulsion height is $m_N$. The upper error is bounded and the lower error is log-star. Start at $N$ and keep taking natural logarithms until the result is at most one. The number of steps is $\log^\star N$. This is negligible next to $\log\log N$. Before, we knew that entropy wins at first order. In the bulk it also wins at second order.
 
-[click] The theorem holds for any two domains. Watch the disk turn into a Koch snowflake. The dashed curve still marks the same distance from the edge. Even the outer boundary could be fractal. The shape does not matter for the first two terms. The constant depends only on the two domains. The margin decides how large N has to be. This was the bulk. Did the whole disk rise that far?
+[click] The theorem holds for any two domains. Watch the disk turn into a Koch snowflake. The dashed curve still marks the same distance from the boundary. Even the outer boundary could be fractal. The shape does not matter for the first two terms. The constant depends only on the two domains. The margin decides how large N has to be. This was the bulk. Did the whole disk rise that far?
 -->
 
 ---
 layout: inquiry
 section: II
 level: 2
-label: Fels, Louidor and M. · From the bulk to the rim
+label: From the bulk to the boundary
 class: height-profile
 clicks: 3
 ---
 
-# Does the whole disk rise together?
+# Height profile
 
 <div v-if="$clicks<3">
 
-<div class="profile-text">
+<HeightProfile :step="$clicks">
+<template #default="{ flat }">
 
-<div v-if="!$clicks" class="question">
+<div v-if="$clicks<2" class="question">
 
-Move $x$ towards the rim. Does the height stay at $m_N$?
+The height is $m_N$ in the bulk. What happens near the boundary of $V_N$?
 
 </div>
 
-<div v-else class="enter">
+<div v-else-if="flat" class="enter">
 
 <Theorem name="Theorem 1 (ii)">
-<template #note>
 
-$\sV$ convex with $C^{1,1}$ boundary, uniformly in $x\in W_N$
-
-</template>
-<template #default>
+If $\sV\Subset\sW$ is convex with $C^{1,1}$ boundary, then uniformly in $x\in W_N$,
 
 <div class="equation compact">
 
 $$
 \E[h_x^{W_N}\mid\Omega^{W_N}_{V_N,+}]
-=\psi_{V_N}(x)\Bigl[\,\textcolor{#104f7e}{m_{\rho_{V_N}(x)\textcolor{#a33f1c}{\,\vee\,\frac N{\log N}}}}+O(\log^\star N)\Bigr].
+=\psi(x)\Bigl[\,\textcolor{#104f7e}{m_{d(x,V_N^c)\textcolor{#a33f1c}{\,\vee\,\frac N{\log N}}}}+O(\log^\star N)\Bigr].
 $$
 
 </div>
 
-</template>
 </Theorem>
 
-<div v-if="$clicks===1" class="legend">
+<div class="legend">
 
-Here $\rho_{V_N}(x)=\dist(x,V_N^c)$. The factor $\psi_{V_N}$ is $1$ on $V_N$, $0$ off $W_N$ and harmonic in between.
-
-</div>
-<div v-else class="legend enter">
-
-Near the rim the height **stops falling** at $m_{N/\log N}=m_N-2\sqrt g\,\log\log N+o(1)$.
+Here $\psi=\psi^{W_N}_{V_N}$ is $1$ on $V_N$, $0$ off $W_N$ and harmonic in between.
 
 </div>
 
 </div>
-</div>
 
-<HeightProfile :step="$clicks" />
+</template>
+</HeightProfile>
 
 </div>
 
 <HeightGauges v-show="$clicks===3" class="enter" full :step="$clicks">
-<div class="question">At the rim, the plane follows the tree.<br>The compromise is there. We just had to look in the right place.</div>
+<div class="question">Near the boundary, the plane follows the tree.<br>On the tree, every leaf is at the boundary.</div>
 </HeightGauges>
 
 <!--
 **2 min 22 s · reach 17:52**
 
-We know the height in the bulk. If the disk rose as one piece, every wall site would sit near $m_N$ right up to the rim. That is the dashed line. Move the site outwards. What should happen?
+We know the height in the bulk. If the disk rose as one piece, every wall site would sit near $m_N$ right up to the boundary. That is this flat top. Move the site outwards. What should happen?
 
-[click] Here is the second part of our theorem, for a convex wall region with a smooth boundary. One formula covers every site of the outer domain. Its colours match the curve. Follow the dot. Inside, the height is m of the distance to the rim. That is the depth of the deepest valley in the largest disk that still fits around x. Then the dot reaches the rust piece and the height stops falling. This layer has width $N/\log N$. Outside the wall we see the harmonic extension. The factor psi is the chance that a walk from x reaches the wall region before it leaves the outer domain. We draw the main term for N equal to one million. The log-star error is left out.
+[click] Follow the dot. The surface grows behind it. Inside, the height is m of the distance to the boundary. That is the depth of the deepest valley in the largest disk that still fits around x. Then the dot reaches the rust ring and the height stops falling. Outside the wall we see the harmonic extension. We draw the main term only.
 
-[click] Zoom in on the rim. The dashed curve keeps falling. The field does not follow it. Within distance $N/\log N$ of the edge the height stays at one level, up to log-star. That level is below $m_N$ by about $2\sqrt g\,\log\log N$. This is the order of the second term in $m_N$. So near the rim there is a loss at second order. Have we seen this before?
+[click] Cut the surface through the centre and look at the cut from the side. Now zoom in on the boundary. The dashed curve keeps falling. The field does not follow it. Within distance $N/\log N$ of the boundary the height stays at one level, up to log-star. That level is below $m_N$ by about $2\sqrt g\,\log\log N$. This is the order of the second term in $m_N$. Now the second part of our theorem, for a convex wall region with a smooth boundary. One formula covers every site of the outer domain. Its colours match the curve. The factor psi is the chance that a walk from x reaches the wall region before it leaves the outer domain. So near the boundary there is a loss at second order. Have we seen this before?
 
-[click] Does the plane follow the tree? In the bulk it does not. At the rim it does. Compare the two levels. On the tree the height is m at depth $n-\log_2 n$. Put N equal to $2^n$, and this depth becomes the scale $N/\log N$. So the two gaps agree, not only in order. Why the rim? By symmetry, every leaf of the tree counts as boundary. In the plane only the rim does. The compromise is there. We just had to look in the right place. What fixes the height at the rim? And how does the bulk recover the rest?
+[click] Yes, on the tree. Put N equal to $2^n$ and compare the two levels. Depth $n-\log_2 n$ on the tree becomes the scale $N/\log N$ in the plane. So the two gaps agree, not only in order. Why there? By symmetry, every leaf of the tree counts as boundary. In the plane only a small fraction of the sites do. The compromise is there. We just had to look in the right place. What fixes the height near the boundary?
 -->
 
 ---
@@ -817,12 +808,12 @@ Can we lower the energy by changing only the heights outside the disk?
 
 <div v-else class="enter">
 
-The minimiser $\psi_{V_N}$ is **harmonic** on $W_N\setminus V_N$. Its energy is the capacity
+The minimiser $\psi$ is **harmonic** on $W_N\setminus V_N$. Its energy is the capacity
 
 <div class="equation compact navy">
 
 $$
-\Cap^{W_N}(V_N)=\tfrac12\cE(\psi_{V_N},\psi_{V_N}).
+\Cap^{W_N}(V_N)=\tfrac12\cE(\psi,\psi).
 $$
 
 </div>
@@ -831,7 +822,7 @@ $$
 
 <div v-else-if="$clicks===2" class="enter">
 
-Where in $W_N$ can $-\Delta\psi_{V_N}$ be nonzero?
+Where in $W_N$ can $-\Delta\psi$ be nonzero?
 
 <div class="aside">
 
@@ -849,7 +840,7 @@ There, the value is the probability of exiting $W_N$ before returning to $V_N$.
 
 $$
 \overline{\mathrm{esc}}_{V_N}
-=\frac{-\Delta\psi_{V_N}}{2\Cap^{W_N}(V_N)}
+=\frac{-\Delta\psi}{2\Cap^{W_N}(V_N)}
 \quad\text{on } W_N.
 $$
 
@@ -861,19 +852,19 @@ These weights sum to one.
 
 <div v-else class="enter">
 
-Project the free field onto $\psi_{V_N}$ in the Dirichlet inner product.
+Project the free field onto $\psi$ in the Dirichlet inner product.
 
 <div class="equation navy">
 
 $$
-\frac{\cE(h^{W_N},\psi_{V_N})}
-     {\cE(\psi_{V_N},\psi_{V_N})}
+\frac{\cE(h^{W_N},\psi)}
+     {\cE(\psi,\psi)}
 =\langle h^{W_N},\overline{\mathrm{esc}}_{V_N}\rangle .
 $$
 
 </div>
 
-This **weighted rim average** is the common lift. The projection is constant on the disk.
+This **weighted boundary average** is the common lift, constant on the disk.
 
 <div class="aside">
 
@@ -896,13 +887,13 @@ A lift by $a$ costs $\Cap^{W_N}(V_N)\,a^2$, and the capacity **stays bounded** a
 
 Start with the first question. Imagine raising every site in the disk by one unit. How can we pick out this direction in a random surface? The energy gives us a way.
 
-Why not use the arithmetic average? A bump strictly inside the disk changes that average without moving one rim site. Instead, let us find the cheapest way to lift the entire disk by one unit.
+Why not use the arithmetic average? A bump strictly inside the disk changes that average without moving one boundary site. Instead, let us find the cheapest way to lift the entire disk by one unit.
 
 Start with a plateau and a cliff. Here minus Delta means the value minus the average of its four neighbours. The energy is exactly the quadratic form in the exponent of our density. Each undirected edge appeared twice on page three.
 
 [click] Keep the plateau and the outer zeros fixed. Watch the energy drop from 17.50 to about 1.88. We interpolate towards the minimiser. No heat bath is running. Vary one free coordinate. Vanishing derivative says its value is the average of the four neighbours. This determines the whole continuation. It is the function psi from the theorem. Its energy is our discrete capacity.
 
-[click] Now look down. Apply minus Delta to this cheapest profile. Outside the disk it vanishes by the equation. Inside, away from the edge, it vanishes because the profile is constant. On the rim, use the random walk interpretation. The profile is the probability of hitting the disk before exiting the square. Take one step from the rim and subtract that probability from one. These orange weights are the escape probabilities, normalised by their sum. Even on this round patch the largest weight is more than three times the smallest. The sum before normalisation is twice the capacity because the profile equals one on their support.
+[click] Now look down. Apply minus Delta to this cheapest profile. Outside the disk it vanishes by the equation. Inside, away from the boundary, it vanishes because the profile is constant. On the boundary, use the random walk interpretation. The profile is the probability of hitting the disk before exiting the square. Take one step from the boundary and subtract that probability from one. These orange weights are the escape probabilities, normalised by their sum. Even on this round patch the largest weight is more than three times the smallest. The sum before normalisation is twice the capacity because the profile equals one on their support.
 
 [click] Write down the coefficient of an orthogonal projection. Moving the Laplacian onto the profile gives exactly this weighted average. It has a particularly simple law. The field is a standard Gaussian in the energy inner product. A unit direction has variance one, so this coefficient has variance the reciprocal of the squared norm. So lifting the whole disk by a costs the capacity times a squared. The capacity converges as N grows. The number of sites does not enter the price. What is left when we remove this lift?
 -->
@@ -925,15 +916,15 @@ clicks: 3
 <div v-if="!$clicks">Before conditioning, the three terms on the right are <strong>independent</strong>.</div>
 <div v-else-if="$clicks===1" class="enter">
 
-The interior GFF is **zero at all 96 rim sites** in this example.
+The interior GFF is **zero at all 96 boundary sites** in this example.
 
 </div>
 <div v-else-if="$clicks===2" class="enter">
 
-The harmonic part has **weighted rim average zero**. Redraw the interior?
+The harmonic part has **weighted boundary average zero**. Redraw the interior?
 
 </div>
-<div v-else class="enter">On the rim, <strong>only the common lift survives the weighted average</strong>.</div>
+<div v-else class="enter">On the boundary, <strong>only the common lift survives the weighted average</strong>.</div>
 
 </div>
 
@@ -946,13 +937,13 @@ How do we split the sample? Reveal the inner vertex boundary and extend those he
 
 Now use the projection we just found. Take the equilibrium average out of the extension as a constant. The remainder is harmonic and has zero average with those same weights. Gaussian orthogonality makes the two pieces independent.
 
-[click] The probe moves to a rim site. The green dots mark the rim of the last surface. Remove those sites to get $V_N^\circ$. The interior field vanishes at all of them. Read the last number, then add the first two terms.
+[click] The probe moves to a boundary site. The green dots mark the boundary of the last surface. Remove those sites to get $V_N^\circ$. The interior field vanishes at all of them. Read the last number, then add the first two terms.
 
-[click] Return to the original low site. Look at the harmonic remainder in the third panel. Its weighted rim average is zero. It need not vanish at the centre. Keep the ring here. Which numbers will change if I redraw just the interior GFF?
+[click] Return to the original low site. Look at the harmonic remainder in the third panel. Its weighted boundary average is zero. It need not vanish at the centre. Keep the ring here. Which numbers will change if I redraw just the interior GFF?
 
-[click] Keep every rim value and resample the last field. Look at the same site. It was at minus 5.77 and now it is above one and a half. The middle two surfaces did not move. If time permits, select Rim, then resample again. The value stays fixed. Select Centre to see what the new interior did.
+[click] Keep every boundary value and resample the last field. Look at the same site. It was at minus 5.77 and now it is above one and a half. The middle two surfaces did not move. If time permits, select Boundary, then resample again. The value stays fixed. Select Centre to see what the new interior did.
 
-Independence holds for the three terms as random fields before conditioning. Selecting a site by its height can bias the readings. Imposing the wall ties the three terms together. Now read the last line on the screen. On the rim the interior field vanishes and the harmonic part averages to zero. What is left there, on average, is the common lift.
+Independence holds for the three terms as random fields before conditioning. Selecting a site by its height can bias the readings. Imposing the wall ties the three terms together. Now read the last line on the screen. On the boundary the interior field vanishes and the harmonic part averages to zero. What is left there, on average, is the common lift.
 -->
 
 ---
@@ -970,7 +961,7 @@ What determines the common lift?
 <!--
 **14 s · reach 24:52**
 
-The common lift sets the height at the rim. It stops short of $m_N$. What limits how much we can save? Look just inside the rim, at these boxes.
+The common lift sets the height near the boundary. It stops short of $m_N$. What limits how much we can save? Look just inside the boundary, at these boxes.
 -->
 
 ---
@@ -1103,12 +1094,12 @@ clicks: 4
 
 <div v-if="!$clicks">
 
-First set $\varphi^\perp$ aside. The field $h^{V_N^\circ}$ is zero on the rim. Take the **boundary annulus**
+First set $\varphi^\perp$ aside. The field $h^{V_N^\circ}$ is zero on the inner boundary. Take the **boundary annulus**
 
 <div class="equation compact navy">
 
 $$
-A_{N,R}=\{x\in V_N^\circ:\ R\le\rho_{V_N}(x)<2R\}.
+A_{N,R}=\{x\in V_N^\circ:\ R\le d(x,V_N^c)<2R\}.
 $$
 
 </div>
@@ -1123,7 +1114,7 @@ $$
 
 </div>
 
-Correlations between boxes decay like $R^2/|x-y|^2$. This is summable along the rim, so the boxes are **almost independent**.
+Correlations between boxes decay like $R^2/|x-y|^2$, summable along the boundary. The boxes are **almost independent**.
 
 </div>
 
@@ -1152,7 +1143,7 @@ Up to constants, one box then costs
 </div>
 </div>
 
-**Nearer the rim** there are more boxes, and each is easier.
+**Nearer the boundary** there are more boxes, and each is easier.
 
 </div>
 
@@ -1188,7 +1179,7 @@ $$
 
 <div v-else class="enter">
 
-Raise $s$. The picture slides **towards the rim**.<br>
+As $s$ grows, the bars slide<br>**towards the boundary**.<br>
 For large $s$ with $s\le\sqrt g\,\log N$,
 
 <div class="display">
@@ -1235,13 +1226,13 @@ $$
 
 <div class="below">
 
-The variance of $\varphi^\perp$ can reach order $\log N$ near the rim. Still, it **does not change the order** of the cost.
+The variance of $\varphi^\perp$ can reach order $\log N$ near the boundary. Still, it **does not change the order** of the cost.
 
 </div>
 
 <div class="aside">
 
-Its weighted rim average is zero. Its weighted average over the critical boxes has variance $O(L_\star/N)$, so lifting them all by a constant costs at least $cN/L_\star$.
+Its weighted boundary average is zero. Its weighted average over the critical boxes has variance $O(L_\star/N)$, so lifting them all by a constant costs at least $cN/L_\star$.
 
 </div>
 </div>
@@ -1249,9 +1240,9 @@ Its weighted rim average is zero. Its weighted average over the critical boxes h
 <!--
 **4 min 26 s · reach 32:06**
 
-The remainder has weighted rim average zero. It can rise in the middle, but it cannot rise everywhere. Set the harmonic term aside for a moment. The field left over has zero boundary values here. Look at the sites at distance between R and 2R from the edge.
+The remainder has weighted boundary average zero. It can rise in the middle, but it cannot rise everywhere. Set the harmonic term aside for a moment. The field left over has zero boundary values here. Look at the sites at distance between R and 2R from the boundary.
 
-Point to B. Put a slightly larger box around it. On B, the harmonic contribution from outside has bounded expected supremum in absolute value. So the minimum on B is centred at $-m_R$. Divide the strip area by the box area. Only the order of the count matters. For two boxes at distance d, the covariance is of order R squared over d squared. Sum along the rim and the result is bounded. So we think of the boxes as independent.
+Point to B. Put a slightly larger box around it. On B, the harmonic contribution from outside has bounded expected supremum in absolute value. So the minimum on B is centred at $-m_R$. Divide the strip area by the box area. Only the order of the count matters. For two boxes at distance d, the covariance is of order R squared over d squared. Sum along the boundary and the result is bounded. So we think of the boxes as independent.
 
 [click] Hold the wall fixed. Watch the count rise and the gap fall. A positive gap means the wall lies above the typical minimum. Then the whole box has to rise, at a Gaussian cost. When the gap is negative, only an unusually deep valley can fail. That exponent is the left tail of the minimum. All these costs are known up to constants. The numbers in the picture use the centring formula at $N=2^{64}$.
 
@@ -1259,9 +1250,9 @@ Point to B. Put a slightly larger box around it. On B, the harmonic contribution
 
 Positive association bounds the total cost by the sum of the layers. Any single layer gives a lower bound. So the total has the order of the layer with gap one. The tallest bar need not sit exactly there, because we only know these costs up to constants.
 
-[click] Raise the wall. The same picture slides towards the rim. We divided by $e^{\beta s}$, and the bars keep their height. So the total cost grows like $e^{\beta s}$. In the critical layer each box costs a constant. We are counting boxes. The speed beta is one over the leading coefficient of the free minimum. One piece is still missing.
+[click] Raise the wall. The same picture slides towards the boundary. We divided by $e^{\beta s}$, and the bars keep their height. So the total cost grows like $e^{\beta s}$. In the critical layer each box costs a constant. We are counting boxes. The speed beta is one over the leading coefficient of the free minimum. One piece is still missing.
 
-[click] Put the harmonic term back. Near the rim its variance can be of order log N. Could it lift all the critical boxes for free? Its equilibrium average on the rim is zero. Average it over the critical boxes with their own equilibrium weights. The variance is at most of order $L_\star/N$. A constant gain costs at least the number of boxes.
+[click] Put the harmonic term back. Near the boundary its variance can be of order log N. Could it lift all the critical boxes for free? Its equilibrium average on the boundary is zero. Average it over the critical boxes with their own equilibrium weights. The variance is at most of order $L_\star/N$. A constant gain costs at least the number of boxes.
 
 In the other direction we show that the harmonic term does no harm. This takes a chaining argument and sharp covariance estimates near the boundary. The order is the same with or without the harmonic term. Now put the two costs together.
 -->
@@ -1410,13 +1401,13 @@ Where is the minimum when t is large? Move a single unit from the Gaussian to th
 
 [click] Read the first line. Now let t grow. The cheapest split moves to the right like $2\sqrt g\,\log t$, and the green window keeps its width.
 
-Test this on both sides. To the left you could waive the entire residual cost and still lose, since the Gaussian has to lift many units more. To the right, the Gaussian saving grows at most linearly. The exponential outruns it. Here the proof uses a global upper bound on the residual probability. At the best split there are order t boxes in the critical layer, at distance order N over t from the edge.
+Test this on both sides. To the left you could waive the entire residual cost and still lose, since the Gaussian has to lift many units more. To the right, the Gaussian saving grows at most linearly. The exponential outruns it. Here the proof uses a global upper bound on the residual probability. At the best split there are order t boxes in the critical layer, at distance order N over t from the boundary.
 
 [click] A unit interval near the minimum supplies a lower bound on the integral over s. Controlling its tails gives the matching estimate with an error of order t. The discrete capacity differs from the continuum value by order one over N here. This is the same energy convention. Set t equal to m N. The correction inside the square is the coefficient that the earlier bounds left open. The squared log log term itself is below the precision of the error.
 
 [click] The same integral also locates the common lift. Look at splits further than K from the cheapest one. For large $K$ their conditional probability is at most $C\exp\{-c(K^2+Kt)\}$. In particular the mean absolute deviation is bounded.
 
-Take t equal to m N. We recover the height of the plateau from the second part of our theorem. The critical layer holds order t boxes, so it sits at distance N over log N from the rim. That is where the plateau starts. The disk as a whole stops here. The bulk has to find the missing $2\sqrt g\,\log t$ by itself.
+Take t equal to m N. We recover the height of the plateau from the second part of our theorem. The critical layer holds order t boxes, so it sits at distance N over log N from the boundary. That is where the plateau starts. The disk as a whole stops here. The bulk has to find the missing $2\sqrt g\,\log t$ by itself.
 -->
 
 ---
@@ -1458,7 +1449,7 @@ Return to arbitrary domains $\sV\Subset\sW$. Centre a disk at **any site** $x\in
 <div class="equation navy">
 
 $$
-2^n\le\rho_{V_N}(x)<2^{n+1}.
+2^n\le d(x,V_N^c)<2^{n+1}.
 $$
 
 </div>
@@ -1468,7 +1459,7 @@ For a **lower bound** on the mean,
 <div class="below">
 
 1. restrict the wall to the disk of radius $2^{n-1}$,
-2. shrink the field domain to the disk of radius $2^n$, with its rim removed.
+2. shrink the field domain to the disk of radius $2^n$, without its inner boundary.
 
 </div>
 
@@ -1476,7 +1467,7 @@ For a **lower bound** on the mean,
 
 <div v-else-if="$clicks===1" class="enter">
 
-Move $x$ to the origin. Write $D_{2^n}^\circ$ for the lattice disk with its rim removed.
+Move $x$ to the origin. Write $D_{2^n}^\circ$ for the lattice disk without its inner boundary.
 
 <div class="below">
 
@@ -1508,7 +1499,7 @@ The zero wall corresponds to $t=m_{2^n}$.
 
 <div v-else-if="$clicks===2" class="enter">
 
-Let $\mathcal Z_n$ be the equilibrium average on the rim of $D_{2^{n-1}}$. On this disk,
+Let $\mathcal Z_n$ be the equilibrium average on the inner boundary of $D_{2^{n-1}}$. On this disk,
 
 <div class="equation navy">
 
@@ -1519,7 +1510,7 @@ $$
 
 </div>
 
-Fix the rim values. Keep the constraint only on $D_{2^{n-2}}$.
+Fix the boundary values. Keep the constraint only on $D_{2^{n-2}}$.
 
 <div class="aside">
 
@@ -1576,7 +1567,7 @@ $$
 
 <div v-else-if="$clicks===4" class="enter">
 
-Given the rim, add back its harmonic extension at the origin.
+Given the boundary values, add back their harmonic extension at the origin.
 
 <div class="equation navy rim-comparison">
 
@@ -1620,7 +1611,7 @@ $$
 
 </div>
 
-Average over the rim values given $\Omega_n(t)$. By the **1-Lipschitz property**, the random errors and the change in centring cost only $O(1)$.
+Average over the boundary values given $\Omega_n(t)$. By the **1-Lipschitz property**, the random errors and the change in centring cost only $O(1)$.
 
 <div class="verdict equation navy">
 
@@ -1637,25 +1628,25 @@ $$
 <!--
 **5 min 10 s · reach 41:08**
 
-Start in arbitrary domains, at any site of the wall region. Take a dyadic radius comparable to its distance from the rim, so we can keep halving it. Within a bounded distance of the rim there is nothing to prove, since the mean is nonnegative. First shrink the wall, then the field domain. The order matters.
+Start in arbitrary domains, at any site of the wall region. Take a dyadic radius comparable to its distance from the boundary, so we can keep halving it. Within a bounded distance of the boundary there is nothing to prove, since the mean is nonnegative. First shrink the wall, then the field domain. The order matters.
 
 [click] Drop the constraints outside the smaller orange disk. The field with the smaller wall already imposed is positively associated. Adding back the other constraints could only raise the mean. Then bring the zero boundary in to the blue circle. This second comparison uses domain monotonicity for a zero wall. We use it before introducing any other height.
 
 Move x to the origin. The superscript circle removes one layer of vertices. Read $\mathfrak H_n(t)$ as the mean at the centre with target t above the reference depth. The field radius is twice the wall radius. Watch the orange disk become the next field domain.
 
-[click] Reveal the rim of the orange disk. Given the rim, the last field is a fresh GFF before imposing the constraint. Subtract the first two terms from the wall. Keep only the middle half of the disk. Replay the zoom and pause halfway. Only the view changes during the zoom. The ratio of radii is again two to one. The new wall still varies from site to site.
+[click] Reveal the boundary of the orange disk. Given the boundary values, the last field is a fresh GFF before imposing the constraint. Subtract the first two terms from the wall. Keep only the middle half of the disk. Replay the zoom and pause halfway. Only the view changes during the zoom. The ratio of radii is again two to one. The new wall still varies from site to site.
 
 [click] The blue curve shows the variable wall along a chord away from the centre. The dashed line removes the common lift alone. Lower the curve to a safe constant. Use the maximum absolute harmonic value on the entire smaller disk. Here that maximum lies off the chord. Measure the wall from the smaller field's reference depth. Check the minus sign. Its valleys are shallower.
 
-[click] Add the harmonic extension back at the origin. We still know the rim. The argument of the smaller mean is random. It can be negative. It only needs to be at most $m_{2^{n-1}}$, which holds since every rim value clears the old wall.
+[click] Add the harmonic extension back at the origin. We still know the boundary values. The argument of the smaller mean is random. It can be negative. It only needs to be at most $m_{2^{n-1}}$, which holds since every boundary value clears the old wall.
 
 Raise a flat wall by one. The mean rises by at most one, since raising the outer boundary too would translate the field by exactly one. So a bounded error in mean will suffice.
 
 [click] Both estimates must survive conditioning. The first comes from the integral. Removing one outer lattice layer changes the field on the wall by a very small harmonic term. A Gaussian comparison transfers both bounds.
 
-The second takes a separate argument. A large negative value inside requires compensation at many low points near the edge. The box estimates averaged with harmonic measure control this. In concentric disks the unconditioned variance at the centre is especially small. Harnack's inequality then helps control the positive part. The norm also bounds the harmonic term at the origin.
+The second takes a separate argument. A large negative value inside requires compensation at many low points near the boundary. The box estimates averaged with harmonic measure control this. In concentric disks the unconditioned variance at the centre is especially small. Harnack's inequality then helps control the positive part. The norm also bounds the harmonic term at the origin.
 
-Average over the rim values. The change of centring is bounded. For $n\ge5$, even $2\sqrt g\log m_{2^n}$ is below the next reference depth. Point to the two identical logarithms. What the common lift saves here becomes the target one scale down.
+Average over the boundary values. The change of centring is bounded. For $n\ge5$, even $2\sqrt g\log m_{2^n}$ is below the next reference depth. Point to the two identical logarithms. What the common lift saves here becomes the target one scale down.
 -->
 
 ---
@@ -1712,14 +1703,14 @@ Take $k=\log^\star t-1$. Then $1<\log^{(k)}t\le e$.
 
 <div class="bar">
 
-At $x\in V_N$ we have $m_{2^n}=m_{\rho_{V_N}(x)}+O(1)$. Set $t=m_{2^n}$.
+At $x\in V_N$ we have $m_{2^n}=m_{d(x,V_N^c)}+O(1)$. Set $t=m_{2^n}$.
 
 <div class="equation navy">
 
 $$
 \E\big[h^{W_N}_x\mid\Omega^{W_N}_{V_N,+}\big]
 \ \ge\ \mathfrak H_n(m_{2^n})
-\ \ge\ m_{\rho_{V_N}(x)}-C\log^\star N.
+\ \ge\ m_{d(x,V_N^c)}-C\log^\star N.
 $$
 
 </div>
@@ -1747,7 +1738,7 @@ We count ordinary logarithms in that bound. Two of them already take 68.52 down 
 
 Put back the zero wall and the original site. Passing to a disk of comparable radius changes the reference by a bounded amount. This proves the lower bound at every site of the wall region. In the bulk it is $m_N$ minus a constant times log-star. The log-star may be an artefact of the proof.
 
-The upper bound in the bulk uses a much larger disk of radius $N\log N$. Its extra depth cancels the logarithmic saving in the wall cost. I have the comparison ready for questions. What about a site next to the rim?
+The upper bound in the bulk uses a much larger disk of radius $N\log N$. Its extra depth cancels the logarithmic saving in the wall cost. I have the comparison ready for questions. What about a site near the boundary?
 -->
 
 ---
@@ -1759,15 +1750,15 @@ class: near-rim
 clicks: 3
 ---
 
-# What happens near the rim?
+# What happens near the boundary?
 
 <div class="spread">
 <article class="copy">
 
 <div v-if="!$clicks">
 
-Let $R=N/\log N$ and $\rho_{V_N}(x)<R$. The disk around $x$ is too small. **Walk** instead to<br>
-$V_{N,R}=\{\rho_{V_N}\ge R\}$.
+Let $R=N/\log N$ and $d(x,V_N^c)<R$. The disk around $x$ is too small. **Walk** instead to<br>
+$V_{N,R}=\{x:\ d(x,V_N^c)\ge R\}$.
 
 <div class="equation compact navy narrow">
 
@@ -1792,7 +1783,7 @@ The walk leaves $W_N$ first with probability $O(1/\log N)$. This costs only $O(1
 
 <div v-else-if="$clicks===1" class="enter">
 
-**Upper bound.** &nbsp;Take $R\asymp\rho_{V_N}(x)\vee\frac N{\log N}$, $M=10R\log N$ and a large wall $Q_M$ with a flat side.
+**Upper bound.** &nbsp;Take $R\asymp d(x,V_N^c)\vee\frac N{\log N}$, $M=10R\log N$ and a large wall $Q_M$ with a flat side.
 
 <div class="gap">
 
@@ -1855,7 +1846,7 @@ All heights on $\partial_{\mathrm{in}}V_N$ agree up to $O(\log^\star N)$. Theref
 $$
 \begin{aligned}
 &\E[h_x^{W_N}\mid\Omega^{W_N}_{V_N,+}]\\
-&\ =\psi_{V_N}(x)\big[m_{N/\log N}+O(\log^\star N)\big].
+&\ =\psi(x)\big[m_{N/\log N}+O(\log^\star N)\big].
 \end{aligned}
 $$
 
@@ -1879,13 +1870,13 @@ This completes **Theorem 1 (ii)**.
 <!--
 **3 min · reach 47:29**
 
-Near the rim, the bound we just proved is far too small. The disk around x is tiny. But x has tall neighbours. Fix the layer of width $N/\log N$. Reveal the field on the inner region and extend it harmonically. What is left has zero boundary values, and given the wall its mean is nonnegative by positive association. So the height at x is at least an average of heights on the inner rim, seen by a walk from x. The inner region is close. The walk leaves the outer domain first with probability at most a constant over log N. Heights are of order log N, so the loss is bounded.
+Near the boundary, the bound we just proved is far too small. The disk around x is tiny. But x has tall neighbours. Fix the layer of width $N/\log N$. Reveal the field on the inner region and extend it harmonically. What is left has zero boundary values, and given the wall its mean is nonnegative by positive association. So the height at x is at least an average of heights on the inner boundary, seen by a walk from x. The inner region is close. The walk leaves the outer domain first with probability at most a constant over log N. Heights are of order log N, so the loss is bounded.
 
-[click] For the upper bound, compare with a larger wall. In the bulk we may put x at distance of order N from its edge. That gives $m_N$, too high near the rim. Here we want x much closer to the edge, and a general wall region would stick out. A convex one lies on one side of its supporting line. Give the large wall a flat side parallel to that line. Now slide. The wall region stays inside. The outer domain may cross the side, but it stays in the disk of radius 2M.
+[click] For the upper bound, compare with a larger wall. In the bulk we may put x at distance of order N from its boundary. That gives $m_N$, too high near the boundary. Here we want x much closer to the boundary, and a general wall region would stick out. A convex one lies on one side of its supporting line. Give the large wall a flat side parallel to that line. Now slide. The wall region stays inside. The outer domain may cross the side, but it stays in the disk of radius 2M.
 
 [click] Draw back. Average over the whole inner contour with its equilibrium weights. The entropy bound and the wall probability at scale M control this average. The extra scale cancels the saving and leaves m of R. The rust segment carries a fixed share of the weight. There, the height is at least the one we want to bound. On the dashed blue part this comparison can fail. But we have a lower bound at every site from the last page. Subtract it. What remains on the rust part is at most m of R plus a constant times log-star.
 
-[click] Outside the wall region the fresh field is unconstrained, so the mean is exactly harmonic. One walk reaches the wall and collects the height there. The other leaves the outer domain and adds zero. On the rim all heights agree up to log-star. This gives the factor psi.
+[click] Outside the wall region the fresh field is unconstrained, so the mean is exactly harmonic. One walk reaches the wall and collects the height there. The other leaves the outer domain and adds zero. On the boundary all heights agree up to log-star. This gives the factor psi.
 -->
 
 ---
@@ -1915,7 +1906,7 @@ The depth of the deepest valley.
 </section>
 <section>
 
-<span class="rust"><strong>At the rim</strong></span>, for convex $C^{1,1}$ domains $\sV$<br>
+<span class="rust"><strong>Near the boundary</strong></span>, for convex $C^{1,1}$ $\sV$<br>
 $m_N-2\sqrt g\,\log\log N+O(\log^\star N)$<br>
 The height of the common lift.
 
@@ -2003,9 +1994,9 @@ Taking square roots gives the upper bound $m_N+O(1)$.
 <!--
 **1 min 50 s · finish at 49:19**
 
-Come back to the opening experiment. It was tempting to think of a single height. There really is a common lift. Its price determines the wall probability, and it sets the height at the rim. Leaving a logarithmic amount to the remaining field is economical, because its rare-event cost counts boxes along a boundary layer.
+Come back to the opening experiment. It was tempting to think of a single height. There really is a common lift. Its price determines the wall probability, and it sets the height near the boundary. Leaving a logarithmic amount to the remaining field is economical, because its rare-event cost counts boxes along a boundary layer.
 
-But a site in the middle has room for another disk. What the common lift saves becomes the demand in that smaller problem. This is how the repulsion height in the bulk matches the expected depth of the deepest valley through second order. That part needs no smooth boundary. As we approach the rim, the room for smaller disks runs out. The height falls, until the common lift takes over at distance $N/\log N$.
+But a site in the middle has room for another disk. What the common lift saves becomes the demand in that smaller problem. This is how the repulsion height in the bulk matches the expected depth of the deepest valley through second order. That part needs no smooth boundary. As we approach the boundary, the room for smaller disks runs out. The height falls, until the common lift takes over at distance $N/\log N$.
 
 The lower comparison pays a bounded price every time it is used. Does that reflect a genuine loss in height, or could we get a bounded error? That is what our argument leaves open. Thank you.
 

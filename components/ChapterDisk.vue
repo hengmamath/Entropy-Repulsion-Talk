@@ -28,7 +28,7 @@ const strip = props.section === 'III' && cover(3, false)
 <template>
   <figure class="chapter-disk">
     <svg v-if="section === 'II'" class="disk" viewBox="-152 -152 304 304"
-      role="img" aria-label="A blue point in the bulk and the weighted sites along the rim of the same disk.">
+      role="img" aria-label="A blue point in the bulk and the weighted sites along the boundary of the same disk.">
       <circle r="145" fill="#fff0df" stroke="#d28a54" stroke-width="1.6"/>
       <g :opacity="fade(.10,.42)">
         <circle cx="-27" cy="-22" r="8" fill="var(--blue)" stroke="white" stroke-width="2"/>
@@ -39,7 +39,7 @@ const strip = props.section === 'III' && cover(3, false)
       </g>
     </svg>
     <svg v-else-if="section === 'III'" class="disk" viewBox="-152 -152 304 304"
-      role="img" aria-label="Schematic disjoint boxes in a strip just inside the rim.">
+      role="img" aria-label="Schematic disjoint boxes in a strip just inside the boundary.">
       <circle r="150" fill="#eef4f7" stroke="var(--blue)" stroke-width="2.2"/>
       <circle :r="150-1.5*strip.r" :stroke-width="strip.r" fill="none" stroke="#fad1ad"/>
       <circle v-for="a in [1,2]" :key="a" :r="150-a*strip.r" fill="none" stroke="#b95e2e" stroke-width="1.2"/>
@@ -53,8 +53,8 @@ const strip = props.section === 'III' && cover(3, false)
       <circle r="6.3" fill="var(--ink)" stroke="white" stroke-width="2"/>
       <text x="-23" y="-5">x</text>
     </svg>
-    <figcaption v-if="section === 'II'" :style="{ opacity: fade(.55,1) }">A bulk site and the rim</figcaption>
-    <figcaption v-else-if="section === 'III'">Boxes just inside the rim</figcaption>
+    <figcaption v-if="section === 'II'" :style="{ opacity: fade(.55,1) }">A bulk site and the boundary</figcaption>
+    <figcaption v-else-if="section === 'III'">Boxes just inside the boundary</figcaption>
     <figcaption v-else>Two disks centred at <i>x</i></figcaption>
   </figure>
 </template>

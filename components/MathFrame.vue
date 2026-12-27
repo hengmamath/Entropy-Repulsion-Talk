@@ -14,7 +14,7 @@ function onControlClick(event) {
   <main class="math-slide" :class="'is-' + kind" @click.capture="onControlClick">
     <header v-if="label || folio" class="folio">
       <span class="kicker">{{ label }}</span>
-      <span v-if="folio" class="page-no">{{ $page }} <i>/</i> {{ total }}</span>
+      <span v-if="folio" class="page-no"><TalkTime />{{ $page }} <i>/</i> {{ total }}</span>
     </header>
     <slot />
   </main>

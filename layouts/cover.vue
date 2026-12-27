@@ -1,3 +1,9 @@
+<script setup>
+import { onSlideLeave } from '@slidev/client'
+import { startTalk } from '../lib/talkTime.js'
+onSlideLeave(startTalk)
+</script>
+
 <template>
   <MathFrame kind="cover" :folio="false">
     <div class="cover-copy" :class="{ solo: !$slots.figure }">

@@ -9,23 +9,23 @@ export const cues=[
   ['We fix the average by hand. Compare the full lift with the deepest valley.', 'At half height, picture the fluctuations we have ruled out.', 'At full height, even a successful run is a selected example.', 'Ask what we gain in return for the energy of the lift.'],
   ['How can we tell which effect wins?', 'How deep is the deepest valley without the wall? And how high does the field rise when we impose the wall?'],
   ['Follow the ring. Read the signed minimum of this one sample.', 'Let the sample pick the site. How deep is the deepest valley?', 'Same first term as for independent sites. Point to the blue line. It is the ruler from here on. Does the bulk mean match both terms?'],
-  ['The leading term holds even at the edge of the wall.', 'The two lines meet at first order. Does entropy always win?'],
+  ['The leading term holds even at the boundary of the wall.', 'The two lines meet at first order. Does entropy always win?'],
   ['Name the authors. Watch the line drop from 100 to 82 percent in dimension three.', 'The two formulas merge into one ratio. G(0) log N cancels. Compare 4 with 2d. What about a model closer to the plane?'],
   ['One square for each edge, as on page three. What does it look like?', 'Up now means height. Watch one step move a whole subtree. Add the steps on the blue path. Say “branching random walk”.', 'Point to the lowest leaf. The constraint applies to every leaf, and only to leaves.', 'One line for both heights at first order.', 'Zoom in on the gap. The logarithm here is to base two.', 'Translate generations into planar scales. Does the plane follow the tree? Pause for 3 to 5 seconds. What would you guess?'],
   ['Let me now tell you what we found.'],
   ['Answer the last question at once. Picture first, the gap closes in the bulk. Then the theorem. Explain log-star.', 'Any two domains. Watch the snowflake. Did the whole disk rise that far?'],
-  ['Let the room guess. The dashed line is one common lift.', 'Follow the dot. Bulk, then the rust layer, then the harmonic slope outside.', 'Zoom in. Name the width of the layer, then the drop in height.', 'Tree and rim, the same gap. The compromise is there. What fixes the height at the rim?'],
-  ['Five equal arrows. Why would a bump in the middle fool an arithmetic mean?', 'Freeze the plateau. Follow the drop from 17.50 to 1.88.', 'Take one walk step from the rim. Where can the Laplacian live?', 'Read the projection coefficient, its variance, then the price of a lift.'],
-  ['Four rings, one site. Read across. Split the harmonic extension.', 'All 96 green dots on the last surface are at zero.', 'Return to the original low point. What will change?', 'Only the last term changed. Read the line on the rim average. Try Rim, Resample interior. Independence is before conditioning.'],
-  ['The common lift sets the height at the rim. Look for the cost of lifting less just inside it.'],
+  ['Let the room guess. The flat top is one common lift.', 'Picture only. Follow the dot. The dome, then the rust ring, then the harmonic slope outside.', 'Pause on the cut (P). Zoom in. Name the width of the layer and the drop. Then read the theorem.', 'The boundary drops to the level of the tree. Every leaf is at the boundary. What fixes the height near the boundary?'],
+  ['Five equal arrows. Why would a bump in the middle fool an arithmetic mean?', 'Freeze the plateau. Follow the drop from 17.50 to 1.88.', 'Take one walk step from the boundary. Where can the Laplacian live?', 'Read the projection coefficient, its variance, then the price of a lift.'],
+  ['Four rings, one site. Read across. Split the harmonic extension.', 'All 96 green dots on the last surface are at zero.', 'Return to the original low point. What will change?', 'Only the last term changed. Read the line on the boundary average. Try Boundary, Resample interior. Independence is before conditioning.'],
+  ['The common lift sets the height near the boundary. Look for the cost of lifting less just inside it.'],
   ['The order was known. The coefficient was not.', 'Measure the threshold from the usual free minimum.', 'Drag right. The white point is the wall left after removing the blue lift.', 'Two independent parts, two costs that add. Ask how quickly the second one grows.'],
-  ['Zero weighted average forces us to look near the rim. Count boxes by area. Almost independent.', 'Hold the wall fixed. Watch the count rise while the gap falls. Read the two costs.', 'Add the layers from the bulk outwards. Which side dies first? The order comes from gap one.', 'Raise the wall. The bars keep their height because we divided by the exponential.', 'Put the harmonic term back. Its average over the critical boxes barely moves.'],
+  ['Zero weighted average forces us to look near the boundary. Count boxes by area. Almost independent.', 'Hold the wall fixed. Watch the count rise while the gap falls. Read the two costs.', 'Add the layers from the bulk outwards. Which side dies first? The order comes from gap one.', 'Raise the wall. The bars keep their height because we divided by the exponential.', 'Put the harmonic term back. Its average over the critical boxes barely moves.'],
   ['Follow the dot to the cheapest split. Move just one unit. Pause before writing a balance.', 'Let t grow. The green window keeps its width. Test the guess on both sides.', 'Use a unit interval and control the tails. Set the wall back to zero.', 'Match the height and the width of the plateau. What is still missing in the bulk?'],
   ['Return to the original point. Could the gap become the next target?'],
-  ['Any site of the wall region. Fit a dyadic disk around it.', 'Shrink the wall first. Shrink the field domain while the wall is still at zero.', 'Peel off the rim data. Notice the same radius ratio on the next disk.', 'The maximum absolute value is over the disk. It can lie off this chord.', 'Add the extension back. Why is an error bounded in mean enough?', 'Both estimates hold after conditioning. Follow the two copies of the same logarithm.'],
+  ['Any site of the wall region. Fit a dyadic disk around it.', 'Shrink the wall first. Shrink the field domain while the wall is still at zero.', 'Peel off the boundary data. Notice the same radius ratio on the next disk.', 'The maximum absolute value is over the disk. It can lie off this chord.', 'Add the extension back. Why is an error bounded in mean enough?', 'Both estimates hold after conditioning. Follow the two copies of the same logarithm.'],
   ['Read the inequality as a bound on what is still missing.', 'A logarithm in target height, one halving in physical radius.', 'The price of comparison stays bounded.', 'A small target already, in a very large disk.', 'Stop. Positive association is enough.', 'Distinguish ordinary iterated logs from the table. The bound holds at every site of the wall region.'],
   ['The disk around x is tiny. Walk to the tall neighbours instead.', 'Slide along the flat side. Where would a non-convex region stick out?', 'Two bounds on one contour. Subtract the dashed blue part.', 'One walk collects a height, the other adds zero. The profile is complete.'],
-  ['Bulk and rim on one curve. Leave the bounded-error question on screen.']
+  ['Bulk and boundary on one curve. Leave the bounded-error question on screen.']
 ]
 export const headlines=[
   'How high does the wall push the field?',
@@ -41,7 +41,7 @@ export const headlines=[
   'The GFF on a binary tree',
   'II. The main results',
   'Entropy wins in the bulk, even to second order',
-  'Does the whole disk rise together?',
+  'Height profile',
   'Capacity and the common lift',
   'An orthogonal decomposition',
   'III. The cost of the hard wall',
@@ -51,6 +51,6 @@ export const headlines=[
   'IV. Back to the bulk',
   'Recovering the missing height',
   'Why does log-star appear?',
-  'What happens near the rim?',
+  'What happens near the boundary?',
   'One wall, two heights'
 ]

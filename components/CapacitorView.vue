@@ -21,7 +21,7 @@ watchPostEffect(()=>{
     <canvas ref="canvas" width="856" height="664" role="img" :aria-label="!step?'Five equal arrows show a unit lift on the disk.':step===1?'The unit plateau extends to zero on the boundary of a square.':'Only the inner vertex boundary of the disk has positive weight.'" @click.stop="toggle"/>
     <figcaption>
       <template v-if="step<2"><span>{{caption}} · <i>N</i> = 48</span> <span>Energy <b>{{fixed(energy)}}</b></span></template>
-      <template v-else><span>Dot area ∝ weight</span><span><b>{{rim.length}}</b> rim sites</span></template>
+      <template v-else><span>Dot area ∝ weight</span><span><b>{{rim.length}}</b> boundary sites</span></template>
     </figcaption>
     <div v-if="moving" class="tools" @click.stop @pointerdown.stop @touchstart.stop @touchmove.stop @touchend.stop @keydown.stop @keyup.stop @keydown.esc="$event.target.blur()">
       <input type="range" aria-label="View progress" min="0" max="1" step=".002" :value="u" @input="seek(+$event.target.value)" @pointerup="$event.target.blur()" />

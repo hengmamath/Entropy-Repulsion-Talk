@@ -34,7 +34,7 @@ watchEffect(cleanup=>{
   </div>
 </template>
 <style scoped>
-.discussion-controls {position:absolute;top:40px;right:161px;display:flex;gap:16px;}
+.discussion-controls {position:absolute;top:43px;right:236px;display:flex;gap:16px;}
 .discussion-controls button {font:500 16px/1.35 var(--text);color:var(--muted);}
 .discussion-controls kbd {font:500 15px/1.4 var(--text);color:var(--blue);border-bottom:1px solid var(--hair);margin-left:5px;}
 </style>

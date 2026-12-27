@@ -14,7 +14,7 @@ const fields=['sample','flat','phi','inside']
 const symbols=['h^{W_N}','\\langle h^{W_N},\\overline{\\mathrm{esc}}_{V_N}\\rangle','\\varphi^\\perp','h^{V_N^\\circ}'].map(s=>katex.renderToString(s))
 const labels=['Field on the disk','Common lift','Harmonic part','Interior GFF']
 const positions=[imin,edgeProbe,centre]
-const choices=['Original low site','Rim','Centre']
+const choices=['Original low site','Boundary','Centre']
 const probe=useSharedNumber('probe',imin,0,mask.length-1)
 const drawIndex=useSharedNumber('pinned-sample',0,0,4)
 const active=useIsSlideActive()
