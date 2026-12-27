@@ -1,14 +1,12 @@
 <script setup>
-import { boundary, layers, wallRadius } from '../lib/lattice.js'
 import { useCue } from '../lib/cue.js'
 import { rim, stride, equilibrium } from '../simulation/projection.js'
 import { size } from '../simulation/triptych.js'
 import { cover } from '../simulation/scales.js'
 
 const props = defineProps({ section: { type: String, required: true } })
-const model = props.section === 'I'
-const animated = model || props.section === 'II'
-const cue = animated && useCue('chapter', () => 0, [1], model ? 3900 : 3000, { from: 0, linear: true })
+const animated = props.section === 'II'
+const cue = animated && useCue('chapter', () => 0, [1], 3000, { from: 0, linear: true })
 function fade(start, end) {
   const u = Math.max(0, Math.min(1, (cue.u.value-start)/(end-start)))
   return u*u*(3-2*u)
@@ -29,21 +27,7 @@ const strip = props.section === 'III' && cover(3, false)
 
 <template>
   <figure class="chapter-disk">
-    <svg v-if="model" class="disk domain" viewBox="-176 -165 368 330"
-      role="img" aria-label="The hard wall covers the orange disk V inside the blue domain W. The point x is inside the disk.">
-      <polygon :points="boundary" transform="scale(1 -1)" fill="#e3eff7" stroke="var(--blue)" stroke-width="2.5"/>
-      <circle :r="wallRadius" fill="#ffe1c8" stroke="var(--rust)" stroke-width="2.5" :opacity="fade(.12,.42)"/>
-      <g transform="scale(1 -1)" stroke="#305a77" stroke-width="3.6" stroke-linecap="round" :opacity=".39*fade(.40,.73)">
-        <path v-for="(layer,i) in layers.slice(0,3)" :key="i" :d="layer.sites"/>
-      </g>
-      <text x="115" y="-6" class="region">W</text>
-      <text x="-10" y="-44" class="region wall" :opacity="fade(.12,.42)">V</text>
-      <g :opacity="fade(.72,1)">
-        <circle cx="-27.5" cy="13.75" r="8" fill="var(--blue)" stroke="white" stroke-width="2"/>
-        <text x="-15" y="21">x</text>
-      </g>
-    </svg>
-    <svg v-else-if="section === 'II'" class="disk" viewBox="-152 -152 304 304"
+    <svg v-if="section === 'II'" class="disk" viewBox="-152 -152 304 304"
       role="img" aria-label="A blue point in the bulk and the weighted sites along the rim of the same disk.">
       <circle r="145" fill="#fff0df" stroke="#d28a54" stroke-width="1.6"/>
       <g :opacity="fade(.10,.42)">
@@ -69,8 +53,7 @@ const strip = props.section === 'III' && cover(3, false)
       <circle r="6.3" fill="var(--ink)" stroke="white" stroke-width="2"/>
       <text x="-23" y="-5">x</text>
     </svg>
-    <figcaption v-if="model" :style="{ opacity: fade(.12,.42) }">The wall covers the orange disk</figcaption>
-    <figcaption v-else-if="section === 'II'" :style="{ opacity: fade(.55,1) }">A bulk site and the rim</figcaption>
+    <figcaption v-if="section === 'II'" :style="{ opacity: fade(.55,1) }">A bulk site and the rim</figcaption>
     <figcaption v-else-if="section === 'III'">Boxes just inside the rim</figcaption>
     <figcaption v-else>Two disks centred at <i>x</i></figcaption>
   </figure>
@@ -80,10 +63,6 @@ const strip = props.section === 'III' && cover(3, false)
 .chapter-disk { margin: 0; text-align: center; }
 .disk { display: block; width: 332px; height: 332px; margin: auto; position: relative; }
 text { fill: var(--ink); font: italic 25px var(--book); }
-.domain { width: 100%; }
-.domain text { fill:var(--blue); paint-order:stroke; stroke:#ffe1c8; stroke-width:6px; stroke-linejoin:round; }
-.domain .region { font: 500 25px var(--text); stroke:#e3eff7; }
-.domain .wall { fill:var(--rust); stroke:#ffe1c8; }
 figcaption { margin-top: 22px; font: 450 19px/1.35 var(--text); color: var(--muted); }
 figcaption i { font: italic 23px/1 var(--book); }
 </style>

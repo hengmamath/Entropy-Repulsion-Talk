@@ -84,26 +84,17 @@ watchPostEffect(() => {
           </svg>
           <polygon :points="boundary" stroke="var(--blue)" stroke-width="2.5" fill="none" vector-effect="non-scaling-stroke"
             :opacity="1-.61*view.focus" />
-          <g fill="none" stroke="var(--rust)" stroke-linecap="round" stroke-width="3.5" :opacity="1-.78*view.turn">
+          <g fill="none" stroke="var(--rust)" stroke-linecap="round" stroke-width="5" :opacity="1-.78*view.turn">
             <path class="outside" :d="outside" />
             <path class="inside" :d="inside" />
           </g>
           <circle :r="wallRadius" fill="none" stroke="var(--rust)" stroke-width="3"
             pathLength="1" stroke-dasharray="1" :stroke-dashoffset="1-view.disk" transform="rotate(90)" />
-          <circle v-if="bulk" :cx="-2*mesh" :cy="-2*mesh" r="5.5" fill="var(--ink)" stroke="white" stroke-width="1.5"/>
+          <circle v-if="bulk" :cx="-mesh" :cy="-mesh" r="5.5" fill="var(--ink)" stroke="white" stroke-width="1.5"/>
         </g>
       </svg>
       <canvas ref="diskSurface" aria-hidden="true" :style="{ opacity:view.surface*view.focus }" />
       <canvas ref="canvas" aria-hidden="true" :style="{ opacity:view.surface*(.78-.55*view.focus) }" />
-      <div v-if="view.surface" class="status" :style="{opacity:view.surface}">
-        <span>Zero boundary values</span>
-        <strong>
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M2 10l5 5L18 4" fill="none" stroke="currentColor" stroke-width="2.6" />
-          </svg>
-          Allowed
-        </strong>
-      </div>
       <svg v-if="view.surface" class="annotation" viewBox="0 0 440 324" :opacity="view.surface" aria-hidden="true">
         <ellipse cx="210" :cy="view.centre" :rx="wallRadius" :ry="wallRadius*view.scale"
           fill="none" stroke="var(--rust)" stroke-width="1.6" :opacity=".72*(1-view.focus)" />
@@ -114,7 +105,7 @@ watchPostEffect(() => {
           <circle :cy="view.plane" r="3" fill="var(--paper)" stroke="currentColor" stroke-width="1.4" />
           <circle :cy="view.y" r="4.5" stroke="white" stroke-width="1.8" />
           <path :d="'M0 '+(view.y+5)+'V282h20'" fill="none" stroke="currentColor" stroke-width="1.6" />
-          <text x="25" y="287">Below zero outside the disk</text>
+          <text x="25" y="287">Below zero is allowed here</text>
         </g>
       </svg>
       <span v-if="bulk" class="tag" style="left:51.5%;top:55%" v-html="math('x/N')" />
@@ -147,15 +138,11 @@ watchPostEffect(() => {
 .drawing { position:relative; }
 svg { display:block; width:100%; overflow:hidden; }
 canvas, .annotation { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-.status { position:absolute; inset:0 0 auto; display:flex; align-items:center; justify-content:space-between;
-  color:var(--muted); font:500 19px/1.3 var(--text); }
-.wall-map .status strong { display:flex; align-items:center; gap:6px; color:#14705b; font-size:19px; }
-.status svg { width:20px; }
 .annotation text { font:550 19px var(--text); stroke:var(--paper); stroke-width:4; paint-order:stroke; }
 .key { opacity:0; }
 .placed .key { opacity:1; transition:opacity 1s; }
 .placed .outside { stroke:var(--blue); opacity:.64; transition:stroke .85s, opacity .85s; }
-.placed .inside { stroke-width:4.1; transition:stroke-width .85s; }
+.placed .inside { stroke-width:5.6; transition:stroke-width .85s; }
 .bulk .inside { opacity:.48; }
 .tag { position:absolute; transform:translate(-50%,-50%); font-size:21px; text-shadow:0 0 3px var(--paper),0 0 5px var(--paper); }
 figcaption, .key { display:flex; align-items:center; }

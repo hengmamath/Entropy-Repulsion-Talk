@@ -4,7 +4,7 @@ import { fieldRGB } from '../examples/gff/field.js'
 
 export const panel = 216
 export const splitPose = { start:52, az:28, el:30 }
-export const valleyPose = { start:-43, az:-19, el:30 }
+export const valleyPose = { start:-56, az:-32, el:22 }
 const half = panel/2, unit = 5.4, pitch2D = 5.5
 const coords = sites.map(k=>[k%stride-size/2,Math.floor(k/stride)-size/2])
 const index = new Map(sites.map((site,i)=>[site,i]))

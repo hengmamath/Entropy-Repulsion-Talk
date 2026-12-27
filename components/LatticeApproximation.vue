@@ -7,25 +7,27 @@ import { useAnimationKeys, useTransitionPause } from '../lib/animation.js'
 import katex from 'katex'
 import { macros } from '../lib/macros.js'
 
+// Step 0 shows the domain alone. The lattice starts on the first click.
+const props = defineProps({ step: { type: Number, default: 1 } })
 const math = tex => katex.renderToString(tex, { macros: { ...macros } })
 const active = useIsSlideActive()
 const { $renderContext } = useSlideContext()
 const live = computed(() => active.value && ['slide', 'presenter'].includes($renderContext.value))
-const times = [0, 1800, 4800, 7800, 10800]
+const times = [0, 300, 1800, 3300]
 // Store paused milliseconds so resuming preserves the rest of the current step.
 const clock = useSharedNumber('lattice-time', -times[2], -times.at(-1))
 const figure = ref(null)
 useTransitionPause(figure, clock, () => !times.includes(-clock.value))
 const stage = ref(2)
 const stageAt = elapsed => times.findLastIndex(time => elapsed >= time)
-watch(live, on => {
+watch([live, () => props.step], ([on, step]) => {
   // A newly opened presenter requests the current view instead of restarting it.
   if (on && $renderContext.value === 'slide')
-    clock.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? -times[2] : Date.now()
+    clock.value = !step ? 0 : window.matchMedia('(prefers-reduced-motion: reduce)').matches ? -times[2] : Date.now()
 }, { immediate: true })
-watch([live, clock], ([on, start], _, cleanup) => {
-  if (!on || start <= 0) {
-    stage.value = on ? stageAt(-start) : 2
+watch([live, clock, () => props.step], ([on, start, step], _, cleanup) => {
+  if (!on || !step || start <= 0) {
+    stage.value = !step ? 0 : on ? stageAt(-start) : 2
     return
   }
   let timer
@@ -44,7 +46,7 @@ function toggle() {
   if (playing.value) clock.value = -Math.min(times.at(-1), Math.max(0, Date.now() - clock.value))
   else clock.value = Date.now() + (finished.value ? 0 : clock.value)
 }
-useAnimationKeys(live, toggle, () => { clock.value = Date.now() })
+useAnimationKeys(computed(() => live.value && props.step > 0), toggle, () => { clock.value = Date.now() })
 </script>
 
 <template>
@@ -59,13 +61,13 @@ useAnimationKeys(live, toggle, () => { clock.value = Date.now() })
         <polygon :points="boundary" stroke="var(--blue)" stroke-width="2.5" fill="none" />
         <path v-for="(layer, i) in layers" :key="'s'+i" :d="layer.sites"
           stroke="var(--rust)" stroke-linecap="round" :opacity="i < stage ? 1 : 0"
-          :stroke-width="[10, 10, 7.5, 5, 3.5][stage]" />
+          :stroke-width="[10, 10, 7.5, 5][stage]" />
       </g>
     </svg>
     <figcaption>
       <span class="domain" v-html="math('\\sW')" />
       <span class="sites" :style="{visibility: stage ? 'visible' : 'hidden'}" v-html="math('N^{-1}W_N')" />
-      <span class="scales" @click.stop @pointerdown.stop @touchstart.stop @keydown.esc="$event.target.blur()">
+      <span class="scales" :style="{visibility: step ? 'visible' : 'hidden'}" @click.stop @pointerdown.stop @touchstart.stop @keydown.esc="$event.target.blur()">
         <span v-html="math('N=')" />
         <button v-for="(n, i) in levels" :key="n" :aria-pressed="i+1 === stage"
           :disabled="!live" @click="clock = -times[i+1]">{{ n }}</button>

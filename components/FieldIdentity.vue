@@ -10,7 +10,7 @@ import {useDiskCamera} from '../lib/diskCamera.js'
 const props=defineProps({step:Number})
 const {pose,top,moving,ended,toggle,reset,pause,turn,tilt,switchView}=useDiskCamera(16000,()=>props.step)
 const fields=['sample','flat','phi','inside']
-const labels=['Field on the disk','Common lift','Harmonic part','Interior DGFF']
+const labels=['Field on the disk','Common lift','Harmonic part','Interior GFF']
 const positions=[imin,edgeProbe,centre]
 const choices=['Original low site','Rim','Centre']
 const probe=useSharedNumber('probe',imin,0,mask.length-1)

@@ -58,14 +58,14 @@ level: 1
 clicks: 0
 ---
 
-# The model <br> *and the question*
+# The model  *and the question*
 
-How high does the field rise above a hard wall?
+ 
 
 <!--
 **8 s · reach 01:48**
 
-Let’s define the field and the wall, then ask how high the field rises at this point.
+Let’s define the field and the wall, then ask how high the field rises at a point inside the disk.
 -->
 
 ---
@@ -82,18 +82,17 @@ import FieldSurface from '/examples/gff/FieldSurface.vue'
 
 ::body::
 
-- For finite $W\subset\Z^2$, the **DGFF** $h^W$ is a centred Gaussian field with $h^W=0$ on $W^c$ and **covariance**
+- For finite $W\subset\Z^2$, the *GFF* $h^W$ is a centred Gaussian field with **zero boundary condition** $h^W=0$ on $W^c$ and  covariance
   $$
-  \E[h_x^W h_y^W]=G_W(x,y).
+  \E[h_x^W h_y^W]=\textcolor{#a33f1c}{\underbrace{\textcolor{#132239}{G_W(x,y)}}_{\mathclap{\text{Green function of SRW in }W}}}.
   $$
-  Here $G_W$ is the Green function of simple random walk killed on leaving $W$.
 
 <div v-click>
 
-- Its **density** is proportional to
+- Its *density* is proportional to
   $$
   \exp\!\left\{-\tfrac{1}{16}
-  \sum_{x\in\Z^2}\sum_{y\sim x}(h_x-h_y)^2\right\}.
+  \sum_{x\in\Z^2}\sum_{y\sim x}\smash[b]{\textcolor{#a33f1c}{\underbrace{\textcolor{#132239}{(h_x-h_y)^2}}_{\text{surface energy}}}}\right\}.
   $$
 
 </div>
@@ -104,9 +103,11 @@ import FieldSurface from '/examples/gff/FieldSurface.vue'
 
 <!--
 Here is an unconstrained sample on a square with N = 128 and seed 222. It turns once in 30 seconds.
+Look at the edge of the square. The field is pinned to zero there and outside.
 Drag to rotate it or switch to the heatmap and point to a site. Both views use the same field.
-The Green function counts the starting visit. Its inverse on W is the negative discrete Laplacian with zero boundary conditions.
+The covariance is the Green function of simple random walk killed on leaving W. It counts the starting visit. Its inverse on W is the negative discrete Laplacian with zero boundary conditions.
 [click] The density is with respect to Lebesgue measure on the heights in W. In the sum, extend h by zero outside W.
+In physics this is a model for the interface between two phases, say a liquid and its vapour. Heat makes it fluctuate. Surface tension pulls it flat. For small slopes the extra area is about half the gradient squared. So the sum is an energy, and the GFF is its Gibbs measure.
 Fix all heights except one. Its conditional law is Gaussian with variance one and mean equal to the average of its four neighbours. In the opening animation, we truncate this Gaussian at zero inside the disk.
 -->
 
@@ -114,13 +115,18 @@ Fix all heights except one. Its conditional law is Gaussian with variance one an
 layout: definition
 label: The model
 class: field-definition
+clicks: 1
 ---
 
 # From continuum to lattice
 
 ::body::
 
-The **lattice approximation** of a bounded planar domain $\sW$ is
+ 
+
+- Let $\sW\subset\R^2$ be a *domain*: nonempty, bounded, open and connected.
+
+- Its **lattice approximation** is
 
 <div class="primary-eq">
 
@@ -130,16 +136,20 @@ $$
 
 </div>
 
-We study the DGFF $h^{W_N}$ as $N\to\infty$.
+<div v-click>
+
+We study the GFF $h^{W_N}$ as $N\to\infty$.
+
+</div>
 
 ::figure::
 
-<LatticeApproximation />
+<LatticeApproximation :step="$clicks" />
 
 <!--
 Throughout, a domain is nonempty, bounded, open and connected.
 Imagine enlarging the domain by a factor of N and keeping the integer lattice sites inside it.
-To fit the picture on the screen, divide all coordinates by N again. The blue outline stays fixed.
+[click] We study the field on W_N as N tends to infinity. To fit the picture on the screen, divide all coordinates by N again. The blue outline stays fixed.
 Each time N doubles, the old sites remain and the mesh size halves. We will use the same construction for the region carrying the wall.
 -->
 
@@ -170,7 +180,7 @@ On $W_N\setminus V_N$, either sign is allowed.
 
 <div class="wall-condition" :class="{ 'wall-hidden': !$clicks }">
 
-We study the DGFF $h^{W_N}$ conditioned on
+We study the GFF $h^{W_N}$ conditioned on
 
 <div class="wall-equation">
 
@@ -188,7 +198,8 @@ $$
 <HardWallDiagram :step="$clicks" />
 
 <!--
-Keep the same domain and mesh size of 1/64. The orange disk is the region carrying the wall at height zero.
+Keep the same domain and mesh size of 1/32. The orange disk is the region carrying the wall at height zero.
+In physics the wall is a substrate that the interface cannot cross. The question goes back to the study of wetting.
 Inside the disk the field must be nonnegative. Outside the disk, within the blue domain, either sign is allowed.
 [click] We condition on all the sites in the disk being nonnegative at the same time.
 [click] The field is fixed at zero outside the domain. This configuration comes from a finite run of heat-bath updates.
@@ -234,9 +245,7 @@ class: repulsion-question
 
 ::body::
 
-- In the simulation, we chose the **disk average** by hand.
-
-- A larger lift costs more <mark>energy</mark> but gains <mark>entropy</mark> by leaving
+A larger lift costs more <mark>energy</mark> but gains <mark>entropy</mark> by leaving
 room for deeper valleys above the wall.
 
 <div class="balance-question">
@@ -249,7 +258,7 @@ room for deeper valleys above the wall.
 <div v-click class="balance-answer height-pair">
 <div>
 
-**Repulsion height** at a fixed bulk site
+**Repulsion height** at a  site $x \in V_N$
 
 <div class="primary-eq">
 
@@ -287,10 +296,10 @@ On the right, remove the wall. Find the lowest point in each sample, reverse the
 
 ---
 layout: inquiry
-label: 
+label: The free field
 level: 2
 class: depth
-clicks: 3
+clicks: 2
 ---
 
 # The deepest valley
@@ -298,31 +307,27 @@ clicks: 3
 <div class="spread">
 <article>
 
-At **one fixed site** in $V_N$, the typical size of $h^{W_N}_x$ is of order $\sqrt{\log N}$.
+At **one fixed site** in $V_N$,
 
-<div v-if="$clicks<2">
-<div class="display">
+<div class="equation compact">
 
 $$
-\operatorname{Var}(h^{W_N}_x)=g\log N+O(1),
+\operatorname{Var}(h^{W_N}_x)=g\log N+O(1),\quad g=2/\pi.
 $$
 
 </div>
-
-where $g=2/\pi$.
 
 <div v-if="$clicks===1" class="question aside enter">
 
-How many standard deviations below zero is the lowest point in the disk?
+The disk has order $N^2$ sites. How deep is the deepest valley?
 
-</div>
 </div>
 
 <div v-if="$clicks>=2" class="enter below">
 
-Over the **whole disk**, as $N\to\infty$,
+Over the **whole disk**,
 
-<div class="display compact">
+<div class="equation compact">
 
 $$
 -\E\Big[\min_{y\in V_N} h^{W_N}_y\Big]=m_N+O(1),
@@ -330,20 +335,12 @@ $$
 
 </div>
 
-where $g=2/\pi$ and, for $N\ge 3$,
-
-<div class="equation compact">
+<div class="result compact" style="font-size:35px">
 
 $$
 m_N=2\sqrt g\,\log N-\tfrac34\sqrt g\,\log\log N.
 $$
 
-</div>
-
-<div class="credit extremes-sources">
-  <div><strong>Mean in a box</strong><span>Bramson–Zeitouni (2012)</span></div>
-  <div v-if="$clicks>=3" class="enter"><strong>Weak limit in a box</strong><span>Bramson–Ding–Zeitouni (2016)</span></div>
-  <div v-if="$clicks>=3" class="enter"><strong>Extremal process</strong><span>Biskup–Louidor (2016, 2018, 2020)</span></div>
 </div>
 </div>
 </article>
@@ -351,31 +348,30 @@ $$
 <FreeValley />
 </div>
 
-<style scoped>
-.extremes-sources { border-top:var(--fine); padding-top:9px; }
-.extremes-sources > div { display:grid; grid-template-columns:192px 1fr; line-height:1.55; }
-</style>
+<div v-if="$clicks>=2" class="credit enter below">
+
+**In a box.** Mean: Bramson–Zeitouni (2012). Limit laws: Bramson–Ding–Zeitouni (2016), Biskup–Louidor (2016–2020).
+
+</div>
 
 <!--
-**2 min 16 s · reach 11:52**
+**1 min 48 s · reach 11:24**
 
 Follow the ring as the surface turns. The minimum in this sample is minus 5.77. To get a sense of its depth, first pick a site without looking at the field. The diagonal Green function gives the variance there.
 
-[click] Now let the sample pick the site. We can search the whole disk, but neighbouring heights are strongly correlated. How far below zero do we get, measured in standard deviations at a single site? Think about how the answer grows with $N$.
+[click] Now let the sample pick the site. The disk has order $N^2$ sites, but neighbouring heights are strongly correlated. How deep is the deepest valley? Think about how the answer grows with $N$.
 
-[click] About $2\sqrt{\log N}$ standard deviations to first order. The number under the picture is one signed minimum. Reverse the sign and average over free samples to get the quantity on the left. By symmetry this is the expected maximum.
+[click] It is of order $\log N$, much deeper than the typical size at one site, which is of order $\sqrt{\log N}$. If the sites were independent, we would get the same first term. The correlations only change one quarter to three quarters in the second term. The blue line is the ruler for the rest of the talk. The number under the picture is one signed minimum. Reverse the sign and average over free samples to get the quantity on the left. By symmetry this is the expected maximum.
 
 Bramson and Zeitouni give this expansion in a box. For the disk, put a box inside it and enclose the entire field domain in a larger box, both of side comparable to $N$. Enlarging the domain adds an independent centred harmonic field. By convexity this can only increase the expected maximum. Both bounds have the same two terms.
 
-[click] In a square, subtract $m_N$ from the maximum, or equivalently from the depth of the deepest valley. Bramson, Ding and Zeitouni proved convergence in law to a randomly shifted Gumbel distribution. Biskup and Louidor went further. The extremal process keeps track of where the high points are, how high they are and how they cluster.
-
-For our comparison, remember just the two terms in the mean. Put the wall back and fix a site in the bulk. Does its conditional mean match both terms?
+Much more is known in a box, including the limit law and the extremal process. For our comparison, remember just the two terms in the mean. Put the wall back and fix a site in the bulk. Does its conditional mean match both terms?
 -->
 
 ---
 layout: inquiry
 level: 2
-label: The planar DGFF
+label: The planar GFF
 clicks: 1
 ---
 
@@ -386,13 +382,13 @@ clicks: 1
 
 **Bolthausen, Deuschel and Giacomin (2001)**
 
-For a smooth wall region $\sV\Subset\sW=(-1,1)^2$,
+For a smooth wall region $\sV\Subset\sW=(0,1)^2$,
 
 <div class="display">
 
 $$
-\frac{\E[h^{W_N}_x\mid\Omega^{W_N}_{V_N,+}]}{\log N}
-\longrightarrow 2\sqrt g
+\E\big[h^{W_N}_x\mid\Omega^{W_N}_{V_N,+}\big]
+\sim 2\sqrt g\,\log N
 $$
 
 </div>
@@ -400,35 +396,37 @@ $$
 uniformly in $x\in V_N$.
 
 <div v-if="$clicks" class="enter bar">
-<div class="compact" style="font-size:27px">
+
+The same as the **deepest valley**,
+
+<div class="display compact">
 
 $$
-\E[h_x^{W_N}\mid\Omega_{V_N,+}^{W_N}]
-\sim -\E\Big[\min_{y\in V_N}h_y^{W_N}\Big]
+-\E\Big[\min_{y\in V_N}h_y^{W_N}\Big]
 \sim 2\sqrt g\,\log N.
 $$
 
 </div>
-<div class="question">Is this always the case?</div>
+<div class="question">Does entropy always win?</div>
 </div>
 </article>
 
-<BulkSite />
+<HeightComparison plane :step="$clicks" />
 
 </div>
 
 <!--
-**45 s · reach 12:37**
+**45 s · reach 12:09**
 
-Put the wall back and look at the dot. Bolthausen, Deuschel and Giacomin found the leading term of the conditional mean. In their square, the answer is uniform over the whole wall region. Even a site right at the edge has this same leading term.
+Put the wall back. The dashed line is the depth of the deepest valley. How far up does the field go? Bolthausen, Deuschel and Giacomin found the leading term of the conditional mean. In their square, the answer is uniform over the whole wall region. Even a site right at the edge has this same leading term.
 
-[click] Compare that with the deepest valley we just saw. To first order the field makes room for the full depth. So entropy wins. Is this always the case? Let us look at two other models.
+[click] It goes all the way up to the dashed line. To first order the field makes room for the full depth. So entropy wins. Does entropy always win? Let us look at two other models.
 -->
 
 ---
 layout: inquiry
 level: 2
-label: Bolthausen, Deuschel and Zeitouni (1995)
+label: The infinite-volume GFF
 clicks: 1
 ---
 
@@ -437,7 +435,9 @@ clicks: 1
 <div class="spread wider">
 <article class="copy">
 
-Take the infinite-volume DGFF on $\Z^d$, $d\ge3$, with a hard wall on the box $D_N=(0,N)^d\cap\Z^d$.
+**Bolthausen, Deuschel and Zeitouni (1995)**
+
+Take the infinite-volume GFF on $\Z^d$, $d\ge3$, with a hard wall on the box $D_N=(0,N)^d\cap\Z^d$.
 
 <div class="below">
 
@@ -471,36 +471,39 @@ Here $G(0)=\Var(h_0^{\Z^d})$.
 </div>
 </article>
 
-<HeightComparison :step="$clicks" />
+<div>
 
-</div>
+<HeightComparison :step="$clicks" />
 
 <div v-if="$clicks" class="enter dimension-result">
 
-$\displaystyle\frac{\text{Repulsion height}}{\text{Expected depth of the deepest valley}}\longrightarrow\sqrt{\frac{2}{d}}<1.$
+$\text{Ratio}\longrightarrow\sqrt{2/d}<1$
 
-<span class="question">A compromise already<br>at first order.</span>
+<div class="question">A compromise already at first order.</div>
+
+</div>
+</div>
 
 </div>
 
 <style scoped>
-.dimension-result {display:flex;align-items:center;justify-content:space-around;border-top:var(--fine);margin-top:12px;padding-top:14px;color:var(--blue)}
-.dimension-result .question {text-align:center;line-height:1.2}
+.dimension-result {text-align:center;font-size:30px;color:var(--blue);margin-top:14px}
+.dimension-result .question {font-size:25px;white-space:nowrap;margin-top:10px}
 </style>
 
 <!--
-**30 s · reach 13:07**
+**30 s · reach 12:39**
 
-Take the infinite-volume field in dimension three or higher. Put the wall under a box. Compare the two square roots. The variance at one site is the same in both.
+Bolthausen, Deuschel and Zeitouni studied dimension three and higher. Take the infinite-volume field and put the wall under a box. Watch the line drop. In three dimensions the repulsion height is only about eighty-two percent of the depth of the deepest valley.
 
-[click] In three dimensions the repulsion height is about eighty-two percent of the expected depth of the deepest valley. That fraction falls as the dimension grows. We see a compromise already at first order. What about a model closer to the plane?
+[click] The ratio is the square root of two over d, so it falls further as the dimension grows. We see a compromise already at first order. What about a model closer to the plane?
 -->
 
 ---
 layout: inquiry
 level: 2
 label: Gaussian free field on a rooted binary tree
-clicks: 4
+clicks: 3
 ---
 
 # What about the binary tree?
@@ -513,7 +516,7 @@ clicks: 4
 
 <div v-if="!$clicks">
 
-Start at zero. Give each edge an independent standard Gaussian increment.
+The tree GFF is a **branching random walk**:<br>$h_x^{\mathbb T_n}$ sums the i.i.d. $\mathcal N(0,1)$ steps on the path to $x$.
 
 </div>
 <div :class="{below:!$clicks}">
@@ -570,6 +573,7 @@ $$
 
 </div>
 
+<div class="question">A compromise at second order.</div>
 <div class="credit">Roy (2024) · Sharp estimate by Fels, Hartung and Louidor (2024)</div>
 </div>
 </div>
@@ -577,9 +581,9 @@ $$
 
 <article v-else class="copy enter">
 
-**On the tree**, we see a second-order compromise.
+**Repulsion height at a fixed leaf** $x$
 
-<div class="equation">
+<div class="equation compact">
 
 $$
 \E[h_x^{\mathbb T_n}\mid\Omega_n^+]=m_n-c_0\log_2 n+O(1).
@@ -587,7 +591,7 @@ $$
 
 </div>
 
-<div class="bar tree-focus" :class="{ 'lights-out': $clicks >= 4 }">
+<div class="bar">
 <div class="display">
 
 $$
@@ -610,44 +614,26 @@ $$
 
 </div>
 </div>
-<div class="credit">See the conjecture in Fels, Louidor and Wu (2026), p. 5.</div>
+<div class="credit">Suggested by Fels, Louidor and Wu (2026)</div>
 </article>
 </div>
 
 <style scoped>
 .tree-comparison {grid-template-columns:382px minmax(0,1fr);gap:40px}
 .tree-comparison .bar {margin-top:18px;padding-top:15px}
-.tree-focus {position:relative}
-.tree-focus + .credit {margin-top:28px}
-/* Only the shadow fades. The opening follows the typeset content in both views. */
-.tree-focus::after {
-  content:"";
-  position:absolute;
-  inset:10px -27px -21px;
-  border-radius:20px;
-  box-shadow:0 0 0 1200px black;
-  filter:blur(6px);
-  opacity:0;
-  pointer-events:none;
-}
-.tree-focus.lights-out::after {opacity:.85}
-@media (prefers-reduced-motion:no-preference) {
-  .tree-focus::after {transition:opacity .7s ease-in-out}
-}
+.tree-comparison .question + .credit {margin-top:8px}
 </style>
 
 <!--
-**1 min 05 s · reach 14:12**
+**1 min 05 s · reach 13:44**
 
-Pin the root at zero and add independent standard Gaussian steps along each path. Look for the deepest valley among the leaves at generation $n$. Its expected depth has a linear term and a logarithmic correction. Think of $n$ as the number of scales in the plane.
+On the tree, the GFF is just a branching random walk. Pin the root at zero and add independent standard Gaussian steps along each path. The blue path gives the height at x. Look for the deepest valley among the leaves at generation $n$. Its expected depth has a linear term and a logarithmic correction.
 
 [click] Now condition every leaf to be nonnegative. At a fixed leaf, entropy wins at first order, just as in the plane.
 
 [click] Zoom in. Roy found a gap of order $\log n$. Fels, Hartung and Louidor identified it up to a bounded error. The logarithm here is to base two. The compromise changes the second term.
 
-[click] Think of $n$ generations as $\log N$ scales. Fels, Louidor and Wu suggested a similar gap in the plane.
-
-[click] Does the plane follow the tree?
+[click] Think of $n$ generations as $\log N$ scales. Fels, Louidor and Wu suggested a similar gap in the plane. Does the plane follow the tree?
 
 **Pause for three to five seconds.**
 
@@ -662,12 +648,12 @@ level: 1
 clicks: 0
 ---
 
-# The main <br> *results*
+# The main *results*
 
 Does the plane follow the tree?
 
 <!--
-**6 s · reach 14:18**
+**6 s · reach 13:50**
 
 Let me now tell you what we found.
 -->
@@ -741,7 +727,7 @@ $$
 </div>
 
 <!--
-**1 min 20 s · reach 15:38**
+**1 min 20 s · reach 15:10**
 
 The orange circle marks the edge of the wall. Fix a positive margin $\delta$ before taking the limit. The sites on or inside the dashed circle are in the bulk.
 
@@ -830,7 +816,7 @@ $$
 </div>
 
 <!--
-**2 min 16 s · reach 17:54**
+**2 min 16 s · reach 17:26**
 
 Take a convex wall region with a smooth boundary. We know the height in the bulk. If the disk rose as one piece, every wall site would sit near $m_N$ right up to the rim. That is the dashed line. Move the site outwards. What should happen?
 
@@ -954,7 +940,7 @@ $\displaystyle\frac{1}{2\Cap^{W_N}(V_N)}$.
 </div>
 
 <!--
-**3 min 36 s · reach 21:30**
+**3 min 36 s · reach 21:02**
 
 Start with the first question. Imagine raising every site in the disk by one unit. How can we pick out this direction in a random surface? The energy gives us a way.
 
@@ -998,7 +984,7 @@ $$
 <div v-if="!$clicks">Before conditioning, the three terms on the right are <strong>independent</strong>.</div>
 <div v-else-if="$clicks===1" class="enter">
 
-The interior DGFF is **zero at all 96 rim sites** in this example.
+The interior GFF is **zero at all 96 rim sites** in this example.
 
 </div>
 <div v-else-if="$clicks===2" class="enter">
@@ -1006,22 +992,22 @@ The interior DGFF is **zero at all 96 rim sites** in this example.
 The harmonic part has **weighted rim average zero**. Redraw the interior?
 
 </div>
-<div v-else class="enter">Redraw only the interior DGFF. <strong>Every rim value stays fixed.</strong></div>
+<div v-else class="enter">Redraw only the interior GFF. <strong>Every rim value stays fixed.</strong></div>
 
 </div>
 
 <!--
-**3 min 10 s · reach 24:40**
+**3 min 10 s · reach 24:12**
 
 Follow the four rings as the surfaces turn. They mark one site, the low point from our first sample. The camera angle has changed. Read across, allowing for rounding. The dashed arc marks zero. The common lift here is slightly negative.
 
-How do we split the sample? Reveal the inner vertex boundary and extend those heights harmonically. By Gibbs–Markov the fluctuation left over is an independent zero-boundary DGFF. That is the last panel.
+How do we split the sample? Reveal the inner vertex boundary and extend those heights harmonically. By Gibbs–Markov the fluctuation left over is an independent zero-boundary GFF. That is the last panel.
 
 Now use the projection we just found. Take the equilibrium average out of the extension as a constant. The remainder is harmonic and has zero average with those same weights. Gaussian orthogonality makes the two pieces independent.
 
 [click] The probe moves to a rim site. The green dots mark the rim of the last surface. Remove those sites to get $V_N^\circ$. The interior field vanishes at all of them. Read the last number, then add the first two terms.
 
-[click] Return to the original low site. Look at the harmonic remainder in the third panel. Its weighted rim average is zero. It need not vanish at the centre. Keep the ring here. Which numbers will change if I redraw just the interior DGFF?
+[click] Return to the original low site. Look at the harmonic remainder in the third panel. Its weighted rim average is zero. It need not vanish at the centre. Keep the ring here. Which numbers will change if I redraw just the interior GFF?
 
 [click] Keep every rim value and resample the last field. Look at the same site. It was at minus 5.77 and now it is above three. The middle two surfaces did not move. If time permits, select Rim, then resample again. The value stays fixed. Select Centre to see what the new interior did.
 
@@ -1041,7 +1027,7 @@ clicks: 0
 What determines the common lift?
 
 <!--
-**14 s · reach 24:54**
+**14 s · reach 24:26**
 
 The common lift sets the height at the rim. It stops short of $m_N$. What limits how much we can save? Look just inside the rim, at these boxes.
 -->
@@ -1147,7 +1133,7 @@ A larger $s$ lowers the first cost for $s<t$.<br>
 </div>
 
 <!--
-**2 min 48 s · reach 27:42**
+**2 min 48 s · reach 27:14**
 
 Measure cost by minus the log probability. A common shift has a Gaussian cost, with the capacity in front. Fels, Louidor and Wu proved that the actual event costs less. Here is the smooth hard-wall case in our notation. Their bounds put the coefficient of log log N between positive constants. They did not identify it. Even this probability estimate does not tell us the height at a point.
 
@@ -1317,7 +1303,7 @@ Its weighted rim average is zero. Its weighted average over the critical boxes h
 </div>
 
 <!--
-**4 min 26 s · reach 32:08**
+**4 min 26 s · reach 31:40**
 
 The remainder has weighted rim average zero. It can rise in the middle, but it cannot rise everywhere. Set the harmonic term aside for a moment. The field left over has zero boundary values here. Look at the sites at distance between R and 2R from the edge.
 
@@ -1469,7 +1455,7 @@ How can the bulk recover the missing $2\sqrt g\,\log t$?
 </div>
 
 <!--
-**3 min 38 s · reach 35:46**
+**3 min 38 s · reach 35:18**
 
 Return to the split. The blue cost falls as we leave more to the remainder. The rust cost barely moves at first, then it takes off. Watch the dot try the splits and settle at the cheapest one. Here $t=m_N$ for N equal to one million.
 
@@ -1499,7 +1485,7 @@ clicks: 0
 Can the gap become the next target?
 
 <!--
-**14 s · reach 36:00**
+**14 s · reach 35:32**
 
 The common lift leaves a gap of about $2\sqrt g\,\log t$. Centre a disk at our original site. Can we pose the wall problem again on a smaller scale?
 -->
@@ -1590,7 +1576,7 @@ Fix the rim values. Keep the constraint only on $D_{2^{n-2}}$.
 
 <div class="aside">
 
-The interior DGFF must clear the **variable wall**
+The interior GFF must clear the **variable wall**
 
 <div class="equation compact">
 
@@ -1702,7 +1688,7 @@ $$
 </div>
 
 <!--
-**5 min 10 s · reach 41:10**
+**5 min 10 s · reach 40:42**
 
 Start in arbitrary domains, at any site of the wall region. Take a dyadic radius comparable to its distance from the rim, so we can keep halving it. Within a bounded distance of the rim there is nothing to prove, since the mean is nonnegative. First shrink the wall, then the field domain. The order matters.
 
@@ -1710,7 +1696,7 @@ Start in arbitrary domains, at any site of the wall region. Take a dyadic radius
 
 Move x to the origin. The superscript circle removes one layer of vertices. Read $\mathfrak H_n(t)$ as the mean at the centre with target t above the reference depth. The field radius is twice the wall radius. Watch the orange disk become the next field domain.
 
-[click] Reveal the rim of the orange disk. Given the rim, the last field is a fresh DGFF before imposing the constraint. Subtract the first two terms from the wall. Keep only the middle half of the disk. Replay the zoom and pause halfway. Only the view changes during the zoom. The ratio of radii is again two to one. The new wall still varies from site to site.
+[click] Reveal the rim of the orange disk. Given the rim, the last field is a fresh GFF before imposing the constraint. Subtract the first two terms from the wall. Keep only the middle half of the disk. Replay the zoom and pause halfway. Only the view changes during the zoom. The ratio of radii is again two to one. The new wall still varies from site to site.
 
 [click] The blue curve shows the variable wall along a chord away from the centre. The dashed line removes the common lift alone. Lower the curve to a safe constant. Use the maximum absolute harmonic value on the entire smaller disk. Here that maximum lies off the chord. Measure the wall from the smaller field's reference depth. Check the minus sign. Its valleys are shallower.
 
@@ -1794,7 +1780,7 @@ $$
 </div>
 
 <!--
-**3 min 21 s · reach 44:31**
+**3 min 21 s · reach 44:03**
 
 Subtract the last inequality from t. On the right we have the very same deficit on the next disk, plus a bounded price. The deficit itself may have either sign.
 
@@ -1944,7 +1930,7 @@ This completes **Theorem 1 (ii)**.
 </div>
 
 <!--
-**3 min · reach 47:31**
+**3 min · reach 47:03**
 
 Near the rim, the bound we just proved is far too small. The disk around x is tiny. But x has tall neighbours. Fix the layer of width $N/\log N$. Reveal the field on the inner region and extend it harmonically. What is left has zero boundary values, and given the wall its mean is nonnegative by positive association. So the height at x is at least an average of heights on the inner rim, seen by a walk from x. The inner region is close. The walk leaves the outer domain first with probability at most a constant over log N. Heights are of order log N, so the loss is bounded.
 
@@ -2068,7 +2054,7 @@ Taking square roots gives the upper bound $m_N+O(1)$.
 </Discussion>
 
 <!--
-**1 min 50 s · finish at 49:21**
+**1 min 50 s · finish at 48:53**
 
 Come back to the opening experiment. It was tempting to think of a single height. There really is a common lift. Its price determines the wall probability, and it sets the height at the rim. Leaving a logarithmic amount to the remaining field is economical, because its rare-event cost counts boxes along a boundary layer.
 

@@ -5,7 +5,7 @@ const finalElevation = 6
 const n = levels.at(-1), mesh = 440/n, stride = n+1
 const centre = 185
 export const planTime = 2.2
-export const duration = 7
+export const duration = 5
 function smooth(time) {
   const t = Math.min(1, Math.max(0, time))
   return t*t*(3-2*t)
@@ -43,18 +43,18 @@ export function height(x,y) {
 }
 
 // A visible, slightly negative site in front of the disk.
-const x = -18*mesh, y = -18*mesh
+const x = -9*mesh, y = -9*mesh
 export function viewAt(t) {
-  const turn = smooth((t-planTime)/2)
+  const turn = smooth((t-planTime)/1.2)
   const tilt = (90-finalElevation)*turn*Math.PI/180
-  const surface = smooth((t-4.3)/.75)
-  const focus = smooth((t-5.45)/(duration-5.45))
+  const surface = smooth((t-3.4)/.5)
+  const focus = smooth((t-4.2)/(duration-4.2))
   const scale = Math.cos(tilt)
   const plane = centre-scale*y
   return {
     disk: smooth((t-.8)/1.2),
     turn, scale, centre: 162 + (centre-162)*turn,
-    surface, focus, marker: smooth((t-6.1)/.8),
+    surface, focus, marker: smooth((t-4.5)/.5),
     x: 210+x, y: plane-Math.sin(tilt)*height(x,y), plane,
   }
 }

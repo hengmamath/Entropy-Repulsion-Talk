@@ -6,10 +6,10 @@ defineProps({ rim: Boolean })
   <table aria-label="Which heights match the expected depth of the deepest valley?">
     <thead><tr><th>Model and measurement</th><th>First order</th><th>Second order</th></tr></thead>
     <tbody>
-      <tr><th scope="row">DGFF, <i>d</i> ≥ 3</th><td class="saving">Compromise</td><td class="skip">—</td></tr>
+      <tr><th scope="row">GFF, <i>d</i> ≥ 3</th><td class="saving">Compromise</td><td class="skip">—</td></tr>
       <tr><th scope="row">Binary tree, fixed leaf</th><td>Entropy wins</td><td class="saving">Compromise</td></tr>
-      <tr><th scope="row">2D DGFF, bulk site</th><td>Entropy wins</td><td>Entropy wins</td></tr>
-      <tr v-if="rim"><th scope="row">2D DGFF, site at the rim</th><td>Entropy wins</td><td class="saving">Compromise</td></tr>
+      <tr><th scope="row">2D GFF, bulk site</th><td>Entropy wins</td><td>Entropy wins</td></tr>
+      <tr v-if="rim"><th scope="row">2D GFF, site at the rim</th><td>Entropy wins</td><td class="saving">Compromise</td></tr>
     </tbody>
   </table>
 </template>

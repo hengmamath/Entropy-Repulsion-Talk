@@ -110,7 +110,7 @@
 .repulsion-question .math-columns article { font-size:28px; line-height:1.31; }
 .repulsion-question .math-columns li+li { margin-top:12px; }
 .repulsion-question .math-columns ul { margin:0 0 34px; }
-.repulsion-question .balance-question { font-size:30px; }
+.repulsion-question .balance-question { font-size:30px; margin-top:34px; }
 .repulsion-question .balance-question p > strong { color:var(--rust); }
 .repulsion-question .balance-answer { margin-top:32px; }
 .repulsion-question .primary-eq { font-size:38px; }

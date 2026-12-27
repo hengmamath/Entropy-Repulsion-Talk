@@ -8,16 +8,18 @@ defineProps({ section: { type: String, required: true } })
       <h2>Section {{ section }}</h2>
       <slot />
     </div>
-    <ChapterDisk :section="section" />
+    <ChapterDisk v-if="['III', 'IV'].includes(section)" :section="section" />
   </MathFrame>
 </template>
 
 <style scoped>
 .math-slide.is-chapter {
   display: grid;
+  align-items: center;
+}
+.math-slide.is-chapter:has(.chapter-disk) {
   grid-template-columns: 574px 374px;
   column-gap: 40px;
-  align-items: center;
 }
 .chapter-copy h2 {
   display: flex;
