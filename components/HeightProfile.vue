@@ -39,7 +39,8 @@ const view=computed(()=>{
   const [x,w]=axis(-2.12,.74,4.24,.42), [y,h]=axis(-3.3,12.4,25.6,10.2)
   const t=tilt.value, mix=(p,q)=>p*t+q*(1-t)
   // Keep the space after the minus sign: UnoCSS drops the brackets otherwise.
-  const X=r=>mix(width/2+150*r,(r-x)/w*width), Y=a=>mix(height-138-8.7*a,height - (a-y)/h*height)
+  // The last term lifts the drawing during the turn, so that its front stays on the canvas.
+  const X=r=>mix(width/2+150*r,(r-x)/w*width), Y=a=>mix(height-138-8.7*a,height - (a-y)/h*height) - 72*t*(1-t)
   // A pinhole camera at distance `eye`, looking down by the angle `el`. The section through the
   // centre has depth 0, so it reaches its flat, undistorted form as the camera comes level.
   const el=.33*t, eye=1700, unit=X(1)-X(0), up=Y(0)-Y(1), cy=Y(10)
@@ -85,7 +86,7 @@ const at=(r,a,dx=0,dy=0)=>{
 </script>
 
 <template>
-  <div v-if="$slots.default" class="profile-text"><slot :flat="tilt<.3"/></div>
+  <div v-if="$slots.default" class="profile-text"><slot :flat="tilt<.05"/></div>
   <figure class="profile">
     <div class="plot">
       <canvas v-if="!summary" ref="canvas" :style="{top:-above+'px',height:above+height+below+'px'}" aria-hidden="true"/>
@@ -120,7 +121,7 @@ const at=(r,a,dx=0,dy=0)=>{
       </svg>
       <template v-if="far>0">
         <span v-if="summary" :style="at(-2.08,21.4)" class="note left">Main term for concentric disks<br>of radii 1 and 2, <span v-html="tex('N=10^6')"/></span>
-        <span v-else :style="[at(-2.08,21.4,-46*tilt),{opacity:far}]" class="note left">One common lift<br>would give <span v-html="tex('m_N\\,\\psi')"/></span>
+        <span v-else :style="[at(-2.08,21.4,-86*tilt),{opacity:far}]" class="note left">First guess:<br>one common lift by <span v-html="tex('m_N')"/></span>
         <span :style="[at(-.62+.2*tilt,0,0,-30),{opacity:far}]" class="note rust">hard wall at 0</span>
         <span :style="[at(-.88+.46*tilt,0,0,3),{opacity:far}]" class="rust" v-html="tex('V_N')"/>
         <span :style="[at(-1.55,0,0,3),{opacity:far}]" class="navy" v-html="tex('W_N')"/>
@@ -129,7 +130,9 @@ const at=(r,a,dx=0,dy=0)=>{
       <span v-if="summary" :style="at(0,bulkHeight,0,14)" class="navy" v-html="tex('m_N')"/>
       <span v-if="v>.22" :style="[at(close?.8:.5,close?20.3:17.6),{opacity:label*smoothStep((v-.22)/.1)}]" class="navy" v-html="tex('m_{d(x,V_N^c)}')"/>
       <span v-if="v>.5" :style="[close?at(edge+.045,rimHeight,0,-36):at(edge,rimHeight,-46+118*tilt,20-58*tilt),{opacity:label*smoothStep((v-.5)/.1)}]" class="rust" v-html="tex('m_{N/\\log N}')"/>
-      <span v-if="v>.8&&far>0" :style="[at(1.76,15.4,44*tilt,16*tilt),{opacity:Math.min(far,smoothStep((v-.8)/.1))}]" v-html="tex('\\psi(x)\\,m_{N/\\log N}')"/>
+      <!-- Page 14 defines psi only with the theorem, so its picture uses a word instead. -->
+      <span v-if="summary" :style="at(1.76,15.4)" v-html="tex('\\psi(x)\\,m_{N/\\log N}')"/>
+      <span v-else-if="v>.8&&far>0" :style="[at(1.76,15.4,14*tilt,16*tilt),{opacity:Math.min(far,smoothStep((v-.8)/.1))}]" class="note">harmonic</span>
       <template v-if="detail>0">
         <span :style="[{left:(view[0](1-layerWidth/2)/width*100)+'%',top:'3px'},{opacity:detail}]" v-html="tex('N/\\log N')"/>
         <span :style="[at(edge,18.4,-76,-12),{opacity:detail}]" v-html="tex('\\approx2\\sqrt g\\,\\log\\log N')"/>

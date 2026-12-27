@@ -759,7 +759,7 @@ Here $\psi=\psi^{W_N}_{V_N}$ is $1$ on $V_N$, $0$ off $W_N$ and harmonic in betw
 <!--
 **2 min 22 s · reach 17:52**
 
-We know the height in the bulk. If the disk rose as one piece, every wall site would sit near $m_N$ right up to the boundary. That is this flat top. Move the site outwards. What should happen?
+We know the height in the bulk. Suppose the whole disk rose by $m_N$ as one piece. That is this flat top. Outside the wall, the height falls harmonically to zero. Move the site outwards. What should happen?
 
 [click] Follow the dot. The surface grows behind it. Inside, the height is m of the distance to the boundary. That is the depth of the deepest valley in the largest disk that still fits around x. Then the dot reaches the rust ring and the height stops falling. Outside the wall we see the harmonic extension. We draw the main term only.
 
