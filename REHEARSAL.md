@@ -1,6 +1,6 @@
 # Entropic repulsion · 50 分钟报告
 
-[离线放映](output/slides-1798287479490.html)　·　[逐步英文讲稿](output/rehearsal-1798290575759.html)　·　[两张 A4 提示单](output/pdf/lectern-cues-1798290575759.pdf)　·　[可编辑源稿](slides.md)　·　[20 分钟版](#20-分钟版)
+[离线放映](output/slides-1798452789160.html)　·　[逐步英文讲稿](output/rehearsal-1798452778445.html)　·　[两张 A4 提示单](output/pdf/lectern-cues-1798290575759.pdf)　·　[可编辑源稿](slides.md)　·　[20 分钟版](#20-分钟版)
 
 在此工作区可以直接打开[本地预览](http://localhost:3147/)。带去别的电脑放映只用复制第一个 HTML。它包含字体、动画、模拟、讲者视图和全部页内备注。排练页 HTML 也能单独离线打开。当前主文件是项目根目录的 [slides.md](slides.md)。被替换的 24 页版文件备份在 [before-25-pages-20261225.zip](output/before-25-pages-20261225.zip)，五次修改开场动画之前的文件备份在 [before-opening-plan-3-20261225.zip](output/before-opening-plan-3-20261225.zip)、[before-opening-plan-4-20261226.zip](output/before-opening-plan-4-20261226.zip)、[before-opening-plan-7-20261226.zip](output/before-opening-plan-7-20261226.zip)、[before-opening-30s-20261226.zip](output/before-opening-30s-20261226.zip) 和 [before-opening-ticks-20261228.zip](output/before-opening-ticks-20261228.zip)，加物理背景之前的文件在 [before-physics-background-20261226.zip](output/before-physics-background-20261226.zip)。
 
@@ -81,7 +81,7 @@ pnpm notes
 
 ## 20 分钟版
 
-[离线放映](output/slides-20min-1798403082348.html)　·　[中文逐步讲稿](output/rehearsal-20min-1798402761781.html)　·　[可编辑源稿](slides-20min.md)　·　[修改前备份](output/before-20261227-key-ideas.zip)
+[离线放映](output/slides-20min-1798452789128.html)　·　[中文逐步讲稿](output/rehearsal-20min-1798452778444.html)　·　[可编辑源稿](slides-20min.md)　·　[修改前备份](output/before-20261227-key-ideas.zip)
 
 共 17 页，另有 3 个 section 页，51 个放映状态。第 1–13 页保留原有内容，接着是第三节“Ideas of the proof”的 section 页，第 14–16 页讲论文 §1.3 的证明思路，第 17 页总结。这里和中文讲稿的页码都是放映时右上角的数字，section 页不编号。网址里的页码算上 section 页，所以大 1 到 3。幻灯片为英文，备注和排练提示为中文。`pnpm dev:20min` 可打开[本地预览](http://localhost:3148/)。以下为排练预算，尚未按个人语速通讲。在封面点一下动画开始计时，计时器和表中时间一致，沙漏在 19:25 漏空。没点动画就翻页时，计时器比表中时间少 1 分钟。
 
