@@ -13,7 +13,6 @@ const live = computed(()=>active.value && ['slide','presenter'].includes($render
 const canvas=ref(null), view=shallowRef(null)
 const t=ref(0)
 const playing=computed(()=>clock.value>0)
-const loopDuration=30 // Seconds. The final view stays until the animation restarts.
 const phase=computed(()=>t.value<wallTime?'Free field':t.value<chainTime?'Placing the wall':'Heat bath')
 const label=computed(()=>{
   if(t.value<wallTime) return 'N = '+props.size
@@ -24,7 +23,7 @@ const label=computed(()=>{
 const showCount=computed(()=>view.value.counting || view.value.below.length>0)
 const height = x => (Math.abs(x)<.005?0:x).toFixed(2).replace('-','−')
 // A positive clock encodes a shared start instant, a nonpositive one a paused time.
-const clock=useSharedNumber('opening-time',0,-duration)
+const clock=useSharedNumber('opening-time',0)
 // The turn and lift that dragging adds to the camera, in radians and degrees.
 const turn=useSharedNumber('opening-turn',0)
 const lift=useSharedNumber('opening-lift',0,-90,90)
@@ -43,7 +42,7 @@ function fadeTicks() {
 function paint(time) {
   if (!canvas.value) return
   render ??= openingRenderer(props.size,props.seed)
-  t.value=Math.max(0,Math.min(time,duration))
+  t.value=Math.max(0,time)
   view.value=render(canvas.value,t.value,turn.value,lift.value,ticks)
   stale=false
 }
@@ -51,9 +50,9 @@ function refresh() {
   cancelAnimationFrame(raf)
   if(!live.value) return
   const fading=fadeTicks()
-  const now=playing.value ? ((Date.now()-clock.value)/1000)%loopDuration : -clock.value
+  const now=playing.value ? (Date.now()-clock.value)/1000 : -clock.value
   // The camera moves at 60 frames a second, the chain at 30.
-  const frame=Math.min(duration,Math.floor(now*2*fps+.000001)/(2*fps))
+  const frame=Math.floor(now*2*fps+.000001)/(2*fps)
   if(!view.value || stale || frame!==t.value) paint(frame)
   if(playing.value || fading) raf=requestAnimationFrame(refresh)
 }
@@ -62,7 +61,7 @@ function toggle() {
   // The first click on the cover starts the talk and plays from the beginning.
   if(elapsed.value===null && startTalk(true)) return replay()
   if(playing.value) clock.value=-t.value
-  else play(t.value>=duration?0:t.value)
+  else play(t.value)
 }
 function rewind() {
   drag=null
@@ -115,7 +114,7 @@ onUnmounted(()=>cancelAnimationFrame(raf))
       @pointerup="canvas.blur()" @lostpointercapture="drag=null" @touchstart.stop @touchmove.stop @touchend.stop>
       <canvas ref="canvas" width="1200" height="1000" role="img" tabindex="0"
         @keydown.left.stop.prevent="turn+=.1" @keydown.right.stop.prevent="turn-=.1" @keydown.esc="canvas.blur()"
-        aria-label="A free field seen from a corner. The disk marks a hard wall at zero. Each dark blue dot marks a site below the wall. The last few dots grow slightly for visibility as heat-bath updates break up the clusters. When the averages rise only slowly, the field stops and the view turns until an edge of the square faces the viewer. It then sinks, rests in the side view and ends below the wall, looking up through it. Drag to rotate."/>
+        aria-label="A free field seen from a corner. The disk marks a hard wall at zero. Each green dot marks a site below the wall. The last few dots grow slightly for visibility as heat-bath updates break up the clusters. When the averages rise only slowly, the field stops and the view turns until an edge of the square faces the viewer. It then sinks, rests in the side view and sinks below the wall, looking up through it while the view keeps turning. Drag to rotate."/>
       <div class="means count" v-if="view && t>=chainTime && showCount">
         <span>Sites below the wall</span>
         <b>{{ view.below.length.toLocaleString('en-US') }}</b>
@@ -153,7 +152,7 @@ onUnmounted(()=>cancelAnimationFrame(raf))
 .means {position:absolute;left:0;right:0;bottom:32px;display:flex;justify-content:center;gap:20px;align-items:baseline;white-space:nowrap}
 .means span:first-child {color:var(--ink);font-weight:560}
 .means b {display:inline-block;min-width:54px;color:var(--ink);font:600 22px/1.1 var(--book);text-align:right}
-.count {gap:12px;font-size:20px;--dot-color:#00378e}
+.count {gap:12px;font-size:20px;--dot-color:#105b54}
 .count span::before {content:'';display:inline-block;background:var(--dot-color);border-radius:50%;width:12px;height:12px;margin-right:10px}
 .count b {color:var(--dot-color);font-size:26px;min-width:64px}
 .opening figcaption {display:flex;align-items:center;justify-content:center;gap:12px;height:36px;margin:-23px auto 0;position:relative}

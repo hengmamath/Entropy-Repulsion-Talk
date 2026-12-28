@@ -1,8 +1,8 @@
 # Entropic repulsion · 50 分钟报告
 
-[离线放映](output/slides-1798484041568.html)　·　[逐步英文讲稿](output/rehearsal-1798484030572.html)　·　[两张 A4 提示单](output/pdf/lectern-cues-1798290575759.pdf)　·　[可编辑源稿](slides.md)　·　[20 分钟版](#20-分钟版)
+[离线放映](output/slides-1798495850514.html)　·　[逐步英文讲稿](output/rehearsal-1798495831400.html)　·　[两张 A4 提示单](output/pdf/lectern-cues-1798290575759.pdf)　·　[可编辑源稿](slides.md)　·　[20 分钟版](#20-分钟版)
 
-在此工作区可以直接打开[本地预览](http://localhost:3147/)。带去别的电脑放映只用复制第一个 HTML。它包含字体、动画、模拟、讲者视图和全部页内备注。排练页 HTML 也能单独离线打开。当前主文件是项目根目录的 [slides.md](slides.md)。被替换的 24 页版文件备份在 [before-25-pages-20261225.zip](output/before-25-pages-20261225.zip)，五次修改开场动画之前的文件备份在 [before-opening-plan-3-20261225.zip](output/before-opening-plan-3-20261225.zip)、[before-opening-plan-4-20261226.zip](output/before-opening-plan-4-20261226.zip)、[before-opening-plan-7-20261226.zip](output/before-opening-plan-7-20261226.zip)、[before-opening-30s-20261226.zip](output/before-opening-30s-20261226.zip) 和 [before-opening-ticks-20261228.zip](output/before-opening-ticks-20261228.zip)，加物理背景之前的文件在 [before-physics-background-20261226.zip](output/before-physics-background-20261226.zip)。
+在此工作区可以直接打开[本地预览](http://localhost:3147/)。带去别的电脑放映只用复制第一个 HTML。它包含字体、动画、模拟、讲者视图和全部页内备注。排练页 HTML 也能单独离线打开。当前主文件是项目根目录的 [slides.md](slides.md)。被替换的 24 页版文件备份在 [before-25-pages-20261225.zip](output/before-25-pages-20261225.zip)，六次修改开场动画之前的文件备份在 [before-opening-plan-3-20261225.zip](output/before-opening-plan-3-20261225.zip)、[before-opening-plan-4-20261226.zip](output/before-opening-plan-4-20261226.zip)、[before-opening-plan-7-20261226.zip](output/before-opening-plan-7-20261226.zip)、[before-opening-30s-20261226.zip](output/before-opening-30s-20261226.zip)、[before-opening-ticks-20261228.zip](output/before-opening-ticks-20261228.zip) 和 [before-opening-spin-20261229.zip](output/before-opening-spin-20261229.zip)，加物理背景之前的文件在 [before-physics-background-20261226.zip](output/before-physics-background-20261226.zip)。
 
 ## 现场操作
 
@@ -45,14 +45,14 @@
 | 累计时间 | 动作 | 英文口语 |
 | --- | --- | --- |
 | 00:00 | 00:03 按 `P` 播放 | Watch what happens when a wall meets this random surface. |
-| 00:05 | `P` 暂停，沿绿圈指一圈 | Inside the green circle there is a wall at height zero. Every dark blue dot marks a site below the wall. How could the surface get rid of all those dots? |
+| 00:05 | `P` 暂停，沿绿圈指一圈 | Inside the green circle there is a wall at height zero. Every green dot marks a site below the wall. How could the surface get rid of all those dots? |
 | 00:20 | `P` 继续 | Pick one site at a time. Redraw its height given its neighbours. Inside the circle, the new height must be nonnegative. |
-| 00:34 | 镜头从侧视沉到墙下，00:39 按 `P` 暂停，指盘外的蓝色尖刺 | Now look up through the wall. The blue spikes hang down only outside the circle. |
+| 00:34 | 镜头从侧视沉到墙下，00:37 起画面慢转，不用按键，指盘外的蓝色尖刺 | Now look up through the wall. The blue spikes hang down only outside the circle. |
 | 00:41 | 指两个平均值 | The dots are long gone, yet the surface kept rising. Inside, the average went from almost zero to more than four. Why should anything change outside the circle? There is no wall there. |
 | 00:57 | `R` 重播 | Follow the edge this time. A site just outside the circle can have a neighbour inside. A local update can carry the effect of the wall across that edge. |
 | 01:13 | 镜头一到侧视就按 `P` 暂停，指抬起的中间 | From the side you can see how far the middle has risen. This is one run, chosen for clarity. Pick one point well inside the disk. Under the hard-wall condition, how high is that point on average? That is the question Maximilian Fels, Oren Louidor and I set out to answer. |
 
-动画在 12 秒时停住场，之后画面的变化只来自镜头：转到一条边正对观众，降到侧视停 1 秒，再沉到墙下方仰视。第一遍停在末尾：最后的画面从 00:37 留到 00:48，这 11 秒里随时可以按 `P`，之后动画从头循环。第二遍停在侧视，从 01:13 到 01:14 只有 1 秒，时机要准，晚了就先按 `P`，再把进度条往回拖一点。侧视时绿线下方也有蓝色尖刺，它们来自圆盘前后的盘外格点，有人问起时可以用第一遍末尾的仰视画面说明。第一次暂停宜早，墙放好约 1 秒后蓝点还成片，再晚就散开了。
+动画在 12 秒时停住场，之后画面的变化只来自镜头：转到一条边正对观众，降到侧视停 1 秒，再沉到墙下方仰视。第一遍到末尾不用按键：从 00:37 起一直仰视，每 30 秒慢转一圈，不会从头循环，想停住细看再按 `P`。第二遍停在侧视，从 01:13 到 01:14 只有 1 秒，时机要准，晚了就先按 `P`，再把进度条往回拖一点。侧视时绿线下方也有蓝色尖刺，它们来自圆盘前后的盘外格点，有人问起时可以用第一遍末尾的仰视画面说明。第一次暂停宜早，墙放好约 1 秒后绿点还成片，再晚就散开了。
 
 有人问这次运行是否典型时，可以答：“I picked this run because it is easy to read. Over about a thousand runs, the final average inside the disk was typically around 4.5. Here it is 4.4.”
 
@@ -81,7 +81,7 @@ pnpm notes
 
 ## 20 分钟版
 
-[离线放映](output/slides-20min-1798491096759.html)　·　[中文逐步讲稿](output/rehearsal-20min-1798491089356.html)　·　[可编辑源稿](slides-20min.md)　·　[修改前备份](output/before-20261227-key-ideas.zip)
+[离线放映](output/slides-20min-1798495850477.html)　·　[中文逐步讲稿](output/rehearsal-20min-1798495831400.html)　·　[可编辑源稿](slides-20min.md)　·　[修改前备份](output/before-20261227-key-ideas.zip)
 
 共 17 页，另有 3 个 section 页，51 个放映状态。第 1–13 页保留原有内容，接着是第三节“Ideas of the proof”的 section 页，第 14–16 页讲论文 §1.3 的证明思路，第 17 页总结。这里和中文讲稿的页码都是放映时右上角的数字，section 页不编号。网址里的页码算上 section 页，所以大 1 到 3。幻灯片为英文，备注和排练提示为中文。`pnpm dev:20min` 可打开[本地预览](http://localhost:3148/)。以下为排练预算，尚未按个人语速通讲。在封面点一下动画开始计时，计时器和表中时间一致，沙漏在 19:25 漏空。没点动画就翻页时，计时器比表中时间少 1 分钟。
 

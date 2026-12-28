@@ -8,7 +8,8 @@ const turnTime = 12
 const tipTime = 14
 const sideTime = 16
 const sinkTime = 17
-export const duration = 19
+export const duration = 19 // Then the view from below keeps turning.
+const spinTime = 30, spinStart = 2 // Seconds for a whole turn, and to reach that speed.
 export const fps = 30
 // The camera looks at the centre of the wall. The square is 40 wide.
 const eye = 120 // Distance of the viewer.
@@ -19,6 +20,11 @@ const clamp = v => Math.min(1, Math.max(0,v))
 function ease(v) {
   const u=clamp(v)
   return u*u*(3-2*u)
+}
+// Radians turned s seconds after the view from below is reached.
+function spin(s) {
+  const u=Math.max(0,s)
+  return 2*Math.PI/spinTime*(u<spinStart ? u*u/(2*spinStart) : u-spinStart/2)
 }
 // Mean draws per site at 1.5, 3.5, 4.5, 5.5, 6.5, 7.5 and 12 s: 0, 1, 2, 3, 5, 10, 512.
 // The averages climb like the logarithm of this count and are still about half a unit below equilibrium at 512.
@@ -106,16 +112,17 @@ export function openingModel(N,seed) {
     const placement = ease((t-wallTime)/(contact-wallTime))
     // The camera and the field never change together. Hold the view while the chain runs, then stop
     // the field and make one movement at a time: turn until an edge of the square faces the viewer,
-    // sink to the side view, rest there, and sink on to end looking up through the wall.
+    // sink to the side view, rest there, sink on to look up through the wall, and keep turning there.
     // Dragging adds its own turn (radians) and lift (degrees).
-    const tip = ease((t-tipTime)/(sideTime-tipTime))
-    const angle = home+(facing-home)*ease((t-turnTime)/(tipTime-turnTime))+turn
-    const elevation = Math.min(65,Math.max(12,tilt+lift))-tilt*tip-below*ease((t-sinkTime)/(duration-sinkTime))
+    const tip = ease((t-tipTime)/(sideTime-tipTime)), sink = ease((t-sinkTime)/(duration-sinkTime))
+    const angle = home+(facing-home)*ease((t-turnTime)/(tipTime-turnTime))+spin(t-duration)+turn
+    const elevation = Math.min(65,Math.max(12,tilt+lift))-tilt*tip-below*sink
     const sine = Math.sin(elevation*Math.PI/180), cosine = Math.cos(elevation*Math.PI/180)
     const camera = {angle, sine, cosine, eye, base:445-70*sine}
-    // Leave room for every direction at first, so turning does not zoom. Move closer while tipping.
+    // Leave room for every direction while the view can turn, so turning does not zoom. Move closer for the side view.
     const size = radius*40/N, corners = [1,3,5,7].map(i=>angle+i*Math.PI/4)
-    camera.unit = (1-tip)*zoom(camera,size,everyDirection)+tip*zoom(camera,size,corners)
+    const close = tip-sink
+    camera.unit = (1-close)*zoom(camera,size,everyDirection)+close*zoom(camera,size,corners)
     const index = Math.max(0,Math.floor((Math.min(t,turnTime)-chainTime)*fps+1e-6))
     const height = -(1-placement)*(Math.abs(min)+2), wallAlpha = ease((t-wallTime)/.35)
     return {
@@ -125,7 +132,7 @@ export function openingModel(N,seed) {
       counting:t<liftTime+1, // Leave the zero on screen before the averages replace it.
       projectionAlpha:ease((t-contact)/(chainTime-contact)),
       // The ticks on the rim show only while the view turns, on its own or by hand.
-      ticks:Math.max(ticks,ease((t-turnTime+.3)/.3)*(1-ease((t-tipTime)/.5)))
+      ticks:Math.max(ticks,ease((t-turnTime+.3)/.3)*(1-ease((t-tipTime)/.5)),ease((t-duration)/.5))
     }
   }
   return {free,mask,frame}
@@ -189,22 +196,23 @@ function drawWall(ctx,N,view,hidden) {
     arc(0,'#105b54',5.5,1)
   }
 
-  // Draw the sites last so the rim does not cover edge sites. Enlarge
+  // Draw the sites last so the rim does not cover edge sites. Clusters have the colour of the disk, and
+  // the marks darken to the colour of the rim as they thin out, or they would be lost on the field. Enlarge
   // sparse marks slightly and smoothly, without changing their centres or the data.
   if (view.projectionAlpha>0 && below.length) {
     const site=projection(camera), dots=new Path2D()
     const emphasis=ease(1-below.length/250)
-    const radius=1.8+1.3*emphasis
+    const radius=1.8+1.3*emphasis, dark=ease(1-below.length/2500)
     for (const k of below) {
       const {x,y}=site((k%(N+1)/N-.5)*40,(Math.floor(k/(N+1))/N-.5)*40,wall.height)
       dots.moveTo(x+radius,y)
       dots.arc(x,y,radius,0,2*Math.PI)
     }
     ctx.globalAlpha=view.projectionAlpha
-    ctx.strokeStyle='rgba(255,255,255,.82)'
+    ctx.strokeStyle=`rgba(255,255,255,${.82*dark})`
     ctx.lineWidth=1+1.2*emphasis
     ctx.stroke(dots)
-    ctx.fillStyle='#00378e'
+    ctx.fillStyle=`rgb(${[[128,16],[184,91],[172,84]].map(([a,b])=>a+(b-a)*dark)})`
     ctx.fill(dots)
   }
   ctx.restore()
