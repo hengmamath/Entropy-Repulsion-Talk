@@ -81,7 +81,7 @@ pnpm notes
 
 ## 20 分钟版
 
-[离线放映](output/slides-20min-1798484041520.html)　·　[中文逐步讲稿](output/rehearsal-20min-1798484030572.html)　·　[可编辑源稿](slides-20min.md)　·　[修改前备份](output/before-20261227-key-ideas.zip)
+[离线放映](output/slides-20min-1798491096759.html)　·　[中文逐步讲稿](output/rehearsal-20min-1798491089356.html)　·　[可编辑源稿](slides-20min.md)　·　[修改前备份](output/before-20261227-key-ideas.zip)
 
 共 17 页，另有 3 个 section 页，51 个放映状态。第 1–13 页保留原有内容，接着是第三节“Ideas of the proof”的 section 页，第 14–16 页讲论文 §1.3 的证明思路，第 17 页总结。这里和中文讲稿的页码都是放映时右上角的数字，section 页不编号。网址里的页码算上 section 页，所以大 1 到 3。幻灯片为英文，备注和排练提示为中文。`pnpm dev:20min` 可打开[本地预览](http://localhost:3148/)。以下为排练预算，尚未按个人语速通讲。在封面点一下动画开始计时，计时器和表中时间一致，沙漏在 19:25 漏空。没点动画就翻页时，计时器比表中时间少 1 分钟。
 
