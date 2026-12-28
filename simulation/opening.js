@@ -96,7 +96,7 @@ export function openingModel(N,seed) {
     while(samples.length<=last && idle.timeRemaining()>1) run(1e4)
     if(samples.length<=last) requestIdleCallback(ahead)
   }
-  function frame(t,turn=0,lift=0) {
+  function frame(t,turn=0,lift=0,ticks=0) {
     if(t>0 && !started) {
       started=true
       globalThis.requestIdleCallback?.(ahead)
@@ -123,7 +123,9 @@ export function openingModel(N,seed) {
       camera,
       wall:{height, radius:size, alpha:wallAlpha*(sine<0?.18:.92)}, // Glass from below.
       counting:t<liftTime+1, // Leave the zero on screen before the averages replace it.
-      projectionAlpha:ease((t-contact)/(chainTime-contact))
+      projectionAlpha:ease((t-contact)/(chainTime-contact)),
+      // The ticks on the rim show only while the view turns, on its own or by hand.
+      ticks:Math.max(ticks,ease((t-turnTime+.3)/.3)*(1-ease((t-tipTime)/.5)))
     }
   }
   return {free,mask,frame}
@@ -132,13 +134,16 @@ export function openingModel(N,seed) {
 // The surface renderer paints the disk itself. Its rim gives the depth. From above the near half is
 // heavy and solid, and the far half, behind the field, is light and dashed. From below both are solid.
 function drawWall(ctx,N,view,hidden) {
-  const {camera,wall,below,wallAlpha} = view
+  const {camera,wall,below,wallAlpha,ticks} = view
   const under = camera.sine<0
   const place = projection({...camera,angle:0}) // The disk looks the same from every side.
-  const rim = Array.from({length:361},(_,i) => {
-    const u=i*Math.PI/180
-    return place(wall.radius*Math.cos(u),wall.radius*Math.sin(u),wall.height)
-  })
+  const at = (degrees,reach=wall.radius) => {
+    const u=degrees*Math.PI/180
+    return place(reach*Math.cos(u),reach*Math.sin(u),wall.height)
+  }
+  const rim = Array.from({length:361},(_,i) => at(i))
+  // The rim alone would look still while the view turns. Its ticks and dashes turn with the square.
+  const turned = step => ((camera.angle*180/Math.PI)%step+step)%step
   function arc(from,color,width,alpha,shown=()=>true) {
     ctx.beginPath()
     for(let i=from,pen=false;i<=from+180;i++) {
@@ -152,7 +157,22 @@ function drawWall(ctx,N,view,hidden) {
     ctx.lineWidth=width
     ctx.stroke()
   }
+  function line(p,q,color,width,alpha) {
+    ctx.beginPath()
+    ctx.moveTo(p.x,p.y)
+    ctx.lineTo(q.x,q.y)
+    ctx.globalAlpha=alpha*wallAlpha
+    ctx.strokeStyle=color
+    ctx.lineWidth=width
+    ctx.stroke()
+  }
   ctx.save()
+  if(ticks>0) for(let v=turned(15);v<360;v+=15) {
+    const p=at(v), q=at(v,1.085*wall.radius), width=3+Math.sin(v*Math.PI/180) // Heavier nearby.
+    if(under && hidden(q)) continue
+    line(p,q,'rgba(255,253,245,.85)',width+3,ticks)
+    line(p,q,'#105b54',width,ticks)
+  }
   if(under) {
     // In the side view the whole rim shows as a line. Sinking, let the field in front of it cover it.
     const ghost=1-ease(-camera.sine/.2)
@@ -162,10 +182,9 @@ function drawWall(ctx,N,view,hidden) {
       arc(from,'#105b54',width,1,p=>!hidden(p))
     }
   } else {
-    ctx.setLineDash([11,8])
-    arc(180,'rgba(255,253,245,.8)',5.5,.85)
-    arc(180,'#105b54',2.8,.85)
-    ctx.setLineDash([])
+    for(const [color,width] of [['rgba(255,253,245,.8)',5.5],['#105b54',2.8]])
+      for(let v=176+turned(4);v<360;v+=4)
+        if(v+2.4>180) line(at(Math.max(180,v)),at(Math.min(360,v+2.4)),color,width,.85)
     arc(0,'rgba(255,253,245,.9)',9.5,1)
     arc(0,'#105b54',5.5,1)
   }
@@ -195,10 +214,10 @@ export function openingRenderer(N,seed) {
   const model=openingModel(N,seed)
   const draw=makeSurface(N,seed,model.free)
   let previous
-  return (canvas,t,turn,lift) => {
-    const view=model.frame(t,turn,lift)
+  return (canvas,t,turn,lift,ticks) => {
+    const view=model.frame(t,turn,lift,ticks)
     const same = previous?.field===view.field && previous.projectionAlpha===view.projectionAlpha &&
-      previous.wall.height===view.wall.height && previous.wallAlpha===view.wallAlpha &&
+      previous.wall.height===view.wall.height && previous.wallAlpha===view.wallAlpha && previous.ticks===view.ticks &&
       ['angle','sine','unit','base'].every(k => previous.camera[k]===view.camera[k])
     if (!same) {
       const hidden=draw(canvas,view.camera.angle,view)

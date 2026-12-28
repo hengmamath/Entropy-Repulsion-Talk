@@ -28,21 +28,33 @@ const clock=useSharedNumber('opening-time',0,-duration)
 const turn=useSharedNumber('opening-turn',0)
 const lift=useSharedNumber('opening-lift',0,-90,90)
 let render, raf, started=false, stale=false
+// Turning by hand fades in the ticks on the rim. They fade out soon after it stops.
+let turnedAt=-Infinity, ticks=0, last=0
+function fadeTicks() {
+  const now=performance.now(), goal=now-turnedAt<400?1:0, step=Math.min(50,now-last)/250
+  last=now
+  if(ticks!==goal) {
+    ticks=goal?Math.min(1,ticks+step):Math.max(0,ticks-step)
+    stale=true
+  }
+  return goal>0 || ticks>0
+}
 function paint(time) {
   if (!canvas.value) return
   render ??= openingRenderer(props.size,props.seed)
   t.value=Math.max(0,Math.min(time,duration))
-  view.value=render(canvas.value,t.value,turn.value,lift.value)
+  view.value=render(canvas.value,t.value,turn.value,lift.value,ticks)
   stale=false
 }
 function refresh() {
   cancelAnimationFrame(raf)
   if(!live.value) return
+  const fading=fadeTicks()
   const now=playing.value ? ((Date.now()-clock.value)/1000)%loopDuration : -clock.value
   // The camera moves at 60 frames a second, the chain at 30.
   const frame=Math.min(duration,Math.floor(now*2*fps+.000001)/(2*fps))
   if(!view.value || stale || frame!==t.value) paint(frame)
-  if(playing.value) raf=requestAnimationFrame(refresh)
+  if(playing.value || fading) raf=requestAnimationFrame(refresh)
 }
 function play(time) { clock.value=Date.now()-1000*time }
 function toggle() {
@@ -87,6 +99,8 @@ function sync() {
 }
 useAnimationKeys(live, toggle, replay)
 watch(clock,refresh)
+// A replay sets the turn to zero, which is no turning by hand.
+watch(turn,value=>{ turnedAt=value?performance.now():-Infinity })
 watch([turn,lift],()=>{ stale=true; refresh() })
 watch(live,on=>{
   if(on && started && playing.value && $renderContext.value==='slide') replay()

@@ -2,13 +2,14 @@
 
 [离线放映](output/slides-1798287479490.html)　·　[逐步英文讲稿](output/rehearsal-1798290575759.html)　·　[两张 A4 提示单](output/pdf/lectern-cues-1798290575759.pdf)　·　[可编辑源稿](slides.md)　·　[20 分钟版](#20-分钟版)
 
-在此工作区可以直接打开[本地预览](http://localhost:3147/)。带去别的电脑放映只用复制第一个 HTML。它包含字体、动画、模拟、讲者视图和全部页内备注。排练页 HTML 也能单独离线打开。当前主文件是项目根目录的 [slides.md](slides.md)。被替换的 24 页版文件备份在 [before-25-pages-20261225.zip](output/before-25-pages-20261225.zip)，四次修改开场动画之前的文件备份在 [before-opening-plan-3-20261225.zip](output/before-opening-plan-3-20261225.zip)、[before-opening-plan-4-20261226.zip](output/before-opening-plan-4-20261226.zip)、[before-opening-plan-7-20261226.zip](output/before-opening-plan-7-20261226.zip) 和 [before-opening-30s-20261226.zip](output/before-opening-30s-20261226.zip)，加物理背景之前的文件在 [before-physics-background-20261226.zip](output/before-physics-background-20261226.zip)。
+在此工作区可以直接打开[本地预览](http://localhost:3147/)。带去别的电脑放映只用复制第一个 HTML。它包含字体、动画、模拟、讲者视图和全部页内备注。排练页 HTML 也能单独离线打开。当前主文件是项目根目录的 [slides.md](slides.md)。被替换的 24 页版文件备份在 [before-25-pages-20261225.zip](output/before-25-pages-20261225.zip)，五次修改开场动画之前的文件备份在 [before-opening-plan-3-20261225.zip](output/before-opening-plan-3-20261225.zip)、[before-opening-plan-4-20261226.zip](output/before-opening-plan-4-20261226.zip)、[before-opening-plan-7-20261226.zip](output/before-opening-plan-7-20261226.zip)、[before-opening-30s-20261226.zip](output/before-opening-30s-20261226.zip) 和 [before-opening-ticks-20261228.zip](output/before-opening-ticks-20261228.zip)，加物理背景之前的文件在 [before-physics-background-20261226.zip](output/before-physics-background-20261226.zip)。
 
 ## 现场操作
 
 - 用 Chrome 双击离线文件后，按 `Home` 回到开头，`F` 全屏。按 `S` 打开讲者窗口。双屏时把原窗口放在投影上，**在讲者窗口里翻页和操作**。离线放映时 Slidev 只把讲者视图的页码变化发给观众视图。要关掉讲者窗口，先将鼠标移出幻灯区域，切回放映窗口后再翻页。若浏览器拦截弹窗，可以用主窗口配合手机上的英文提词页。
 - `→` / `←` 逐步展开或返回，`↓` / `↑` 整页切换，`O` 总览，`End` 到结尾。第 6 页从后页返回时恢复第一栏的焦点。本版有 26 页。预览可直接进入 [Section I](http://localhost:3147/#/2)、[Section II](http://localhost:3147/#/12)、[Section III](http://localhost:3147/#/16) 和 [Section IV](http://localhost:3147/#/22)。
 - 在带播放控件的画面用 `P` 暂停或继续，`R` 重播当前动作。拖动进度条可精确定位，键盘焦点还在控件上时按 `Esc` 再翻页。第 8 页起的逐步动画在系统开启“减少动态效果”时默认显示终点，仍能手动重播。第 19 页的分割滑块是手动参数。
+- 按 `L` 打开激光笔，再按一次关闭，20 分钟版也一样。在讲者窗口里移动鼠标，红点同步到放映窗口，拖动、点击和翻页照常。切到别的窗口或打开画笔时，放映窗口上的红点会消失。画笔打开时 `L` 是画直线。键盘焦点还在进度条上时先按 `Esc`，`L` 才有反应。
 - 第 1 页的曲面可以用鼠标拖动，播放和暂停时都行。左右拖是转动，向上拖是从更低处看，向下拖是从更高处看。只点一下仍是暂停或继续。按 `R` 恢复视角并重播。
 - 页码左边是沙漏和计时器，从封面第一次翻页开始走，两个窗口显示同一个时间。封面和章首页不显示。刷新或中途打开讲者窗口不影响计时。点一下沙漏就从 00:00 重新计时，两个窗口同步，不翻页。回到封面再翻页也会重新计时。它不含封面的 1 分 40 秒，所以比备注里的 reach 时间少 01:40。沙漏上半部漏空时是计划讲完的时刻，即计时器的 47:39，由 [timing.mjs](scripts/timing.mjs) 算出。
 - 第 26 页讲完后再按一次右键，图下的文字换成 “Thank you for your attention!”，图留在屏幕上。有人追问内部点的上界时按 `U`，再按一次看估计，第三次回到结语。这两个讨论画面不占主讲时间。
