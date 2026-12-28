@@ -18,10 +18,10 @@ export const cues=[
   ['结果讲完了，下面是证明的想法。一句话带过。'],
   ['先看两圈绿点。左边起伏，右边处处为零。把调和延拓拆成中间两项。共同抬升是按平衡测度 μ 取的平均，μ 只放在边界上。', '加墙，高度 −m_N + t，t = m_N 就是硬墙。平板只抬了 t − s。', '扣掉平板，余场的墙在 −m_N + s。留下多大的 s 最划算？'],
   ['先看虚线大盒里的橙色小盒。典型最低点恰好碰到余场的墙，解出 R。', '数一圈盒子，临界尺度附近决定总代价。再读公式：左边是上一页的事件，难点是相关性和随机调和项。', '蓝色是能量，橙色是熵的代价，就是刚才那个概率的负对数。', '对 s 求最小，缺口是 2√g log t。取 t = m_N 回到硬墙，报出双对数和环带宽度。'],
-  ['以内部点为圆心，缩墙、缩场域。共同抬升还差 t_1，就是上一页的双对数。', '原橙圈变成蓝圈。t_1 是新目标，再抬一次只差 t_2。每步只损失常数：谷深、调和余项、墙升高一。', '每次取一次对数，大约 log-star 次。对比树的叶子和更小的盘。'],
+  ['以内部点为圆心，缩墙、缩场域。H_N(t) 是盘心的平均高度，t = m_N 是硬墙。', '原橙圈变成蓝圈。指两处红色：第一项少掉的，正好是第二项的新墙高。每步只损失常数：谷深、调和余项、墙升高一。', '每次取一次对数，大约 log-star 次。对比树的叶子和更小的盘。'],
   ['一条曲线上两个高度。以未解决的问题收尾。', '致谢。有人问上界就按 U。'],
 ]
-export const closing='时间紧时略过第 11 页的雪花。第 15 页报出临界盒数和余场估计，保留第 16 页的两次抬升。'
+export const closing='时间紧时略过第 11 页的雪花。第 15 页报出临界盒数和余场估计，保留第 16 页的递推式。'
 export const ownHeadings=1
 export const headlines=[
   'How high does the wall push the surface?',
@@ -39,7 +39,7 @@ export const headlines=[
   'Entropy wins in the bulk, even to second order',
   'Height profile',
   'Near the boundary, the plane follows the tree',
-  'III. Key ideas',
+  'III. Ideas of the proof',
   'An orthogonal decomposition',
   'Balancing energy and entropy',
   'Lower bound in the bulk by iteration',

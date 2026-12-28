@@ -736,7 +736,7 @@ clicks: 0
 # Near the boundary, the plane follows the tree
 
 <HeightGauges full>
-<div class="question">On the tree, every leaf is at the boundary.</div>
+<div class="question" style="color:var(--ink)">On the tree, every leaf is at the boundary.</div>
 </HeightGauges>
 
 <!--
@@ -746,13 +746,13 @@ clicks: 0
 ---
 layout: chapter
 section: III
-title: III. Key ideas
+title: III. Ideas of the proof
 level: 1
 plain: true
 clicks: 0
 ---
 
-# Key *ideas*
+# Ideas *of the proof*
 
 <!--
 下面讲证明的关键想法，分三步。
@@ -942,56 +942,56 @@ clicks: 2
 
 <DiskRecursion :inner="$clicks>0" />
 
-<article v-if="!$clicks" class="copy">
+<article class="copy">
 
-The common lift misses $m_N$ by
+Let $H_N(t)$ be the mean height at $x$<br>
+when the wall is at $-m_N+t$.
 
-$$
-\textcolor{#a33f1c}{t_1}=2\sqrt g\log m_N.
-$$
+<div v-if="$clicks" class="enter">
 
-</article>
-<article v-else class="copy enter">
+After the common lift, the **same problem**<br>
+remains on half the scale:
 
-On the half disk, $t=\textcolor{#a33f1c}{t_1}$ is the new target.<br>
-A second lift misses it by
-
-$$
-\textcolor{#a33f1c}{t_2}=2\sqrt g\log\textcolor{#a33f1c}{t_1}.
-$$
-
+</div>
 </article>
 </div>
 
-<div v-if="$clicks>1" class="enter iterated">
-
-About $\log^\star N$ steps, each losing $O(1)$:
+<div v-if="$clicks" class="enter step">
 
 $$
-\textcolor{#104f7e}{\E[h_x^{W_N}\mid\Omega^{W_N}_{V_N,+}]\ge m_N-C\log^\star N}
+H_N(t)\;\ge\;\underbrace{t-\textcolor{#a33f1c}{2\sqrt g\log t}}_{\text{common lift}}
+\;+\;\underbrace{H_{N/2}\bigl(\textcolor{#a33f1c}{2\sqrt g\log t}\bigr)}_{\text{half the disk, lower wall}}\;-\;C
+$$
+
+</div>
+<div v-if="$clicks>1" class="enter iterated">
+
+About $\log^\star N$ steps from $t=m_N$ give
+
+$$
+\textcolor{#104f7e}{\E[h_x^{W_N}\mid\Omega^{W_N}_{V_N,+}]\ge m_N-C\log^\star N.}
 $$
 
 </div>
 
 <style scoped>
-.recursive-disk {display:grid;grid-template-columns:400px minmax(0,1fr);gap:52px;align-items:center;}
-.recursive-disk article {display:grid;gap:22px;font-size:30px;}
-.recursive-disk article :deep(:is(p,.katex-display)) {margin:0;}
-.recursive-disk :deep(.katex-display) {font-size:36px;text-align:left;}
-.recursive-disk :deep(.katex-display>.katex) {text-align:left;}
-.iterated {margin-top:20px;border-top:1px solid var(--hair);padding-top:20px;text-align:center;font-size:28px;}
-.iterated :deep(p) {margin:0;}
-.iterated :deep(.katex-display) {font-size:36px;margin:20px 0 0;}
+.recursive-disk {display:grid;grid-template-columns:400px minmax(0,1fr);gap:52px;}
+.recursive-disk article {display:grid;gap:26px;align-content:start;padding-top:32px;font-size:30px;}
+.recursive-disk article :deep(p) {margin:0;}
+.step :deep(.katex-display) {font-size:34px;margin:0;}
+.iterated {display:flex;align-items:center;justify-content:center;gap:26px;margin-top:10px;border-top:1px solid var(--hair);padding-top:12px;font-size:28px;}
+.iterated :deep(:is(p,.katex-display)) {margin:0;}
+.iterated :deep(.katex-display) {font-size:34px;}
 </style>
 
 <!--
-我们来证内部下界。以内部点 $x$ 为圆心，先缩小零墙，再缩小场的区域，条件均值只会降低。看图，场的半径是 $2^n$，和 $N$ 同阶，墙的半径是它的一半。上一页算出，共同抬升比 $m_N$ 少一个双对数，只差常数，这里记作 $t_1$。但盘心在边界平均里没有权重，还可以往上走。
+我们来证内部下界。以内部点 $x$ 为圆心，先缩小零墙，再缩小场的区域，条件均值只会降低，所以只看图里这样的盘。场的半径和 $N$ 同阶，这里就写成 $N$，墙的半径是它的一半。把墙放在 $-m_N+t$，盘心的平均高度记作 $H_N(t)$，我们要的是 $t=m_N$，也就是硬墙。上一页算出，共同抬升大约是 $t-2\sqrt g\log t$。但盘心在边界平均里没有权重，还可以往上走。
 
-[click] 给定原来橙色圆周上的值，里面是调和延拓加零边界自由场。原来的橙圈成了蓝圈，墙盘成了新场的区域。把墙的半径也减半，由 FKG，均值只会降低。扣掉第一次抬升，剩下的墙是 $-m_N+t_1$。这正是上一页的问题，取 $t=t_1$，所以再抬一次只差 $t_2$。
+[click] 给定原来橙色圆周上的值，里面是调和延拓加零边界自由场。原来的橙圈成了蓝圈，墙盘成了新场的区域。把墙的半径也减半，由 FKG，均值只会降低。扣掉共同抬升，剩下的墙是 $-m_N+2\sqrt g\log t$。还是同一个问题，只是盘小了一半，墙低了很多。看两处红色：第一项少掉的，正好是第二项里新的墙高。它没有丢，留给了下一次抬升。
 
-每一步为什么只损失常数？半径减半，最深谷只浅了一个常数。即使在墙的条件下，调和余项在内半盘的最大绝对值，期望仍有界。平墙升高一，盘心的均值至多升高一，所以把曲墙降平也只损失常数。
+真正损失的只有常数 $C$。为什么？半径减半，最深谷只浅了一个常数。即使在墙的条件下，调和余项在内半盘的最大绝对值，期望仍有界。平墙升高一，盘心的均值至多升高一，所以把曲墙降平也只损失常数。
 
-[click] 每做一次，目标就取一次对数。做大约 log-star 次，剩下的目标有界，中心均值又非负，所以总损失至多是常数乘 log-star。在内部点可以放下半径和 $N$ 同阶的盘，这就证明了下界。树上到了叶子已经没有下一层，平面上还有一个更小的盘。
+[click] 从 $t=m_N$ 开始，每做一次，$t$ 就取一次对数。做大约 log-star 次，剩下的 $t$ 有界，中心均值又非负，所以总损失至多是常数乘 log-star。在内部点可以放下半径和 $N$ 同阶的盘，这就证明了下界。树上到了叶子已经没有下一层，平面上还有一个更小的盘。
 -->
 
 ---

@@ -42,20 +42,20 @@ const gauges = computed(() => {
 
 <template>
   <figure class="gauges" :class="{ full, lifts }">
-    <div class="ruler">Depth of the deepest valley</div>
+    <div v-if="!full" class="ruler">Depth of the deepest valley</div>
     <div class="row" role="img" @click.stop="toggle" :aria-label="full
       ? 'Repulsion height below the depth of the deepest valley. On the tree there is a gap at second order. In the bulk of the plane there is none. Near the boundary in the plane there is the same gap as on the tree.'
       : lifts ? 'On the tree the gap above the common lift stays. In the bulk of the plane, further lifts on smaller and smaller disks close it.'
       : 'On the tree the repulsion height stays below the depth of the deepest valley. In the bulk of the plane the gap closes.'">
       <div v-for="g in gauges" :key="g.name" :class="{ even: !g.gap, news: g.news, tree: g.tree }" :style="{ '--gap': g.gap }">
+        <div v-if="full" class="ruler">Depth of the deepest valley</div>
         <div class="track">
           <div class="shade"><span v-if="g.loss" :style="{ opacity: g.fade ? settled : 1 }" v-html="g.loss" /></div>
           <div v-for="(b, i) in g.blocks" :key="i" class="block" :style="{ '--top': b.top, '--bottom': b.bottom }"><span :style="{ opacity: b.seen }" v-html="b.name" /></div>
           <div class="line" />
           <div class="height">
             <span v-if="lifts">Common lift</span>
-            <span v-else-if="!full">Repulsion height</span>
-            <span v-else :style="{ opacity: g.fade ? settled : 1 }" v-html="g.height" />
+            <template v-else>Repulsion height <span v-if="full" :style="{ opacity: g.fade ? settled : 1 }" v-html="g.height" /></template>
           </div>
         </div>
         <div v-if="full" class="name" v-html="g.name" />
@@ -66,7 +66,7 @@ const gauges = computed(() => {
       </div>
     </div>
     <div class="tools" @click.stop @pointerdown.stop @touchstart.stop @touchend.stop>
-      <figcaption v-if="!lifts">Second order · magnified<span v-if="full"> · <span v-html="tex('N=2^n')" /></span></figcaption>
+      <figcaption v-if="!full && !lifts">Second order · magnified</figcaption>
       <CueButtons v-if="moving" :playing="playing" @toggle="toggle" @replay="replay" />
     </div>
     <div v-if="full" class="answer" :style="{ opacity: settled }"><slot /></div>
@@ -77,7 +77,7 @@ const gauges = computed(() => {
 <style scoped>
 .gauges {--unit:112px;position:relative}
 .ruler,.name {font:400 24px/1.25 var(--book);white-space:nowrap}
-.ruler {margin:4px 0 9px}
+.ruler {margin:4px 0 9px;color:var(--ink)}
 .row {display:grid;grid-template-columns:repeat(2,1fr);gap:20px;color:var(--rust)}
 .full {--unit:150px}
 .full .row {grid-template-columns:repeat(3,1fr);gap:36px}
@@ -87,13 +87,17 @@ const gauges = computed(() => {
 .track {position:relative;height:calc(var(--unit) + 52px)}
 .track::after {content:'';position:absolute;inset:-1px 0 auto;border-top:2.5px dashed var(--blue)}
 .shade {position:absolute;inset:0 0 auto;height:calc(var(--gap)*var(--unit));display:grid;place-items:center;overflow:hidden;background:color-mix(in srgb,var(--sand) 45%,var(--paper));font:400 24px/1.2 var(--book)}
+/* The arrows measure the gap from the valley depth to the repulsion height. */
+.shade > span {display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;padding:3px 0}
+.shade > span::before,.shade > span::after {content:'';flex:1;width:10px;background:conic-gradient(from 155deg at 50% 0,currentColor 50deg,transparent 0) top/100% 10px no-repeat,linear-gradient(currentColor,currentColor) center/1.6px 100% no-repeat}
+.shade > span::after {transform:rotate(180deg)}
 .line {position:absolute;inset:calc(var(--gap)*var(--unit) - 1.7px) 0 auto;height:3.4px;background:currentColor}
 .height {position:absolute;top:calc(var(--gap)*var(--unit) + 10px);font:400 24px/1.25 var(--book);white-space:nowrap}
 .full .news .shade {background:var(--sand)}
-.news .line {height:5.6px;margin-top:-1.1px}
+.news .line,.full .row > :not(.tree) .line {height:5.6px;margin-top:-1.1px}
 .name {color:var(--ink)}
-.full .news .name {justify-self:start;width:max-content;margin-left:-9px;padding:0 9px;border-radius:6px;background:var(--rust);color:var(--paper);transition:background .3s}
-.full .news.even .name {background:var(--blue)}
+.full .row > :not(.tree) .name {justify-self:start;width:max-content;margin-left:-9px;padding:0 9px;border-radius:6px;background:var(--rust);color:var(--paper);transition:background .3s}
+.full .row > .even .name {background:var(--blue)}
 /* Colour gives the answer: blue when the heights agree, rust when they differ.
    Strength marks what this page adds. */
 .tag {padding:7px 0 9px;border-radius:8px;text-align:center;font:400 22px/1.2 var(--book);color:var(--ink);background:color-mix(in srgb,var(--sand) 45%,var(--paper));transition:background .3s,color .3s}
@@ -103,6 +107,7 @@ const gauges = computed(() => {
 .answer {margin-top:20px;font-family:var(--book)}
 .tools {justify-content:center;gap:18px;min-height:32px;margin-top:14px}
 :is(.full,.lifts) .tools {position:absolute;right:0;top:0;min-height:0;margin:0}
+.full .tools {top:auto;bottom:4px}
 .lifts {--unit:196px}
 .lifts .lift-note {margin-top:14px;text-align:center;font-size:17px}
 .lifts .news {color:var(--blue)}

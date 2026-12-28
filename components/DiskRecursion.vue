@@ -1,7 +1,7 @@
 <script setup>
 import katex from 'katex'
 defineProps({inner:Boolean})
-const radii=['2^n','2^{n-1}','2^{n-2}'].map(r=>katex.renderToString(r))
+const radii=['N','N/2','N/4'].map(r=>katex.renderToString(r))
 </script>
 
 <template>
@@ -11,11 +11,12 @@ const radii=['2^n','2^{n-1}','2^{n-2}'].map(r=>katex.renderToString(r))
       <circle cx="138" cy="129" :r="inner?60:120" fill="#eaf4f9" stroke="var(--blue)" stroke-width="3" />
       <circle cx="138" cy="129" :r="inner?30:60" fill="#ffd7b7" stroke="var(--rust)" stroke-width="2.5" />
       <circle cx="138" cy="129" r="4" fill="var(--ink)" />
+      <text x="138" y="150" class="math" text-anchor="middle">x</text>
       <path :d="inner?'M186 93L250 54H282':'M234 57L250 54H282'" stroke="var(--blue)" stroke-width="1.6" fill="none" />
       <path :d="inner?'M162 147L250 202H282':'M186 165L250 202H282'" stroke="var(--rust)" stroke-width="1.6" fill="none" />
     </svg>
-    <div class="field">Field <span v-html="radii[inner?1:0]" /></div>
-    <div class="wall">Wall <span v-html="radii[inner?2:1]" /></div>
+    <div class="field">Field<br>radius <span v-html="radii[inner?1:0]" /></div>
+    <div class="wall">Wall<br>radius <span v-html="radii[inner?2:1]" /></div>
   </figure>
 </template>
 

@@ -773,7 +773,7 @@ clicks: 0
 # Near the boundary, the plane follows the tree
 
 <HeightGauges full>
-<div class="question">On the tree, every leaf is at the boundary.</div>
+<div class="question" style="color:var(--ink)">On the tree, every leaf is at the boundary.</div>
 </HeightGauges>
 
 <!--
