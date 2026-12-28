@@ -351,7 +351,9 @@ $$
 
 <div v-if="$clicks>=2" class="credit enter below">
 
-**In a box.** Mean: Bramson–Zeitouni (2012). Limit laws: Bramson–Ding–Zeitouni (2016), Biskup–Louidor (2016–2020).
+**Mean, in a box.** Bramson and Zeitouni, *Comm. Pure Appl. Math.* 2012<br>
+**Limit law.** Bramson, Ding and Zeitouni, *Comm. Pure Appl. Math.* 2016<br>
+**Extremal process.** Biskup and Louidor, *Comm. Math. Phys.* 2016, 2020, *Adv. Math.* 2018
 
 </div>
 
@@ -381,8 +383,6 @@ clicks: 1
 <div class="spread wider">
 <article class="copy">
 
-**Bolthausen, Deuschel and Giacomin (2001)**
-
 For a smooth wall region $\sV\Subset\sW=(0,1)^2$,
 
 <div class="display">
@@ -395,6 +395,8 @@ $$
 </div>
 
 uniformly in $x\in V_N$.
+
+<div class="credit">Bolthausen, Deuschel and Giacomin, <em>Ann. Probab.</em> 2001</div>
 
 <div v-if="$clicks" class="enter bar">
 
@@ -436,15 +438,14 @@ clicks: 1
 <div class="spread wider">
 <article class="copy">
 
-**Bolthausen, Deuschel and Zeitouni (1995)**
-
 Take the infinite-volume GFF on $\Z^d$, $d\ge3$, with a hard wall on the box $D_N=(0,N)^d\cap\Z^d$.
 
 <RatioMorph :step="$clicks">A compromise already at first order.</RatioMorph>
 
 <div class="credit">
 
-Here $G(0)=\Var(h_0^{\Z^d})$.
+Here $G(0)=\Var(h_0^{\Z^d})$.<br>
+Bolthausen, Deuschel and Zeitouni, *Comm. Math. Phys.* 1995
 
 </div>
 </article>
@@ -513,11 +514,11 @@ This is a **branching random walk**. The height at $x$ is the sum of the steps o
 <div class="equation compact">
 
 $$
--\E\Big[\min_{y\in\mathbb L_n}h_y^{\mathbb T_n}\Big]=m_n+O(1),
+-\E\Big[\min_{y\in\mathbb L_n}h_y^{\mathbb T_n}\Big]=m_n^{\mathbb T}+O(1),
 $$
 
 $$
-m_n=c_0 n-\frac{3}{2c_0}\log n,\qquad c_0=\sqrt{2\log 2}.
+m_n^{\mathbb T}=c_0 n-\frac{3}{2c_0}\log n,\qquad c_0=\sqrt{2\log 2}.
 $$
 
 </div>
@@ -558,13 +559,13 @@ $$
 
 $$
 \E[h_x^{\mathbb T_n}\mid\Omega_n^+]
-=m_n-\underbrace{c_0\log_2n}_{\text{height saved}}+O(1).
+=m_n^{\mathbb T}-\underbrace{c_0\log_2n}_{\text{height saved}}+O(1).
 $$
 
 </div>
 
 <div class="question">A compromise at second order.</div>
-<div class="credit">Roy (2024) · Sharp estimate by Fels, Hartung and Louidor (2024)</div>
+<div class="credit">Roy, <em>J. Appl. Probab.</em> 2024 · Fels, Hartung and Louidor, arXiv 2024</div>
 </div>
 </div>
 </article>
@@ -576,7 +577,7 @@ $$
 <div class="equation compact">
 
 $$
-\E[h_x^{\mathbb T_n}\mid\Omega_n^+]=m_n-c_0\log_2 n+O(1).
+\E[h_x^{\mathbb T_n}\mid\Omega_n^+]=m_n^{\mathbb T}-c_0\log_2 n+O(1).
 $$
 
 </div>
@@ -606,7 +607,7 @@ $$
 </div>
 </div>
 </div>
-<div class="credit">Conjectured by Fels, Louidor and Wu (2026)</div>
+<div class="credit">Conjecture: Fels, Louidor and Wu, arXiv 2026</div>
 </article>
 </div>
 
@@ -934,7 +935,7 @@ Start with a plateau and a cliff. Here minus Delta means the value minus the ave
 layout: inquiry
 section: III
 level: 2
-label: Following Fels, Louidor and Wu (2026)
+label: Following Fels, Louidor and Wu, arXiv 2026
 class: field-split
 clicks: 3
 ---
@@ -991,7 +992,6 @@ clicks: 3
 
 <div v-if="!$clicks">
 
-**Fels, Louidor and Wu (2026)** found the scale of the saving.<br>
 For smooth simply connected domains $\sV\Subset\sW$ and large $N$,
 
 <div class="verdict display">
@@ -1004,6 +1004,8 @@ $$
 </div>
 
 Here $0<c\le\theta_N\le C$. The energy of lifting by $m_N$ is $\Cap^{W_N}(V_N)\,m_N^2$.
+
+<div class="credit">Fels, Louidor and Wu, arXiv 2026</div>
 
 <div class="question aside">
 

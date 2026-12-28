@@ -64,7 +64,7 @@ const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 '<div class="shell"><aside><nav aria-label="Running order"><ol>'+toc+'</ol></nav></aside><main><header><p class="over">Heng Ma &nbsp; · &nbsp; Speaker’s copy</p><h1>Entropic repulsion</h1>'+
 '<p class="line">The bulk and the boundary give different answers to the same question.</p>'+
 '<p class="hint">Each arrow marks a reveal on the current slide. Select a cue to read the notes, or print the running order for the lectern.</p>'+
-'<p class="keys"><b>S</b> Presenter &emsp; <b>P</b> Pause or play &emsp; <b>R</b> Replay &emsp; <b>U</b> Upper bound on the final slide</p>'+
+'<p class="keys"><b>S</b> Presenter &emsp; <b>P</b> Pause or play &emsp; <b>R</b> Replay'+(parts.some(p=>p[1])?' &emsp; <b>U</b> Upper bound on the final slide':'')+'</p>'+
 '<p class="timing">Finish at '+minute(duration)+'. '+(duration>slot?'That is '+minute(duration-slot)+' too long':'Keep '+minute(slot-duration)+' in reserve')+'.</p></header>'+sections+
 '<footer>'+closing+'</footer></main></div>'+
 '<script>const toggle=document.getElementById("toggle");toggle.onclick=()=>{const all=[...document.querySelectorAll("details")];const next=all.some(el=>!el.open);all.forEach(el=>el.open=next);toggle.textContent=next?"Hide full notes":"Show full notes"};document.getElementById("print").onclick=()=>window.print()</script></body></html>'

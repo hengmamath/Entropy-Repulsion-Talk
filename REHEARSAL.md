@@ -1,6 +1,6 @@
 # Entropic repulsion · 50 分钟报告
 
-[离线放映](output/slides-1798452789160.html)　·　[逐步英文讲稿](output/rehearsal-1798452778445.html)　·　[两张 A4 提示单](output/pdf/lectern-cues-1798290575759.pdf)　·　[可编辑源稿](slides.md)　·　[20 分钟版](#20-分钟版)
+[离线放映](output/slides-1798484041568.html)　·　[逐步英文讲稿](output/rehearsal-1798484030572.html)　·　[两张 A4 提示单](output/pdf/lectern-cues-1798290575759.pdf)　·　[可编辑源稿](slides.md)　·　[20 分钟版](#20-分钟版)
 
 在此工作区可以直接打开[本地预览](http://localhost:3147/)。带去别的电脑放映只用复制第一个 HTML。它包含字体、动画、模拟、讲者视图和全部页内备注。排练页 HTML 也能单独离线打开。当前主文件是项目根目录的 [slides.md](slides.md)。被替换的 24 页版文件备份在 [before-25-pages-20261225.zip](output/before-25-pages-20261225.zip)，五次修改开场动画之前的文件备份在 [before-opening-plan-3-20261225.zip](output/before-opening-plan-3-20261225.zip)、[before-opening-plan-4-20261226.zip](output/before-opening-plan-4-20261226.zip)、[before-opening-plan-7-20261226.zip](output/before-opening-plan-7-20261226.zip)、[before-opening-30s-20261226.zip](output/before-opening-30s-20261226.zip) 和 [before-opening-ticks-20261228.zip](output/before-opening-ticks-20261228.zip)，加物理背景之前的文件在 [before-physics-background-20261226.zip](output/before-physics-background-20261226.zip)。
 
@@ -81,7 +81,7 @@ pnpm notes
 
 ## 20 分钟版
 
-[离线放映](output/slides-20min-1798452789128.html)　·　[中文逐步讲稿](output/rehearsal-20min-1798452778444.html)　·　[可编辑源稿](slides-20min.md)　·　[修改前备份](output/before-20261227-key-ideas.zip)
+[离线放映](output/slides-20min-1798484041520.html)　·　[中文逐步讲稿](output/rehearsal-20min-1798484030572.html)　·　[可编辑源稿](slides-20min.md)　·　[修改前备份](output/before-20261227-key-ideas.zip)
 
 共 17 页，另有 3 个 section 页，51 个放映状态。第 1–13 页保留原有内容，接着是第三节“Ideas of the proof”的 section 页，第 14–16 页讲论文 §1.3 的证明思路，第 17 页总结。这里和中文讲稿的页码都是放映时右上角的数字，section 页不编号。网址里的页码算上 section 页，所以大 1 到 3。幻灯片为英文，备注和排练提示为中文。`pnpm dev:20min` 可打开[本地预览](http://localhost:3148/)。以下为排练预算，尚未按个人语速通讲。在封面点一下动画开始计时，计时器和表中时间一致，沙漏在 19:25 漏空。没点动画就翻页时，计时器比表中时间少 1 分钟。
 
@@ -94,11 +94,11 @@ pnpm notes
 | 13:35–14:45 | 14 | 用四个同步旋转的曲面讲正交分解，再加墙 $-m_N+t$，推出余场的墙。 |
 | 14:45–16:40 | 15 | 从一只盒子数到临界环带，比较两种代价，得到双对数的缺口。 |
 | 16:40–18:35 | 16 | 共同抬升之后，小一半的盘上还是同一个问题，墙高取一次对数。约 log-star 次后得到内部下界。 |
-| 18:35–19:25 | 17 | 两个高度、未解决的问题和致谢。按 U 可展开上界。 |
+| 18:35–19:25 | 17 | 两个高度、未解决的问题和致谢。提问时按左键退回结论。 |
 | 19:25–20:00 | | 留给停顿、设备或提问。 |
 
 - [第 14 页](http://localhost:3148/#/17)进场只有[四个曲面](output/playwright/bare-page14-20261227/14-0.png)。看首尾两圈绿点，左边起伏、右边高度恒为零。第一次点击写出[墙高 $-m_N+t$ 和共同抬升 $t-s$](output/playwright/bare-page14-20261227/14-1.png)，第二次点击推出[余场的墙](output/playwright/bare-page14-20261227/14-2.png)，每句话对着它上面的曲面。口头点明 $t=m_N$ 就是硬墙。可以拖动曲面，用 P 暂停、R 重播。
 - [第 15 页](http://localhost:3148/#/18)先看[一只盒子](output/playwright/zero-wall-page15-20261227/15-0.png)，再[沿边界数一圈](output/playwright/zero-wall-page15-20261227/15-1.png)。同一屏写出余场过墙的概率，左边就是第 14 页的事件，把控制盒间相关和随机调和项的结果作为关键估计引用。墙高是一般的 $-m_N+t$，每屏只留关键公式，面积之比和 $s$ 的范围口头讲。最后[比较两项代价](output/playwright/zero-wall-page15-20261227/15-3.png)，得到 $s=2\sqrt g\log t+O(1)$，再取 $t=m_N$ 回到硬墙，说明为什么环带宽度是 $N/\log N$ 量级。两处细节留给提问：小盒里的场是虚线大盒的零边界场，加上常数量级的调和扰动。往里每过一层，盒数减半，单盒代价至多按层数的平方增长；往外盒数翻倍，单盒代价降得更快。
-- [第 16 页](http://localhost:3148/#/19)只讲一个递推式。[进场](output/playwright/iteration-page16-20261228/16-0.png)定义 $H_N(t)$，即墙高 $-m_N+t$ 时盘心的平均高度。[点击](output/playwright/iteration-page16-20261228/16-1.png)时指出原来的橙圈成了蓝圈，再指两处红色：第一项少掉的 $2\sqrt g\log t$ 正好是第二项的新墙高，所以每步只损失常数，并讲三个理由。最后[给出内部下界](output/playwright/iteration-page16-20261228/16-2.png)。论文里取半径 $2^n$，$\mathfrak H_n(t)$ 就是这里的 $H_{2^n}(t)$。平墙升高一，均值至多升高一，因为连外边界也升高一时均值更高，而整个场恰好平移一。
-- 若时间紧，略过第 11 页的雪花。第 15 页报出临界盒数和余场估计，保留第 16 页的比较与递推。上界留给第 17 页的 U 键讨论。边界逐点的几何比较留给提问。
+- [第 16 页](http://localhost:3148/#/19)只讲一个递推式。[进场](output/playwright/iteration-page16-20261228/16-0.png)定义 $H_N(t)$，即墙高 $-m_N+t$ 时盘心的平均高度。[点击](output/playwright/iteration-page16-20261228/16-1.png)时指出原来的橙圈成了蓝圈，再指两处红色：第一项少掉的 $2\sqrt g\log t$ 正好是第二项的新墙高，所以每步只损失常数，三个理由留给提问。最后[给出内部下界](output/playwright/iteration-page16-20261228/16-2.png)。论文里取半径 $2^n$，$\mathfrak H_n(t)$ 就是这里的 $H_{2^n}(t)$。平墙升高一，均值至多升高一，因为连外边界也升高一时均值更高，而整个场恰好平移一。
+- 若时间紧，略过第 11 页的雪花。第 15 页报出临界盒数和余场估计，保留第 16 页的比较与递推。边界逐点的几何比较留给提问。
 - [每步秒数](scripts/timing-20min.mjs)和[讲者提示](scripts/cues-20min.mjs)一行对应一页。改动后用 `pnpm notes:20min` 检查步数、更新提词页，用 `pnpm offline:20min` 新建离线放映文件。`pnpm check` 核对两版定理和图形计算。

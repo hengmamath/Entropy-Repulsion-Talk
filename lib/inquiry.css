@@ -27,6 +27,7 @@
 .is-inquiry .navy {color:var(--blue);}
 .is-inquiry .green {color:var(--teal);}
 .is-inquiry .credit {color:var(--muted);font:500 18px/1.4 var(--text);}
+.is-inquiry .credit em {font:inherit;font-style:italic;}
 .is-inquiry .question { font-size:30px; font-style:italic; color:var(--rust); text-wrap:pretty; }
 .is-inquiry .aside { margin-top:24px; border-left:3px solid var(--rust); padding:0 0 0 17px; }
 .is-inquiry .aside p { text-wrap:pretty; }

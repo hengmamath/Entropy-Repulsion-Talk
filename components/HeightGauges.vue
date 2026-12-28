@@ -28,7 +28,7 @@ const blocks = computed(() => ['radius ' + tex('N/2'), 'radius ' + tex('N/4'), '
   seen: smoothStep((value.value - k - .4) / .25),
 })).filter((_, k) => value.value > k))
 const gauges = computed(() => {
-  const tree = { name: 'Tree, every leaf', gap: 1, tree: true, loss: tex('c_0\\log_2 n'), height: tex('m_{\\,n-\\log_2 n}') }
+  const tree = { name: 'Tree, every leaf', gap: 1, tree: true, loss: tex('c_0\\log_2 n'), height: tex('m^{\\mathbb T}_{\\,n-\\log_2 n}') }
   const bulk = { name: 'Plane, in the bulk', gap: 0, height: tex('m_N') }
   if (props.lifts) return [tree, { ...bulk, gap: blocks.value.at(-1)?.top ?? 1, loss: value.value===0 ? tex('s') : value.value===1 ? tex('2\\sqrt g\\,\\log s') : '', blocks: blocks.value, news: true }]
   if (!props.full) return [tree, { ...bulk, gap: smoothStep(value.value / .7), news: true }]
