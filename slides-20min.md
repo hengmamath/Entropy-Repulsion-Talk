@@ -106,7 +106,7 @@ import FieldSurface from '/examples/gff/FieldSurface.vue'
 layout: definition
 label: The model
 class: field-definition
-clicks: 1
+clicks: 3
 ---
 
 # From continuum to lattice
@@ -140,7 +140,11 @@ We study the GFF $h^{W_N}$ as $N\to\infty$.
 <!--
 先说格点怎么取。$\sW$ 是平面上的一个区域，也就是非空、有界、连通的开集。把它放大 $N$ 倍，取出里面的整数格点，就是 $W_N$。
 
-[click] 我们研究 $W_N$ 上的场，让 $N$ 趋于无穷。为了画在同一张图里，这里把坐标又除以了 $N$，所以蓝色的轮廓不动。$N$ 每翻一倍，网格就细一半，原来的格点都保留。放墙的区域，也用同样的办法取格点。
+[click] 我们研究 $W_N$ 上的场，让 $N$ 趋于无穷。为了画在同一张图里，这里把坐标又除以了 $N$，所以蓝色的轮廓不动。
+
+[click] $N$ 每翻一倍，网格就细一半，原来的格点都保留。
+
+[click] 放墙的区域，也用同样的办法取格点。
 -->
 
 ---

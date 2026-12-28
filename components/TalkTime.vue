@@ -1,20 +1,22 @@
 <script setup>
 import { computed } from 'vue'
 import { useSlideContext } from '@slidev/client'
-import { elapsed, startTalk } from '../lib/talkTime.js'
+import { elapsed, fromCover, startTalk } from '../lib/talkTime.js'
 import { minute, timings } from '../scripts/timing.mjs'
 import { timings as short } from '../scripts/timing-20min.mjs'
+defineProps({ cover: Boolean })
 const { $renderContext, $slidev } = useSlideContext()
-// The upper bulb is empty when the planned talk ends. The cover comes before the timer starts.
-const planned = ($slidev.configs.talk === '20min' ? short : timings).slice(1).flat().reduce((a, b) => a + b)
+// The upper bulb is empty when the planned talk ends. The cover counts only if the timer started there.
+const plan = $slidev.configs.talk === '20min' ? short : timings
+const planned = computed(() => plan.slice(fromCover.value ? 0 : 1).flat().reduce((a, b) => a + b))
 // Side length of the sand left above, so that its area shrinks at a constant rate.
-const left = computed(() => Math.sqrt(Math.max(0, 1 - elapsed.value / planned)))
+const left = computed(() => Math.sqrt(Math.max(0, 1 - elapsed.value / planned.value)))
 </script>
 
 <template>
   <span v-if="elapsed !== null && ['slide', 'presenter'].includes($renderContext)" class="talk-time">
     <button type="button" aria-label="Restart the timer" title="Restart the timer" @pointerdown.stop @touchstart.stop @touchend.stop
-      @click.stop="startTalk(); $event.currentTarget.blur()"><svg viewBox="0 0 12 16" aria-hidden="true">
+      @click.stop="startTalk(cover); $event.currentTarget.blur()"><svg viewBox="0 0 12 16" aria-hidden="true">
       <path :d="`M6 8L${6 - 3.4 * left} ${8 - 6.5 * left}h${6.8 * left}Z`" />
       <path :d="`M2.6 14.5h6.8L${6 + 3.4 * left} ${8 + 6.5 * left}h${-6.8 * left}Z`" />
       <path v-if="left" class="stream" d="M6 8V14.5" />

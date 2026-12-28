@@ -115,7 +115,7 @@ Fix all heights except one. Its conditional law is Gaussian with variance one an
 layout: definition
 label: The model
 class: field-definition
-clicks: 1
+clicks: 3
 ---
 
 # From continuum to lattice
@@ -150,7 +150,8 @@ We study the GFF $h^{W_N}$ as $N\to\infty$.
 Throughout, a domain is nonempty, bounded, open and connected.
 Imagine enlarging the domain by a factor of N and keeping the integer lattice sites inside it.
 [click] We study the field on W_N as N tends to infinity. To fit the picture on the screen, divide all coordinates by N again. The blue outline stays fixed.
-Each time N doubles, the old sites remain and the mesh size halves. We will use the same construction for the region carrying the wall.
+[click] Each time N doubles, the old sites remain and the mesh size halves.
+[click] We will use the same construction for the region carrying the wall.
 -->
 
 ---

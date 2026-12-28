@@ -3,6 +3,7 @@ import { computed, ref, shallowRef, watch, onMounted, onUnmounted } from 'vue'
 import { useIsSlideActive, useSlideContext } from '@slidev/client'
 import { useSharedNumber } from '../lib/speaker.js'
 import { useAnimationKeys } from '../lib/animation.js'
+import { elapsed, startTalk } from '../lib/talkTime.js'
 import { duration, wallTime, chainTime, fps, tilt, openingRenderer } from '../simulation/opening.js'
 
 const props = defineProps({ seed: {type:Number,default:37}, size: {type:Number,required:true} })
@@ -27,7 +28,7 @@ const clock=useSharedNumber('opening-time',0,-duration)
 // The turn and lift that dragging adds to the camera, in radians and degrees.
 const turn=useSharedNumber('opening-turn',0)
 const lift=useSharedNumber('opening-lift',0,-90,90)
-let render, raf, started=false, stale=false
+let render, raf, stale=false
 // Turning by hand fades in the ticks on the rim. They fade out soon after it stops.
 let turnedAt=-Infinity, ticks=0, last=0
 function fadeTicks() {
@@ -58,12 +59,17 @@ function refresh() {
 }
 function play(time) { clock.value=Date.now()-1000*time }
 function toggle() {
+  // The first click on the cover starts the talk and plays from the beginning.
+  if(elapsed.value===null && startTalk(true)) return replay()
   if(playing.value) clock.value=-t.value
   else play(t.value>=duration?0:t.value)
 }
-function replay() {
+function rewind() {
   drag=null
-  turn.value=lift.value=0
+  turn.value=lift.value=clock.value=0
+}
+function replay() {
+  rewind()
   play(0)
 }
 let drag=null, dragged=false
@@ -85,25 +91,18 @@ function rotate(e) {
 }
 function sync() {
   if(!canvas.value) return
-  if(!live.value) {
-    cancelAnimationFrame(raf)
-    if(!view.value) paint(0)
-    return
-  }
-  if(!started) {
-    started=true
-    if($renderContext.value === 'slide' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && clock.value===0)
-      play(0)
-  }
-  refresh()
+  if(live.value) return refresh()
+  cancelAnimationFrame(raf)
+  if(!view.value) paint(0)
 }
 useAnimationKeys(live, toggle, replay)
 watch(clock,refresh)
 // A replay sets the turn to zero, which is no turning by hand.
 watch(turn,value=>{ turnedAt=value?performance.now():-Infinity })
 watch([turn,lift],()=>{ stale=true; refresh() })
+// The cover waits at the free field for a click.
 watch(live,on=>{
-  if(on && started && playing.value && $renderContext.value==='slide') replay()
+  if(on) rewind()
   sync()
 })
 onMounted(sync)

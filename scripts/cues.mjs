@@ -1,10 +1,10 @@
 // One prompt for the initial state and for each forward reveal.
 // These are written for the speaker. The audience never sees the cues.
 export const cues=[
-  ['Pause on the negative clusters. Replay once and compare the two averages.'],
+  ['Click the animation. It plays and the timer starts. Pause on the negative clusters. Replay once and compare the two averages.'],
   ['Name the two steps: the model, then the question.'],
   ['Show the same draw from above. Which walk visits count?', 'Count both orientations of an edge. Read the sum as surface energy. Recover the single-site update.'],
-  ['Read the definition. Only the blue outline is on screen.', 'Double the resolution, keeping the blue outline fixed.'],
+  ['Read the definition. Only the blue outline is on screen.', 'N = 8. The blue outline stays fixed.', 'N = 16. The old sites remain.', 'N = 32. The wall region gets its sites the same way.'],
   ['Only the orange region carries the wall. In physics, a substrate.', 'Every site there must pass at once.', 'Find the negative blue point outside. There is no wall there.'],
   ['We fix the average by hand. Compare the full lift with the deepest valley.', 'At half height, picture the fluctuations we have ruled out.', 'At full height, even a successful run is a selected example.', 'Ask what we gain in return for the energy of the lift.'],
   ['How can we tell which effect wins?', 'How deep is the deepest valley without the wall? And how high does the field rise when we impose the wall?'],

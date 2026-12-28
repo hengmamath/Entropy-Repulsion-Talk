@@ -95,6 +95,7 @@ Fix all heights except one. Its conditional law is Gaussian with variance one an
 layout: definition
 label: The model
 class: field-definition
+clicks: 3
 ---
 
 # From continuum to lattice
@@ -115,7 +116,7 @@ We study the DGFF $h^{W_N}$ as $N\to\infty$.
 
 ::figure::
 
-<LatticeApproximation />
+<LatticeApproximation :step="$clicks" />
 
 <!--
 Throughout, a domain is nonempty, bounded, open and connected.

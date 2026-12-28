@@ -3,7 +3,7 @@ export const timings=[
   [100],
   [8], // I. The model and the question
   [37,80],
-  [18,30],
+  [18,16,7,7],
   [32,22,43],
   [43,29,32,36],
   [22,44],
