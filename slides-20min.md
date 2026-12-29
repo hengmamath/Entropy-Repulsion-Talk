@@ -96,12 +96,12 @@ import FieldSurface from '/examples/gff/FieldSurface.vue'
 <FieldSurface :seed="222" :size="128" :rotation-seconds="30" switchable />
 
 <!--
-这个界面就是离散高斯自由场，简称 GFF。有限区域 $W$ 的每个格点上有一个随机高度，它们是联合高斯的，均值为零。在 $W$ 外面高度都是零，所以界面被钉在边界上。
+这个界面就是离散高斯自由场，简称 GFF。它是一个随机高度函数. 在有限区域 $W$ 的每个格点上, 有一个随机高度，它们是联合高斯的，均值为零。在 $W$ 外面高度固定是零，所以界面在边界上是被钉死的。
 协方差是格林函数：随机游动从 $x$ 出发，离开 $W$ 之前平均访问 $y$ 多少次。
 
 [click] 再看它的密度。指数里是一个求和，每条边贡献两端高度差的平方。这个和就是界面的能量：界面起伏得越厉害，能量越高，出现的可能性就越小。
 
-物理里，可以把它想成两种相之间的分界面，比如水和水蒸气。表面张力想把界面拉平，但分子热运动又让它不断起伏。
+物理背景来自, 两种相之间的分界面，比如水和水蒸气。表面张力想把界面拉平，但分子热运动又让它不断起伏。
 -->
 
 ---
@@ -160,7 +160,7 @@ clicks: 2
 
 ::body::
 
-Fix $\sV\Subset\sW$. Place a **hard wall** over $\sV$.
+Fix $\sV\Subset\sW$. Place a **hard wall** over $V_N$.
 
 <div class="wall-inside">
 
@@ -449,17 +449,17 @@ Bolthausen, Deuschel and Zeitouni, *Comm. Math. Phys.* 1995
 layout: inquiry
 level: 2
 label: A guide for the plane
-clicks: 5
+clicks: 6
 ---
 
 # The GFF on a binary tree
 
 <div class="spread tree-comparison">
 
-<TreeField v-if="$clicks<3" :step="$clicks" />
-<HeightComparison v-else tree :step="$clicks-2" />
+<TreeField v-if="$clicks<4" :step="Math.max(0,$clicks-1)" />
+<HeightComparison v-else tree :step="$clicks-3" />
 
-<article v-if="$clicks<2" class="copy">
+<article v-if="$clicks<3" class="copy">
 
 Pin the root of $\mathbb T_n$ at zero. The *GFF* $h^{\mathbb T_n}$ has density proportional to
 
@@ -488,7 +488,7 @@ This is a **branching random walk**. The height at $x$ is the sum of the steps o
 </div>
 </article>
 
-<article v-else-if="$clicks<5" class="copy enter">
+<article v-else-if="$clicks<6" class="copy enter">
 
 <div>
 
@@ -507,7 +507,7 @@ $$
 </div>
 </div>
 
-<div v-if="$clicks===2" class="bar">
+<div v-if="$clicks===3" class="bar">
 
 **Hard wall at the leaves** $\mathbb L_n$
 
@@ -524,7 +524,7 @@ $$
 
 **Repulsion height at a fixed leaf** $x\in\mathbb L_n$
 
-<div v-if="$clicks===3">
+<div v-if="$clicks===4">
 
 <div class="equation compact">
 
@@ -603,7 +603,9 @@ $$
 <!--
 我们看一个更简单的模型：二叉树。从根出发，每个点分成两支，一共分 $n$ 代。根固定在零，能量和平面一样，每条边贡献一个平方。这个场长什么样？
 
-[click] 从根出发，每走一条边，就加上一个独立的高斯步。大家看，每一步都带动后面的整棵子树。所以两片叶子分开得越晚，共同走过的路越长，高度就越接近。这叫分支随机游动。
+[click] 树没有环，所以从根出发，每走一条边，就加上一个独立的高斯步。这叫分支随机游动。
+
+[click] 大家看，每一步都带动后面的整棵子树。所以两片叶子分开得越晚，共同走过的路越长，高度就越接近。
 
 [click] 最深的谷也是一个首项，减去一个对数修正，系数又是独立情形的三倍。墙只放在叶子下面，锈红色的叶子都低于墙。
 
@@ -842,40 +844,27 @@ layout: inquiry
 section: III
 level: 2
 label: Proof · The cost of the wall
-clicks: 3
+clicks: 2
 ---
 
 # Balancing energy and entropy
 
-<div v-if="$clicks<2" class="layer-spread">
+<div v-if="!$clicks" class="layer-spread">
 
-<AnnulusBoxes :step="$clicks" />
+<AnnulusBoxes />
 
-<article v-if="!$clicks" class="copy">
+<article class="copy">
 
-$$
-\min_B h^{V_N^\circ}\approx\textcolor{#104f7e}{-m_R}
-$$
-
-It just touches the wall when
+The common lift is Gaussian:
 
 $$
 \begin{aligned}
-&{\textcolor{#104f7e}{-m_R}}=\textcolor{#a33f1c}{-m_N+s}+O(1)\\[8pt]
-&\Longrightarrow\ R\asymp N\textcolor{#a33f1c}{e^{-s/(2\sqrt g)}}
+&\P\bigl(\text{common lift}\ge\textcolor{#104f7e}{t-s}\bigr)\\
+&\qquad=\exp\bigl\{-\textcolor{#104f7e}{(c+o(1))\,(t-s)^2}\bigr\}
 \end{aligned}
 $$
 
-</article>
-
-<article v-else class="copy enter">
-
-$N/R\asymp\textcolor{#a33f1c}{e^{s/(2\sqrt g)}}$ boxes,<br>
-each costing order one.
-
-<div class="bar shown">
-
-We show that
+For the remaining field, we show that
 
 $$
 \begin{aligned}
@@ -883,8 +872,6 @@ $$
 &\qquad=\exp\bigl\{-\Theta\bigl(\textcolor{#a33f1c}{e^{s/(2\sqrt g)}}\bigr)\bigr\}
 \end{aligned}
 $$
-
-</div>
 
 </article>
 </div>
@@ -902,7 +889,7 @@ $$
 $$
 
 </div>
-<div v-if="$clicks===3" class="enter">
+<div v-if="$clicks===2" class="enter">
 
 Minimising over $s$ gives $\;\textcolor{#a33f1c}{s=2\sqrt g\log t+O(1)}$.
 
@@ -921,11 +908,11 @@ At the hard wall, $t=m_N$, this is $\textcolor{#104f7e}{m_N-2\sqrt g\log\log N}=
 
 <style scoped>
 .layer-spread {display:grid;grid-template-columns:427px minmax(0,1fr);gap:48px;align-items:center;min-height:405px;}
-.layer-spread article {display:grid;gap:24px;font-size:30px;}
+.layer-spread article {display:grid;gap:14px;font-size:27px;}
+.layer-spread article :deep(> p:nth-child(3)) {margin-top:26px;}
 .layer-spread article :deep(:is(p,.katex-display)) {margin:0;}
-.layer-spread :deep(.katex-display) {font-size:36px;text-align:left;}
+.layer-spread :deep(.katex-display) {font-size:33px;text-align:left;}
 .layer-spread :deep(.katex-display>.katex) {text-align:left;}
-.layer-spread .shown {display:grid;gap:14px;margin:4px 0 0;padding-top:22px;}
 .pricing .total {font-size:40px;margin:30px 0 38px;}
 .pricing .enter {font-size:28px;text-align:center;}
 .pricing .enter :deep(p) {margin:0;}
@@ -934,11 +921,9 @@ At the hard wall, $t=m_N$, this is $\textcolor{#104f7e}{m_N-2\sqrt g\log\log N}=
 </style>
 
 <!--
-第二步，算代价。先看剩下的场：要让它处处不低于这堵墙，代价有多大？看离边界距离大约是 $R$ 的这一圈，放一个橙色盒子，盒子里最深的谷大约是 $-m_R$。离边界越近，谷越浅，本来就碰不到墙；越往里，谷越深。选一圈，让谷底刚好碰到墙，就解出了 $R$。
+第二步，算代价。共同抬升是高斯的，方差有界，所以代价是平方。剩下的场呢？代价主要来自离边界 $R$ 的这一圈，那里的谷底刚好碰到墙。每个盒子的代价是常数，$s$ 每多一个固定的量，$R$ 减半，盒子就多一倍，所以代价随 $s$ 指数增长。难点是盒子之间不独立，还有随机的调和部分。我们证明了，代价的量级不变。
 
-[click] 在这一圈，每个盒子的代价是常数，大约能放 $N/R$ 个，随 $s$ 指数增长。再往里，盒子太少；再往外，几乎不用付代价。所以这一圈决定了总代价。当然，盒子之间并不独立，还有那个随机的调和部分，这是技术上最难的地方。我们证明了：算上这些，代价的量级不变。
-
-[click] 两部分独立，所以代价相加。蓝色是能量：平板抬得越高越贵。锈红色是熵：留给剩下的场越多，也越贵。
+[click] 两部分独立，所以代价相加。蓝色是能量，锈红色是熵，此消彼长。
 
 [click] 那就求最小。少抬一个单位，能量省下 $t$ 的量级；指数那一项也到这个量级时，就平衡了，所以 $s$ 是 $2\sqrt g\log t$。取 $t=m_N$ 回到硬墙，正好少了 $2\sqrt g\log\log N$，这就是边界附近的高度。可是内部并没有少，它是怎么补回来的？
 -->
@@ -960,11 +945,17 @@ clicks: 2
 <article class="copy">
 
 Let $H_N(t)$ be the mean height at $x$<br>
-when the wall is at $-m_N+t$.
+when the wall is at height $-m_N+t$.
 
 <div v-if="!$clicks">
 
-The common lift only sees the boundary of the wall. **The centre can rise further.**
+The common lift is only $t-\textcolor{#a33f1c}{2\sqrt g\log t}$.
+
+</div>
+<div v-if="!$clicks">
+
+The remaining field **still has a wall**,<br>
+at height $-m_N+\textcolor{#a33f1c}{2\sqrt g\log t}$.
 
 </div>
 <div v-else class="enter">
@@ -1005,7 +996,7 @@ $$
 </style>
 
 <!--
-第三步，补回来。我的想法是：共同抬升只看墙的边界，盘心不在里面，所以可以在更小的盘上再抬一次。看这张图：场在半径为 $N$ 的盘上，墙在一半的盘上，盘心是 $x$。墙放在 $-m_N+t$ 时，盘心的平均高度记作 $H_N(t)$。
+第三步，补回来。看这张图：场在半径为 $N$ 的盘上，墙在一半的盘上，盘心是 $x$。墙放在 $-m_N+t$ 时，盘心的平均高度记作 $H_N(t)$。共同抬升只有 $t-2\sqrt g\log t$，而且它是边界上的平均，管不到盘心。我的想法是：剩下的场还有自己的墙，会把盘心再推高一次。
 
 [click] 先做一次共同抬升，得到第一项。抬完以后，看橙色圆盘里面：还是同一个问题，只是盘小了一半，墙低了很多。看两处红色：第一项少掉的 $2\sqrt g\log t$，正好是第二项里新的墙高。它没有丢，留给了下一次抬升。每一步真正损失的，只有一个常数。
 

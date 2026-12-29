@@ -165,7 +165,7 @@ clicks: 2
 
 ::body::
 
-Fix $\sV\Subset\sW$. Place a **hard wall** over $\sV$.
+Fix $\sV\Subset\sW$. Place a **hard wall** over $V_N$.
 
 <div class="wall-inside">
 
@@ -466,17 +466,17 @@ Bolthausen, Deuschel and Zeitouni studied dimension three and higher. Take the i
 layout: inquiry
 level: 2
 label: A guide for the plane
-clicks: 5
+clicks: 6
 ---
 
 # The GFF on a binary tree
 
 <div class="spread tree-comparison">
 
-<TreeField v-if="$clicks<3" :step="$clicks" />
-<HeightComparison v-else tree :step="$clicks-2" />
+<TreeField v-if="$clicks<4" :step="Math.max(0,$clicks-1)" />
+<HeightComparison v-else tree :step="$clicks-3" />
 
-<article v-if="$clicks<2" class="copy">
+<article v-if="$clicks<3" class="copy">
 
 Pin the root of $\mathbb T_n$ at zero. The *GFF* $h^{\mathbb T_n}$ has density proportional to
 
@@ -505,7 +505,7 @@ This is a **branching random walk**. The height at $x$ is the sum of the steps o
 </div>
 </article>
 
-<article v-else-if="$clicks<5" class="copy enter">
+<article v-else-if="$clicks<6" class="copy enter">
 
 <div>
 
@@ -524,7 +524,7 @@ $$
 </div>
 </div>
 
-<div v-if="$clicks===2" class="bar">
+<div v-if="$clicks===3" class="bar">
 
 **Hard wall at the leaves** $\mathbb L_n$
 
@@ -541,7 +541,7 @@ $$
 
 **Repulsion height at a fixed leaf** $x\in\mathbb L_n$
 
-<div v-if="$clicks===3">
+<div v-if="$clicks===4">
 
 <div class="equation compact">
 
@@ -622,7 +622,9 @@ $$
 
 On the tree the GFF has the same kind of energy as on page three, one square for each edge. The root is pinned at zero. What does it look like?
 
-[click] Turn the tree on its side. Now up means height. A tree has no loops, so the steps along the edges are independent standard Gaussians. Watch one step move the whole subtree below it. This is a branching random walk. Follow the blue path and add its steps.
+[click] A tree has no loops, so the steps along the edges are independent standard Gaussians. This is a branching random walk.
+
+[click] Turn the tree on its side. Now up means height. Watch one step move the whole subtree below it. Follow the blue path and add its steps.
 
 [click] Look for the deepest valley among the leaves. Its expected depth has a linear term and a logarithmic correction. The wall stands under the leaves only. The rust leaves are below it.
 
